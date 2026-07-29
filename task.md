@@ -1,0 +1,13 @@
+- `[x]` Step 1: Initialize Vite React + TypeScript project
+- `[x]` Step 2: Install dependencies (Tailwind CSS, Three.js, GSAP, Framer Motion, Lenis, Lucide, Confetti)
+- `[x]` Step 3: Configure Tailwind CSS and theme colors
+- `[x]` Step 4: Import premium fonts and configure base index.css styles
+- `[x]` Step 5: Implement Three.js 3D Flute canvas and gold dust particles with fallback physics
+- `[x]` Step 6: Build the Canvas Audio HUD and Visualizer
+- `[x]` Step 7: Create the perspective Booking Form with confetti submit
+- `[x]` Step 8: Build the Hero Layout with the animated Shloka
+- `[x]` Step 9: Develop the Live YouTube Stats Counter & Spotlight media player
+- `[x]` Step 10: Implement the Masonry photo gallery with active lightbox and background audio support
+- `[x]` Step 11: Create the Devotional Bio & expandable Bhajan Lyric Drawer with Raag meta
+- `[x]` Step 12: Assemble the Navigation, Footer with bilingual toggles, and Lenis scroll wrapper
+- `[x]` Step 13: Compile project and run verification builds

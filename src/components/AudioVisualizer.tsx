@@ -1,0 +1,295 @@
+import React, { useRef, useState, useEffect } from 'react';
+import { Play, Pause, Volume2, VolumeX, Bell } from 'lucide-react';
+
+interface AudioVisualizerProps {
+  externalAudioRef?: React.RefObject<HTMLAudioElement | null>;
+  isMutedGlobal?: boolean;
+  setIsMutedGlobal?: (muted: boolean) => void;
+}
+
+export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
+  externalAudioRef,
+  isMutedGlobal,
+  setIsMutedGlobal
+}) => {
+  const localAudioRef = useRef<HTMLAudioElement>(null);
+  // Use external ref if provided, otherwise fallback to local ref
+  const audioRef = externalAudioRef || localAudioRef;
+  
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [showToast, setShowToast] = useState(true);
+  const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
+  const [audioCtx, setAudioCtx] = useState<AudioContext | null>(null);
+
+  // Sync with global mute state if available
+  useEffect(() => {
+    if (isMutedGlobal !== undefined) {
+      setIsMuted(isMutedGlobal);
+      if (audioRef.current) {
+        audioRef.current.muted = isMutedGlobal;
+      }
+    }
+  }, [isMutedGlobal, audioRef]);
+
+  // Audio source URL - high quality instrumental track
+  const audioUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+
+  // Initialize Web Audio API on first Play
+  const initAudioContext = () => {
+    if (audioCtx || !audioRef.current) return;
+
+    try {
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      const ctx = new AudioContextClass();
+      const analyserNode = ctx.createAnalyser();
+      analyserNode.fftSize = 64; // Low fftSize for compact, beautiful visualizer bars
+
+      // Enable CORS on audio element
+      audioRef.current.crossOrigin = "anonymous";
+      
+      const source = ctx.createMediaElementSource(audioRef.current);
+      source.connect(analyserNode);
+      analyserNode.connect(ctx.destination);
+
+      setAudioCtx(ctx);
+      setAnalyser(analyserNode);
+    } catch (e) {
+      console.warn("Web Audio API not fully supported, using procedural visualizer fallback:", e);
+    }
+  };
+
+  // Toggle Play / Pause
+  const togglePlay = () => {
+    if (!audioRef.current) return;
+
+    initAudioContext();
+
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+        // Automatically unmute when they click play
+        if (isMuted) {
+          handleUnmute();
+        }
+      }).catch(err => {
+        console.error("Audio play failed:", err);
+      });
+    }
+  };
+
+  // Handle Unmute
+  const handleUnmute = () => {
+    if (!audioRef.current) return;
+    audioRef.current.muted = false;
+    setIsMuted(false);
+    setShowToast(false);
+    if (setIsMutedGlobal) {
+      setIsMutedGlobal(false);
+    }
+  };
+
+  // Toggle Mute
+  const toggleMute = () => {
+    if (!audioRef.current) return;
+    const newMuteState = !isMuted;
+    audioRef.current.muted = newMuteState;
+    setIsMuted(newMuteState);
+    if (newMuteState === false) {
+      setShowToast(false);
+    }
+    if (setIsMutedGlobal) {
+      setIsMutedGlobal(newMuteState);
+    }
+  };
+
+  // Tap for Divine Sound (Toast Click)
+  const handleToastClick = () => {
+    if (!audioRef.current) return;
+    initAudioContext();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    
+    audioRef.current.muted = false;
+    setIsMuted(false);
+    setShowToast(false);
+    if (setIsMutedGlobal) {
+      setIsMutedGlobal(false);
+    }
+    
+    audioRef.current.play().then(() => {
+      setIsPlaying(true);
+    }).catch(err => {
+      console.error("Failed to autoplay audio:", err);
+    });
+  };
+
+  // Canvas visualizer loop
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animationId: number;
+    const bufferLength = analyser ? analyser.frequencyBinCount : 16;
+    const dataArray = new Uint8Array(bufferLength);
+
+    const render = () => {
+      animationId = requestAnimationFrame(render);
+      
+      const width = canvas.width;
+      const height = canvas.height;
+      
+      ctx.clearRect(0, 0, width, height);
+
+      if (analyser && isPlaying) {
+        analyser.getByteFrequencyData(dataArray);
+      } else if (isPlaying) {
+        // Procedural simulation if analyzer fails or we are waiting for user interaction
+        const t = performance.now() * 0.005;
+        for (let i = 0; i < bufferLength; i++) {
+          dataArray[i] = Math.abs(Math.sin(t + i * 0.4) * 80) + Math.random() * 20 + 30;
+        }
+      } else {
+        // Flat line when paused
+        for (let i = 0; i < bufferLength; i++) {
+          dataArray[i] = 10;
+        }
+      }
+
+      const barWidth = (width / bufferLength) * 0.7;
+      const barGap = (width / bufferLength) * 0.3;
+      let x = 0;
+
+      for (let i = 0; i < bufferLength; i++) {
+        // Calculate height
+        const val = dataArray[i] / 255; // 0 to 1
+        const barHeight = Math.max(4, val * height * 0.95);
+        
+        // Liquid gold gradient
+        const gradient = ctx.createLinearGradient(0, height - barHeight, 0, height);
+        gradient.addColorStop(0, '#FFDF94'); // Gold light
+        gradient.addColorStop(0.5, '#F3CA6B'); // Gold
+        gradient.addColorStop(1, '#E66A00'); // Saffron accent
+
+        ctx.fillStyle = gradient;
+        
+        // Draw rounded rectangle for bar
+        const y = height - barHeight;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, barWidth, barHeight, 2);
+        } else {
+          ctx.rect(x, y, barWidth, barHeight);
+        }
+        ctx.fill();
+
+        x += barWidth + barGap;
+      }
+    };
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
+  }, [analyser, isPlaying]);
+
+  return (
+    <>
+      {/* Hidden Audio element (only created if no external ref provided) */}
+      {!externalAudioRef && (
+        <audio
+          ref={localAudioRef}
+          src={audioUrl}
+          loop
+          preload="auto"
+          muted={isMuted}
+        />
+      )}
+
+      {/* Audio visualizer bar container */}
+      <div className="glass-panel rounded-full px-5 py-3 flex items-center justify-between gap-6 max-w-md w-full shadow-lg relative overflow-hidden group">
+        {/* Shimmer background animation */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold-liquid/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
+        
+        <div className="flex items-center gap-3">
+          {/* Play/Pause Button */}
+          <button
+            onClick={togglePlay}
+            className="w-10 h-10 rounded-full bg-gold-liquid text-peacock-dark flex items-center justify-center transition-all duration-300 hover:scale-105 hover:bg-gold-glow focus:outline-none shadow-md"
+            aria-label={isPlaying ? "Pause Devotional Music" : "Play Devotional Music"}
+          >
+            {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} className="ml-0.5" fill="currentColor" />}
+          </button>
+
+          {/* Track Information */}
+          <div className="flex flex-col select-none">
+            <span className="text-[11px] uppercase tracking-wider text-gold-muted font-semibold">Devotional Melody</span>
+            <span className="text-xs text-ivory font-bold truncate max-w-[170px]">
+              Achyutam Keshavam Live
+            </span>
+          </div>
+        </div>
+
+        {/* Dynamic Canvas Visualizer */}
+        <div className="w-24 h-8">
+          <canvas
+            ref={canvasRef}
+            width={96}
+            height={32}
+            className="w-full h-full opacity-80"
+          />
+        </div>
+
+        {/* Volume Mute Toggle */}
+        <button
+          onClick={toggleMute}
+          className="text-gold-muted hover:text-gold-liquid transition-colors duration-200 focus:outline-none p-1"
+          aria-label={isMuted ? "Unmute sound" : "Mute sound"}
+        >
+          {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      </div>
+
+      {/* Floating Autoplay Toast Pill */}
+      {showToast && (
+        <button
+          onClick={handleToastClick}
+          className="fixed bottom-6 right-6 z-[9999] glass-panel-heavy text-gold-liquid hover:text-gold-glow flex items-center gap-2.5 px-5 py-3.5 rounded-full shadow-[0_10px_30px_rgba(5,10,18,0.5)] border border-gold-liquid/30 hover:border-gold-liquid/60 hover:scale-105 transition-all duration-300 animate-bounce cursor-pointer group"
+        >
+          <Bell size={18} className="animate-wiggle text-saffron group-hover:text-gold-liquid" />
+          <span className="text-xs font-semibold tracking-wide uppercase select-none">
+            Tap for Divine Sound 🔔
+          </span>
+        </button>
+      )}
+
+      <style>{`
+        @keyframes wiggle {
+          0%, 100% { transform: rotate(0); }
+          15% { transform: rotate(-15deg); }
+          30% { transform: rotate(10deg); }
+          45% { transform: rotate(-10deg); }
+          60% { transform: rotate(5deg); }
+          75% { transform: rotate(-5deg); }
+        }
+        .animate-wiggle {
+          animation: wiggle 2s ease-in-out infinite;
+        }
+      `}</style>
+    </>
+  );
+};

@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050A12;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5B288;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F3CA6B;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(243, 202, 107, 0.15);
+}
+
+.glass-panel-heavy {
+  background: rgba(5, 10, 18, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(243, 202, 107, 0.25);
+}
+
+/* Text Shimmer Effect */
+.text-shimmer {
+  background: linear-gradient(to right, #F3CA6B 20%, #FDFBF7 40%, #E66A00 60%, #F3CA6B 80%, #FDFBF7 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Smooth Scrolling styles for Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Root overrides */
+#root {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: none;
+  min-height: auto;
+  display: block;
+}
+
+/* Custom styles for elements */
+body {
+  overflow-x: hidden;
+  background-color: #050A12;
+}
+
+/* Masonry grid item hover */
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}

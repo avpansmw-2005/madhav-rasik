@@ -1,0 +1,285 @@
+import React, { useState, useRef } from 'react';
+import confetti from 'canvas-confetti';
+import { Calendar, User, Phone, MapPin, MessageSquare, ChevronDown, CheckCircle2 } from 'lucide-react';
+
+export const BookingForm: React.FC = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    eventType: 'Private Kirtan',
+    location: '',
+    date: '',
+    message: '',
+  });
+
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const formCardRef = useRef<HTMLDivElement>(null);
+
+  // Mouse move tilt calculation for 3D luxury perspective
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = formCardRef.current;
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+
+    // Maximum tilt angles
+    const tiltX = -(y / (rect.height / 2)) * 6;
+    const tiltY = (x / (rect.width / 2)) * 6;
+
+    setTilt({ x: tiltX, y: tiltY });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.phone || !formData.location || !formData.date) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // Simulate submission delay
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setShowSuccessModal(true);
+
+      // Gold-themed confetti shower
+      const colors = ['#F3CA6B', '#FDFBF7', '#E66A00', '#026848'];
+      
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: colors,
+      });
+
+      // Side showers for extra luxury feel
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.8 },
+          colors: colors,
+        });
+      }, 150);
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.8 },
+          colors: colors,
+        });
+      }, 300);
+
+    }, 1200);
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: '',
+      phone: '',
+      eventType: 'Private Kirtan',
+      location: '',
+      date: '',
+      message: '',
+    });
+    setShowSuccessModal(false);
+  };
+
+  return (
+    <div className="w-full relative py-6">
+      {/* Glow shadow backplane */}
+      <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-gold-liquid/20 via-saffron/10 to-emerald/20 blur-xl opacity-80" />
+
+      {/* Booking Form Card */}
+      <div
+        ref={formCardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.01, 1.01, 1.01)`,
+          transition: isSubmitting ? 'transform 0.5s ease' : 'transform 0.15s ease-out',
+        }}
+        className="relative glass-panel rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(5,10,18,0.4)] backdrop-blur-xl"
+      >
+        <div>
+          <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-gold-liquid font-bold mb-2">
+            Secure Your Date
+          </span>
+          <h3 className="font-english text-xl md:text-2xl font-semibold text-ivory mb-6 tracking-wide">
+            Divine Bookings
+          </h3>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Name field */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted">
+                <User size={16} />
+              </span>
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Your Name *"
+                required
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
+              />
+            </div>
+
+            {/* Phone/WhatsApp field */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted">
+                <Phone size={16} />
+              </span>
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="WhatsApp / Phone *"
+                required
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
+              />
+            </div>
+
+            {/* Event Type Grid selection */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted pointer-events-none">
+                <ChevronDown size={16} />
+              </span>
+              <select
+                name="eventType"
+                value={formData.eventType}
+                onChange={handleChange}
+                className="w-full bg-peacock-medium border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none appearance-none cursor-pointer"
+              >
+                <option value="Private Kirtan">Private Kirtan / Bhajan Satsang</option>
+                <option value="Jagran">Grand Jagran / Chowki</option>
+                <option value="Festival">Temple Fundraiser / Community Gala</option>
+                <option value="Wedding">Wedding Devotional Music</option>
+                <option value="Virtual">Virtual / Online Devotional Session</option>
+              </select>
+            </div>
+
+            {/* City/Province */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted">
+                <MapPin size={16} />
+              </span>
+              <input
+                type="text"
+                name="location"
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="City, Province (e.g. Surrey, Surrey BC, Brampton ON) *"
+                required
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
+              />
+            </div>
+
+            {/* Date */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted">
+                <Calendar size={16} />
+              </span>
+              <input
+                type="date"
+                name="date"
+                value={formData.date}
+                onChange={handleChange}
+                required
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
+              />
+            </div>
+
+            {/* Message */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-4 text-gold-muted">
+                <MessageSquare size={16} />
+              </span>
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Special requests or devotional notes..."
+                rows={3}
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none resize-none"
+              />
+            </div>
+
+            {/* Submit Button with pulse glow ray */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`w-full py-4 rounded-lg font-semibold tracking-wider text-xs uppercase bg-gradient-to-r from-gold-liquid via-gold-glow to-gold-liquid text-peacock-dark transition-all duration-300 shadow-[0_4px_20px_rgba(243,202,107,0.25)] hover:shadow-[0_4px_30px_rgba(243,202,107,0.5)] transform hover:scale-[1.01] outline-none flex items-center justify-center gap-2 ${
+                isSubmitting ? 'opacity-85 cursor-not-allowed' : 'cursor-pointer'
+              }`}
+            >
+              {isSubmitting ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-peacock-dark border-t-transparent rounded-full animate-spin"></div>
+                  <span>Connecting...</span>
+                </>
+              ) : (
+                <span className="font-sans font-bold text-peacock-dark">Request Auspicious Booking</span>
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* Success Modal Overlay */}
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+          {/* Modal Background Dimmer */}
+          <div className="absolute inset-0 bg-peacock-dark/80 backdrop-blur-md" onClick={resetForm} />
+          
+          {/* Glowing Glass Content Card */}
+          <div className="relative glass-panel-heavy rounded-2xl p-8 max-w-md w-full shadow-[0_15px_40px_rgba(243,202,107,0.2)] border-2 border-gold-liquid/30 text-center transform animate-float-slow">
+            {/* Saffron/Gold Accent light */}
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gold-liquid/20 blur-xl" />
+            
+            <div className="w-16 h-16 rounded-full bg-gold-liquid/10 border border-gold-liquid/30 flex items-center justify-center mx-auto mb-5 text-gold-liquid">
+              <CheckCircle2 size={32} />
+            </div>
+
+            <h4 className="font-devanagari text-3xl text-gold-liquid mb-2 select-none tracking-wide">
+              राधे राधे!
+            </h4>
+            <h5 className="font-english text-lg font-semibold text-ivory mb-4 tracking-wider">
+              Radhe Radhe!
+            </h5>
+            
+            <p className="text-gold-muted text-sm leading-relaxed mb-6">
+              Your devotional booking request has been successfully transmitted. Our management will respond to confirm details on your provided phone/WhatsApp number within <strong className="text-gold-liquid">4 hours</strong>.
+            </p>
+
+            <button
+              onClick={resetForm}
+              className="px-8 py-3 rounded-full bg-gold-liquid text-peacock-dark text-xs uppercase font-bold tracking-widest hover:bg-gold-glow hover:scale-105 transition-all duration-300 cursor-pointer shadow-md"
+            >
+              Pranam (Close)
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
