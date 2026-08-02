@@ -523,15 +523,15 @@
 
     <div class="spotlight reveal">
       <div class="tilt-card magnetic" id="tiltCard">
-        <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer">
-          <img src="https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200" alt="Madhav Rasik Award Winning Live Performance" />
+        <a href="https://youtu.be/nc4Xv6X5hbI" target="_blank" rel="noopener noreferrer">
+          <img src="award_perf1.jpg" alt="Madhav Rasik Featured Live Kirtan" />
           <div class="play-overlay"><div class="circle">▶</div></div>
         </a>
       </div>
       <div class="spotlight-meta">
         <h3 class="display">Featured: Mero Hai Barsana — Madhav Rasik (@Madhav_Rasik)</h3>
         <p>Filmed live during a Vrindavan Sandhya gathering, this soulful rendition of <em>Mero Hai Barsana</em> by Madhav Rasik leads devotees into pure ecstasy of Radhe-Radhe Mahamantra kirtan. Watch the full performance on YouTube.</p>
-        <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:14px; padding:10px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--saffron); font-weight:600; font-size:.8rem;">▶ Watch on YouTube @Madhav_Rasik</a>
+        <a href="https://youtu.be/nc4Xv6X5hbI" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:14px; padding:10px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--saffron); font-weight:600; font-size:.8rem;">▶ Watch Featured Video on YouTube ↗</a>
       </div>
     </div>
 
@@ -1012,15 +1012,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
   /* ================= Video grid ================= */
   var videos = [
-    { title:'Mero Hai Barsana — Award Winning Live Performance', cat:'live', dur:'12:04', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' },
-    { title:'Radhe Radhe Barsane Wali Radhe — Stage Performance 1', cat:'live', dur:'18:47', img:'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200' },
-    { title:'Shri Radha Kripa Kataksha — Stage Performance 2', cat:'live', dur:'15:30', img:'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200' },
-    { title:'Kunj Bihari Shri Haridas — Stage Performance 3', cat:'live', dur:'22:10', img:'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200' },
-    { title:'Kishori Kuch Aisa Inayat Ho Jaye — Studio Track', cat:'studio', dur:'6:32', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' },
-    { title:'Bhajo Radhe Govinda — 60 Second Reel', cat:'shorts', dur:'0:58', img:'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200' },
-    { title:'Radhe Tere Charnon Ki Agar Dhooli — Full Track', cat:'studio', dur:'8:15', img:'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200' },
-    { title:'Vrindavan Harmonium Kirtan — Reel', cat:'shorts', dur:'0:41', img:'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200' },
-    { title:'Barsana Dhaam Kirtan Night — Studio Mix', cat:'studio', dur:'5:52', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' }
+    { title:'Mero Hai Barsana — Live Vrindavan Kirtan', cat:'live', dur:'12:04', url:'https://youtu.be/nc4Xv6X5hbI', img:'award_perf1.jpg' },
+    { title:'Shri Radha Kripa Kataksha Stotram', cat:'studio', dur:'6:32', url:'https://youtu.be/BXh_A4drEPM', img:'stage_perf1.jpg' },
+    { title:'Radhe Radhe Barsane Wali Radhe — Live Kirtan', cat:'live', dur:'18:47', url:'https://youtu.be/IswEKQhQXfE', img:'stage_perf2.jpg' },
+    { title:'Kunj Bihari Shri Haridas — Bhajan Sandhya', cat:'live', dur:'15:30', url:'https://youtu.be/rzeWFfQlwbo', img:'stage_perf3.jpg' },
+    { title:'Kishori Kuch Aisa Inayat Ho Jaye', cat:'studio', dur:'8:15', url:'https://youtu.be/ulr9bZQkkJc', img:'award_perf1.jpg' },
+    { title:'Radhe Tere Charnon Ki Agar Dhooli — Shorts Reel', cat:'shorts', dur:'0:58', url:'https://youtu.be/dv9yMcuoTRU', img:'stage_perf1.jpg' },
+    { title:'Barsana Dhaam Kirtan Night Highlights', cat:'live', dur:'22:10', url:'https://youtu.be/08qOF0ILY7I', img:'stage_perf2.jpg' }
   ];
   var grid = document.getElementById('videoGrid');
   videos.forEach(function(v){
@@ -1028,8 +1026,8 @@ document.addEventListener('DOMContentLoaded', function(){
     card.className = 'video-card magnetic reveal';
     card.setAttribute('data-cat', v.cat);
     card.innerHTML =
-      '<div class="video-thumb img-frame"><a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer"><img data-src="'+v.img+'" alt="'+v.title+' thumbnail" /><span class="duration">'+v.dur+'</span></a></div>' +
-      '<div class="video-info"><h4>'+v.title+'</h4><a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer">Watch on YouTube @Madhav_Rasik ↗</a></div>';
+      '<div class="video-thumb img-frame"><a href="'+v.url+'" target="_blank" rel="noopener noreferrer"><img src="'+v.img+'" alt="'+v.title+' thumbnail" /><span class="duration">'+v.dur+'</span></a></div>' +
+      '<div class="video-info"><h4>'+v.title+'</h4><a href="'+v.url+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>';
     grid.appendChild(card);
   });
   document.getElementById('tabs').addEventListener('click', function(e){
@@ -1045,10 +1043,10 @@ document.addEventListener('DOMContentLoaded', function(){
 
   /* ================= Gallery masonry + lightbox ================= */
   var photos = [
-    'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200',
-    'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200',
-    'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200',
-    'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200'
+    'award_perf1.jpg',
+    'stage_perf1.jpg',
+    'stage_perf2.jpg',
+    'stage_perf3.jpg'
   ];
   var mgrid = document.getElementById('masonryGrid');
   photos.forEach(function(src){
