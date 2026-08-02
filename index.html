@@ -1,24 +1,1127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Radhe Govind Sangeet | Premium Devotional Artist & Vocalist</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Official portfolio of Canada's premier spiritual vocalist & musician, specializing in Hindi Krishna Bhajans, Kirtans, and Devotional Music for Private Kirtans, Temple Fundraisers, and Grand Jagrans." />
-    <meta name="keywords" content="Krishna Bhajans, Kirtan Artist Canada, Devotional Musician Toronto, Jagran Vocalist Vancouver, Spiritual Singer Brampton, Hindi Bhajans Live" />
-    <meta name="author" content="Radhe Govind Sangeet" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-peacock-dark text-ivory antialiased selection:bg-gold-liquid selection:text-peacock-dark overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Radhe Govind Sangeet — Devotional Vocalist &amp; Musician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#FBF6EA;
+    --bg-2:#F2E6C9;
+    --gold:#8C6A1F;
+    --saffron:#B34700;
+    --emerald:#026848;
+    --ivory:#1B1710;
+    --gold-muted:#6E5C3B;
+    --glass-bg:rgba(255,255,255,0.55);
+    --glass-border:rgba(140,106,31,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:radial-gradient(120% 100% at 50% -10%, var(--bg-2), var(--bg-1) 60%);
+    color:var(--ivory);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  img{max-width:100%; display:block;}
+  .devanagari{font-family:'Rozha One', serif;}
+  .display{font-family:'Cinzel', serif;}
 
+  /* focus visibility for a11y */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold); outline-offset:3px;
+  }
+
+  /* ===== Designer Background Cursor Aura ===== */
+  .cursor-ring{
+    position:fixed; top:0; left:0; width:46px; height:46px; border-radius:50%;
+    border:1.5px dashed rgba(140,106,31,0.5); pointer-events:none; z-index:100;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(243,202,107,0.28) 0%, rgba(179,71,0,0.08) 50%, transparent 75%);
+    box-shadow:0 0 25px rgba(243,202,107,0.35);
+    transition:width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), background .3s ease, border-color .3s ease;
+    animation:spinDesignerCursor 12s linear infinite;
+  }
+  .cursor-ring::after{
+    content:''; position:absolute; inset:5px; border-radius:50%;
+    border:1px solid rgba(179,71,0,0.35);
+  }
+  .cursor-ring.active{
+    width:76px; height:76px;
+    border-color:rgba(179,71,0,0.75);
+    background:radial-gradient(circle, rgba(243,202,107,0.45) 0%, rgba(179,71,0,0.15) 60%, transparent 85%);
+    box-shadow:0 0 40px rgba(243,202,107,0.55);
+  }
+  @keyframes spinDesignerCursor { to { transform:translate(-50%,-50%) rotate(360deg); } }
+  @media (max-width:900px){ .cursor-ring{display:none;} }
+
+  #cursor-trail{ position:fixed; inset:0; pointer-events:none; z-index:99; }
+  @media (max-width:900px){ #cursor-trail{display:none;} }
+
+  /* ===== Glass utility ===== */
+  .glass{
+    background:var(--glass-bg);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);
+  }
+
+  .container{ max-width:1280px; margin:0 auto; padding:0 6vw; }
+  section{ position:relative; }
+
+  /* ===== NAV ===== */
+  header.site-nav{
+    position:fixed; top:18px; left:0; right:0; z-index:500;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 4vw;
+  }
+  .logo{
+    font-family:'Cinzel', serif; font-weight:700; font-size:1.05rem;
+    letter-spacing:0.06em; color:var(--gold);
+    display:flex; flex-direction:column; line-height:1.1;
+  }
+  .logo span{ font-size:.6rem; font-weight:600; color:var(--gold-muted); letter-spacing:.18em; }
+  .pill-menu{
+    display:flex; align-items:center; gap:28px;
+    padding:12px 28px; border-radius:999px;
+    font-size:.82rem; font-weight:500; color:var(--gold-muted);
+  }
+  .pill-menu a{ transition:color .2s; white-space:nowrap; }
+  .pill-menu a:hover{ color:var(--gold); }
+  .tz-indicator{
+    font-size:.68rem; color:var(--gold); border-left:1px solid var(--glass-border); padding-left:16px;
+    letter-spacing:.05em; white-space:nowrap;
+  }
+  .nav-cta{
+    padding:11px 22px; border-radius:999px; border:1px solid var(--gold);
+    color:var(--gold); font-size:.8rem; font-weight:600; letter-spacing:.02em;
+    position:relative; overflow:hidden; background:rgba(243,202,107,0.06);
+  }
+  .nav-cta::before{
+    content:''; position:absolute; inset:-2px; border-radius:999px;
+    background:conic-gradient(from 0deg, transparent, var(--gold), transparent 30%);
+    animation:spin 3s linear infinite; z-index:-1; opacity:.55;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @media (max-width:900px){ .pill-menu{ display:none; } }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:150px 0 90px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.5fr 1fr; gap:64px; align-items:center; width:100%;
+  }
+  @media (max-width:980px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .loc-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 18px; border-radius:999px; font-size:.75rem;
+    color:var(--gold-muted); margin-bottom:28px;
+  }
+  h1.hero-title{
+    font-family:'Rozha One', serif; font-size:clamp(2rem, 4.4vw, 3.6rem);
+    line-height:1.25; margin-bottom:22px;
+    background:linear-gradient(100deg, var(--ivory) 20%, var(--gold) 45%, var(--saffron) 55%, var(--ivory) 80%);
+    background-size:250% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmer 7s linear infinite;
+  }
+  @keyframes shimmer{ to{ background-position:-250% center; } }
+  .hero-title .en{ display:block; font-family:'Cinzel', serif; font-size:.42em; font-weight:600; letter-spacing:.03em; margin-top:10px; }
+
+  .shloka{
+    font-family:'Rozha One', serif; font-size:1.3rem; color:#B34700;
+    line-height:2.1; margin-bottom:32px; max-width:580px; letter-spacing:0.04em;
+  }
+
+  .audio-hud{
+    display:flex; align-items:center; gap:16px; padding:14px 20px; border-radius:16px; max-width:420px;
+  }
+  .play-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--gold);
+    background:rgba(243,202,107,0.08); color:var(--gold); font-size:1rem;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .audio-meta{ flex:1; min-width:0; }
+  .audio-meta .track-name{ font-size:.78rem; font-weight:600; color:var(--ivory); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .audio-meta .track-sub{ font-size:.68rem; color:var(--gold-muted); }
+  canvas#viz{ height:28px; width:100px; flex-shrink:0; }
+
+  /* booking card */
+  .booking-card{
+    padding:34px 30px; border-radius:22px; perspective:1000px;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+  }
+  .booking-card:hover{ transform:rotateY(-5deg) rotateX(2deg); box-shadow:0 40px 80px -30px rgba(243,202,107,.15); }
+  .booking-card h3{ font-family:'Cinzel', serif; font-size:1.05rem; color:var(--gold); margin-bottom:6px; }
+  .booking-card p.sub{ font-size:.78rem; color:var(--gold-muted); margin-bottom:22px; }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:.68rem; letter-spacing:.05em; color:var(--gold-muted); margin-bottom:6px; text-transform:uppercase; }
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 14px; border-radius:10px; font-size:.85rem;
+    background:rgba(0,0,0,0.035); border:1px solid var(--glass-border); color:var(--ivory);
+  }
+  .field input::placeholder, .field textarea::placeholder{ color:rgba(197,178,136,.5); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .submit-btn{
+    width:100%; padding:14px; border-radius:10px; border:none; margin-top:6px;
+    background:linear-gradient(100deg, var(--saffron), var(--gold));
+    color:#1a1206; font-weight:700; font-size:.85rem; letter-spacing:.03em;
+    box-shadow:0 10px 30px -10px rgba(243,202,107,.5);
+  }
+
+  /* ===== Progressive reveal-on-scroll ===== */
+  .reveal{ opacity:0; transform:translateY(46px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-stagger.in > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in > *:nth-child(1){ transition-delay:.05s; }
+  .reveal-stagger.in > *:nth-child(2){ transition-delay:.14s; }
+  .reveal-stagger.in > *:nth-child(3){ transition-delay:.23s; }
+  .reveal-stagger.in > *:nth-child(4){ transition-delay:.32s; }
+  .reveal-stagger.in > *:nth-child(5){ transition-delay:.41s; }
+  .reveal-stagger.in > *:nth-child(6){ transition-delay:.5s; }
+  .reveal-stagger.in > *:nth-child(7){ transition-delay:.59s; }
+  .reveal-stagger.in > *:nth-child(8){ transition-delay:.68s; }
+  .reveal-stagger.in > *:nth-child(9){ transition-delay:.77s; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-stagger > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+
+  /* progressive image loading: shimmer skeleton -> soft-focus blur-in -> sharp */
+  .img-frame{ position:relative; overflow:hidden; background:linear-gradient(110deg, rgba(0,0,0,.05) 8%, rgba(0,0,0,.1) 18%, rgba(0,0,0,.05) 33%); background-size:200% 100%; animation:shimmerload 1.6s linear infinite; }
+  .img-frame img{ opacity:0; filter:blur(14px) saturate(1.1); transform:scale(1.06); transition:opacity .7s ease, filter .9s ease, transform .9s ease; }
+  .img-frame img.loaded{ opacity:1; filter:blur(0) saturate(1); transform:scale(1); }
+  .img-frame.settled{ animation:none; background:none; }
+  @keyframes shimmerload{ to{ background-position:-200% 0; } }
+
+  /* ===== 3D / experience section ===== */
+  .experience{ height:100vh; position:relative; overflow:hidden; background:radial-gradient(120% 100% at 50% -10%, #F2E6C9, #FBF6EA 70%); display:flex; align-items:center; justify-content:center; }
+  .exp-bg-aura{
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, rgba(243,202,107,0.45) 0%, rgba(179,71,0,0.12) 45%, rgba(251,246,234,0.95) 80%);
+  }
+  #three-canvas{ position:absolute; inset:0; z-index:2; }
+  .exp-fallback{
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center; z-index:1;
+    background:radial-gradient(circle at 50% 50%, rgba(243,202,107,.35), transparent 70%);
+  }
+  .exp-fallback .dust{ position:absolute; width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:.8; animation:float 6s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-40px);} }
+  .exp-caption{
+    position:absolute; bottom:60px; left:0; right:0; text-align:center; z-index:3; pointer-events:none;
+  }
+  .exp-caption .display{ color:#8C6A1F; font-size:1.8rem; letter-spacing:.05em; text-shadow:0 2px 12px rgba(140,106,31,0.25); }
+  .exp-caption p{ color:#B34700; font-size:.9rem; margin-top:6px; font-weight:600; }
+
+  /* mandala parallax section */
+  .mandala-wrap{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; opacity:.35; }
+  .mandala{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .mandala.m1{ width:900px; height:900px; }
+  .mandala.m2{ width:600px; height:600px; }
+
+  /* ===== YOUTUBE HUB ===== */
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .eyebrow{ font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--saffron); margin-bottom:12px; }
+  .section-head h2{ font-family:'Cinzel', serif; font-size:clamp(1.6rem,3vw,2.4rem); color:var(--ivory); }
+  .section-head h2 .hi{ font-family:'Rozha One',serif; color:var(--gold); font-size:1.1em; }
+
+  .stats-row{ display:flex; justify-content:center; gap:60px; flex-wrap:wrap; margin-bottom:70px; }
+  .stat{ text-align:center; }
+  .stat .num{ font-family:'Cinzel', serif; font-size:2.4rem; color:var(--gold); }
+  .stat .label{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-muted); margin-top:4px; }
+
+  .spotlight{
+    display:grid; grid-template-columns:1.2fr .8fr; gap:40px; margin-bottom:70px; align-items:center;
+  }
+  @media (max-width:900px){ .spotlight{ grid-template-columns:1fr; } }
+  .tilt-card{
+    position:relative; border-radius:22px; overflow:hidden; aspect-ratio:16/10;
+    border:1px solid var(--glass-border);
+  }
+  .tilt-card::before, .tilt-card::after{
+    content:''; position:absolute; width:46px; height:46px; border:2px solid var(--gold); opacity:.7; z-index:2;
+  }
+  .tilt-card::before{ top:14px; left:14px; border-right:none; border-bottom:none; }
+  .tilt-card::after{ bottom:14px; right:14px; border-left:none; border-top:none; }
+  .tilt-card img{ width:100%; height:100%; object-fit:cover; }
+  .play-overlay{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(5,10,18,.1), rgba(5,10,18,.7));
+  }
+  .play-overlay .circle{
+    width:68px; height:68px; border-radius:50%; border:1px solid var(--gold);
+    background:rgba(243,202,107,.12); display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:1.3rem;
+  }
+  .spotlight-meta h3{ font-family:'Cinzel',serif; color:var(--ivory); font-size:1.2rem; margin-bottom:10px; }
+  .spotlight-meta p{ color:var(--gold-muted); font-size:.85rem; line-height:1.7; }
+
+  .tabs{ display:flex; gap:10px; justify-content:center; margin-bottom:34px; flex-wrap:wrap; }
+  .tab-btn{
+    padding:9px 20px; border-radius:999px; border:1px solid var(--glass-border);
+    background:transparent; color:var(--gold-muted); font-size:.78rem; font-weight:500;
+    transition:all .25s;
+  }
+  .tab-btn.active{ background:rgba(243,202,107,.1); border-color:var(--gold); color:var(--gold); }
+
+  .video-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  @media (max-width:900px){ .video-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .video-grid{ grid-template-columns:1fr; } }
+  .video-card{ border-radius:16px; overflow:hidden; border:1px solid var(--glass-border); }
+  .video-thumb{ position:relative; aspect-ratio:16/9; overflow:hidden; }
+  .video-thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .video-card:hover .video-thumb img{ transform:scale(1.08); }
+  .duration{
+    position:absolute; bottom:8px; right:8px; background:rgba(5,10,18,.8); color:var(--gold);
+    font-size:.68rem; padding:2px 7px; border-radius:5px;
+  }
+  .video-info{ padding:14px 16px; }
+  .video-info h4{ font-size:.85rem; font-weight:600; color:var(--ivory); margin-bottom:4px; }
+  .video-info a{ font-size:.72rem; color:var(--gold); font-weight:600; }
+  .video-card[hidden]{ display:none; }
+
+  /* ===== Flute pull-quote ===== */
+  .flute-quote{
+    max-width:640px; margin:0 auto 56px; text-align:center; font-family:'Rozha One', serif;
+    font-size:clamp(1.1rem,2.2vw,1.5rem); line-height:1.6; color:var(--gold);
+    padding:34px 30px; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border);
+  }
+  .flute-quote .devanagari{ color:var(--saffron); font-size:1.3em; }
+  .flute-quote cite{ display:block; margin-top:14px; font-family:'Plus Jakarta Sans', sans-serif; font-style:normal; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-muted); }
+
+  /* ===== GALLERY ===== */
+  .masonry{ column-count:3; column-gap:16px; }
+  @media (max-width:900px){ .masonry{ column-count:2; } }
+  @media (max-width:560px){ .masonry{ column-count:1; } }
+  .masonry img{ width:100%; border-radius:14px; margin-bottom:16px; border:1px solid var(--glass-border); cursor:pointer; transition:transform .3s; }
+  .masonry img:hover{ transform:scale(1.02); }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(3,6,11,.92); z-index:2000;
+    display:none; align-items:center; justify-content:center; padding:5vw;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:90vw; max-height:85vh; border-radius:10px; }
+  .lightbox-close{
+    position:absolute; top:26px; right:34px; font-size:1.6rem; color:var(--gold); background:none; border:none;
+  }
+
+  /* ===== BIO / LYRICS ===== */
+  .bio-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  @media (max-width:900px){ .bio-grid{ grid-template-columns:1fr; } }
+  .bio-grid h2{ font-family:'Cinzel',serif; font-size:1.8rem; margin-bottom:10px; }
+  .bio-grid h2 .hi{ font-family:'Rozha One', serif; color:var(--gold); }
+  .bio-grid p{ color:var(--gold-muted); line-height:1.85; font-size:.92rem; margin-bottom:16px; }
+
+  .accordion-item{ border-bottom:1px solid var(--glass-border); }
+  .accordion-head{
+    width:100%; background:none; border:none; color:var(--ivory); text-align:left;
+    display:flex; justify-content:space-between; align-items:center; padding:20px 4px; font-size:1rem; font-weight:600;
+  }
+  .accordion-head .plus{ color:var(--gold); transition:transform .3s; font-size:1.2rem; }
+  .accordion-item.open .plus{ transform:rotate(45deg); }
+  .accordion-body{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .accordion-item.open .accordion-body{ max-height:400px; }
+  .accordion-inner{ padding:0 4px 26px; }
+  .accordion-inner .devanagari{ font-size:1.15rem; color:var(--gold); line-height:2; margin-bottom:10px; }
+  .accordion-inner .translit{ font-style:italic; color:var(--ivory); font-size:.85rem; margin-bottom:10px; }
+  .accordion-inner .raag{ font-size:.72rem; color:var(--gold-muted); letter-spacing:.05em; text-transform:uppercase; margin-bottom:14px; }
+  .sample-btn{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
+    border:1px solid var(--glass-border); background:rgba(0,0,0,.03); color:var(--gold-muted); font-size:.75rem;
+  }
+  .sample-btn .bars{ display:flex; gap:2px; align-items:flex-end; height:10px; }
+  .sample-btn .bars i{ width:2px; background:var(--gold); display:block; height:3px; transition:height .2s; }
+  .sample-btn.playing .bars i{ animation:barbounce .7s ease-in-out infinite; }
+  .sample-btn .bars i:nth-child(2){ animation-delay:.15s; }
+  .sample-btn .bars i:nth-child(3){ animation-delay:.3s; }
+  @keyframes barbounce{ 0%,100%{ height:3px; } 50%{ height:10px; } }
+
+  /* ===== FOOTER ===== */
+  footer{ padding:70px 0 40px; border-top:1px solid var(--glass-border); margin-top:60px; }
+  .footer-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; margin-bottom:40px; }
+  .lang-toggle{ display:inline-flex; border:1px solid var(--glass-border); border-radius:999px; overflow:hidden; }
+  .lang-toggle button{ padding:8px 16px; background:none; border:none; color:var(--gold-muted); font-size:.75rem; font-weight:600; }
+  .lang-toggle button.active{ background:var(--gold); color:#1a1206; }
+  .footer-badge{ font-size:.75rem; color:var(--gold-muted); display:flex; align-items:center; gap:8px; }
+  .footer-bottom{ font-size:.72rem; color:var(--gold-muted); text-align:center; opacity:.7; }
+  [data-hi]{ display:none; }
+  body.lang-hi [data-en]{ display:none; }
+  body.lang-hi [data-hi]{ display:inline; }
+
+  /* mobile booking drawer trigger */
+  .mobile-book-trigger{ display:none; }
+  @media (max-width:980px){
+    .mobile-book-trigger{
+      display:block; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:400;
+      padding:13px 26px; border-radius:999px; border:1px solid var(--gold); background:var(--bg-1); color:var(--gold);
+      font-weight:600; font-size:.82rem; box-shadow:0 10px 30px rgba(0,0,0,.5);
+    }
+  }
+
+  /* audio toast */
+  .audio-toast{
+    position:fixed; bottom:24px; right:24px; z-index:600; padding:12px 20px; border-radius:999px;
+    font-size:.78rem; color:var(--gold-muted); transform:translateY(120%); transition:transform .5s;
+  }
+  .audio-toast.show{ transform:translateY(0); }
+
+  /* confetti modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(3,6,11,.85); z-index:3000; display:none; align-items:center; justify-content:center;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ padding:44px 40px; border-radius:20px; text-align:center; max-width:380px; }
+  .modal-box .display{ color:var(--gold); font-size:1.4rem; margin-bottom:12px; }
+  .modal-box p{ color:var(--gold-muted); font-size:.85rem; margin-bottom:20px; }
+  .modal-box button{ padding:10px 24px; border-radius:999px; border:1px solid var(--gold); background:none; color:var(--gold); font-size:.8rem; }
+  #confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:3001; }
+</style>
+</head>
+<body>
+
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="cursor-trail"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- NAV -->
+<header class="site-nav">
+  <div class="logo">Madhav Rasik<span>DEVOTIONAL VOCALIST &amp; MUSICIAN • @Madhav_Rasik</span></div>
+  <nav class="pill-menu glass">
+    <a href="#experience" class="magnetic">Experience</a>
+    <a href="#music" class="magnetic">Music</a>
+    <a href="#gallery" class="magnetic">Gallery</a>
+    <a href="#story" class="magnetic">Story</a>
+    <span class="tz-indicator" id="tzClock">Toronto / Vancouver Time</span>
+  </nav>
+  <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" class="nav-cta magnetic">▶ YouTube @Madhav_Rasik</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="loc-pill glass">📍 Official Channel: youtube.com/@madhav_rasik • Serving Canada &amp; Worldwide</div>
+      <h1 class="hero-title devanagari">
+        श्री राधा रानी के पावन सुर
+        <span class="en">Devotional Kirtans by Madhav Rasik (@Madhav_Rasik)</span>
+      </h1>
+      <p class="shloka devanagari" id="shlokaText">राधे तू बड़भागिनी, कौन तपस्या कीन।<br>तीन लोक तारन तरन, सो तेरे आधीन॥</p>
+
+      <div class="audio-hud glass">
+        <button class="play-btn magnetic" id="playBtn" aria-label="Play sample track">▶</button>
+        <div class="audio-meta">
+          <div class="track-name">Mero Hai Barsana — Live Kirtan</div>
+          <div class="track-sub">Madhav Rasik (@Madhav_Rasik) • Vrindavan Series</div>
+        </div>
+        <canvas id="viz" width="100" height="28"></canvas>
+      </div>
+
+      <!-- Social Media Links Bar -->
+      <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
+        <a href="https://facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--gold);">📘 Facebook</a>
+        <a href="https://instagram.com/madhav_10008" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--saffron);">📸 Instagram</a>
+        <a href="https://twitter.com/Madhav_1008?t=Jpf1cQZvEg0CWIN4muI3hQ&amp;s=09" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--gold);">🐦 Twitter / X</a>
+        <a href="https://youtube.com/channel/UCooudEoI_auUxUXFeQGiyaA" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--saffron);">▶ YouTube</a>
+      </div>
+    </div>
+
+    <div id="book">
+      <form class="booking-card glass reveal" id="bookingForm">
+        <h3 class="display">Reserve a Kirtan</h3>
+        <p class="sub">We typically respond within 4 hours.</p>
+        <div class="field">
+          <label for="fName">Name</label>
+          <input id="fName" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="fPhone">WhatsApp / Phone</label>
+          <input id="fPhone" type="tel" placeholder="+1 (___) ___-____" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fType">Event Type</label>
+            <select id="fType">
+              <option>Private Kirtan</option>
+              <option>Jagran</option>
+              <option>Festival</option>
+              <option>Virtual</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCity">City / Province</label>
+            <input id="fCity" type="text" placeholder="Brampton, Surrey..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fDate">Date</label>
+          <input id="fDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="fMsg">Message</label>
+          <textarea id="fMsg" rows="2" placeholder="Tell us about your event"></textarea>
+        </div>
+        <button type="submit" class="submit-btn magnetic">Send Booking Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 3D EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-bg-aura"></div>
+  <canvas id="three-canvas" style="cursor:grab;"></canvas>
+  <div class="exp-fallback" id="expFallback"></div>
+  <div class="exp-caption">
+    <div class="display">3D Interactive Bansuri</div>
+    <p>✨ Click & Drag anywhere on screen to rotate 360° in 3D space ✨</p>
+  </div>
+</section>
+
+<!-- MANDALA PARALLAX WRAPPER + MUSIC -->
+<section id="music" style="padding:100px 0;">
+  <div class="mandala-wrap">
+    <svg class="mandala m1" id="mandala1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#F3CA6B" stroke-width="0.4">
+        <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/>
+        <g id="petals1"></g>
+      </g>
+    </svg>
+    <svg class="mandala m2" id="mandala2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#E66A00" stroke-width="0.5">
+        <circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="60"/>
+        <g id="petals2"></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Radha Rani Kirtan Series</div>
+      <h2>The <span class="hi devanagari">श्री राधा</span> Melodies Hub</h2>
+    </div>
+
+    <div class="stats-row reveal-stagger">
+      <div class="stat"><div class="num" data-target="1270" id="statSubs">0</div><div class="label">Subscribers (@Madhav_Rasik)</div></div>
+      <div class="stat"><div class="num" data-target="235621" id="statViews">0</div><div class="label">Total Kirtan Views</div></div>
+      <div class="stat"><div class="num" data-target="78" id="statTracks">0</div><div class="label">Devotional Videos</div></div>
+    </div>
+
+    <div class="spotlight reveal">
+      <div class="tilt-card magnetic" id="tiltCard">
+        <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer">
+          <img src="https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200" alt="Madhav Rasik Award Winning Live Performance" />
+          <div class="play-overlay"><div class="circle">▶</div></div>
+        </a>
+      </div>
+      <div class="spotlight-meta">
+        <h3 class="display">Featured: Mero Hai Barsana — Madhav Rasik (@Madhav_Rasik)</h3>
+        <p>Filmed live during a Vrindavan Sandhya gathering, this soulful rendition of <em>Mero Hai Barsana</em> by Madhav Rasik leads devotees into pure ecstasy of Radhe-Radhe Mahamantra kirtan. Watch the full performance on YouTube.</p>
+        <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:14px; padding:10px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--saffron); font-weight:600; font-size:.8rem;">▶ Watch on YouTube @Madhav_Rasik</a>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active magnetic" data-filter="all">All Melodies</button>
+      <button class="tab-btn magnetic" data-filter="live">Live Kirtans</button>
+      <button class="tab-btn magnetic" data-filter="shorts">Shorts &amp; Reels</button>
+      <button class="tab-btn magnetic" data-filter="studio">Studio Tracks</button>
+    </div>
+
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:100px 0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Moments of Divine Grace</div>
+      <h2>Stage, Temple &amp; <span class="hi devanagari">राधा सत्संग</span></h2>
+    </div>
+    <blockquote class="flute-quote reveal">
+      <span class="devanagari">"</span>जहाँ राधा नाम का संकीर्तन होता है, वहाँ सर्वेश्वर श्री कृष्ण स्वयं निवास करते हैं।<span class="devanagari">"</span>
+      <cite>— Shri Vrindavan Mahatmya</cite>
+    </blockquote>
+    <div class="masonry" id="masonryGrid"></div>
+  </div>
+</section>
+
+<!-- BIO + LYRICS -->
+<section id="story" style="padding:100px 0 140px;">
+  <div class="container bio-grid">
+    <div class="reveal">
+      <h2>The Journey of Devotion &amp; Faith<br><span class="hi devanagari">श्री राधा कृपा और संगीत</span></h2>
+      <p>Nurtured from childhood in the divine love of Shri Radha Rani — from a holy ashram tradition in Delhi to weekend satsangs across Mississauga — the artist grew up dedicating every raag and melody to Kishori Ji's lotus feet.</p>
+      <p>Today, that voice fills temple halls from Brampton to Surrey to Calgary, drawing second-generation Indo-Canadian families into the ecstatic bliss of Radhe-Radhe call-and-response kirtan and sacred Vrindavan bhajans.</p>
+      <p>Every satsang, jagran, and festival is performed not as a musical concert, but as a humble flower of devotion offered at the lotus feet of Shri Radha Rani and Banke Bihari.</p>
+    </div>
+    <div class="reveal">
+      <div class="accordion-item open">
+        <button class="accordion-head magnetic">Kishori Kuch Aisa Inayat Ho Jaye <span class="plus">+</span></button>
+        <div class="accordion-body" style="max-height:400px;">
+          <div class="accordion-inner">
+            <div class="devanagari">किशोरी कुछ ऐसा इंतज़ाम हो जाए।<br>जुबां पे राधा राधा नाम हो जाए॥</div>
+            <div class="translit">Kishori Kuch Aisa Inayat Ho Jaye, Juban Pe Radha Radha Naam Ho Jaye.</div>
+            <div class="raag">Raag Vrindavani Sarang</div>
+            <button class="sample-btn magnetic" data-sample="1"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head magnetic">Radhe Radhe Barsane Wali Radhe <span class="plus">+</span></button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <div class="devanagari">राधे राधे बरसाने वाली राधे।<br>श्री राधिके महारानी की जय॥</div>
+            <div class="translit">Radhe Radhe Barsane Wali Radhe, Shri Radhike Maharani Ki Jai.</div>
+            <div class="raag">Raag Yaman</div>
+            <button class="sample-btn magnetic" data-sample="2"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head magnetic">Shri Radha Kripa Kataksha Stotram <span class="plus">+</span></button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <div class="devanagari">मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणी।<br>प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनी॥</div>
+            <div class="translit">Munindra-vrinda-vandite triloka-shoka-harini, Prasanna-vaktra-pankaje nikunja-bhu-vilasini.</div>
+            <div class="raag">Raag Bhairavi</div>
+            <button class="sample-btn magnetic" data-sample="3"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="lang-toggle">
+        <button class="active" id="langEn">EN</button>
+        <button id="langHi">HI</button>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:.8rem; font-weight:600; color:var(--gold);">
+        <a href="https://facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="magnetic">Facebook ↗</a>
+        <a href="https://instagram.com/madhav_10008" target="_blank" rel="noopener noreferrer" class="magnetic">Instagram ↗</a>
+        <a href="https://twitter.com/Madhav_1008?t=Jpf1cQZvEg0CWIN4muI3hQ&amp;s=09" target="_blank" rel="noopener noreferrer" class="magnetic">Twitter / X ↗</a>
+        <a href="https://youtube.com/channel/UCooudEoI_auUxUXFeQGiyaA" target="_blank" rel="noopener noreferrer" class="magnetic">YouTube ↗</a>
+      </div>
+      <div class="footer-badge">🍁 Available for Bookings across Canada &amp; US</div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Radhe Govind Sangeet. Dedicated to the Lotus Feet of Shri Radha Rani. Made in Ontario, Canada.</span>
+      <span data-hi>© 2026 राधे गोविन्द संगीत। श्री लाडली जू के श्री चरणों में समर्पित। कनाडा में निर्मित।</span>
+    </div>
+  </div>
+</footer>
+
+<button class="mobile-book-trigger magnetic" id="mobileBookBtn">⚡ Quick Booking</button>
+
+<div class="audio-toast glass" id="audioToast">Tap for Divine Sound 🔔</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="Enlarged gallery photo" />
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box glass">
+    <div class="display">Radhe Radhe! 🙏</div>
+    <p>We will respond within 4 hours.</p>
+    <button id="modalClose" class="magnetic">Close</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+
+  /* ================= Timezone clock ================= */
+  function updateClock(){
+    try{
+      var t = new Date().toLocaleTimeString('en-US', { timeZone:'America/Toronto', hour:'2-digit', minute:'2-digit' });
+      document.getElementById('tzClock').textContent = 'Toronto ' + t + ' EST';
+    }catch(e){}
+  }
+  updateClock(); setInterval(updateClock, 30000);
+
+  /* ================= Magnetic cursor ================= */
+  var ring = document.getElementById('cursorRing');
+  var mx=0,my=0, rx=0, ry=0;
+  window.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; });
+  (function loop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.transform = 'translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('.magnetic').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ ring.classList.add('active'); });
+    el.addEventListener('mouseleave', function(){ ring.classList.remove('active'); });
+  });
+
+  /* ================= Global cursor trail (gold dust) ================= */
+  var trailCanvas = document.getElementById('cursor-trail');
+  var tctx = trailCanvas.getContext('2d');
+  function sizeTrail(){ trailCanvas.width = window.innerWidth; trailCanvas.height = window.innerHeight; }
+  sizeTrail(); window.addEventListener('resize', sizeTrail);
+  var trailParticles = [];
+  var lastTrailTime = 0;
+  window.addEventListener('mousemove', function(e){
+    var now = performance.now();
+    if(now - lastTrailTime < 28) return;
+    lastTrailTime = now;
+    trailParticles.push({
+      x: e.clientX, y: e.clientY,
+      vx:(Math.random()-0.5)*0.6, vy:-Math.random()*0.5-0.2,
+      size: Math.random()*2.4+1.2, life: 1,
+      color: Math.random() > 0.5 ? '140,106,31' : '179,71,0'
+    });
+    if(trailParticles.length > 120) trailParticles.shift();
+  });
+  (function drawTrail(){
+    requestAnimationFrame(drawTrail);
+    tctx.clearRect(0,0,trailCanvas.width, trailCanvas.height);
+    for(var i=trailParticles.length-1;i>=0;i--){
+      var p = trailParticles[i];
+      p.x += p.vx; p.y += p.vy; p.life -= 0.022;
+      if(p.life<=0){ trailParticles.splice(i,1); continue; }
+      tctx.beginPath();
+      tctx.fillStyle = 'rgba('+p.color+','+(p.life*0.6)+')';
+      tctx.arc(p.x, p.y, p.size*p.life, 0, Math.PI*2);
+      tctx.fill();
+    }
+  })();
+
+  /* ================= Shloka smooth fade-in ================= */
+  var shlokaEl = document.getElementById('shlokaText');
+  if(shlokaEl){
+    if(window.gsap){
+      gsap.from(shlokaEl, { opacity:0, y:12, duration:0.9, delay:0.3, ease:'power2.out' });
+    }
+  }
+
+  /* ================= Audio HUD visualizer (simulated) ================= */
+  var vizCanvas = document.getElementById('viz');
+  var vctx = vizCanvas.getContext('2d');
+  var playing = false;
+  var bars = new Array(20).fill(2);
+  function drawViz(){
+    vctx.clearRect(0,0,100,28);
+    var w = 100/bars.length;
+    for(var i=0;i<bars.length;i++){
+      if(playing){ bars[i] += (Math.random()*6-3); bars[i]=Math.max(2,Math.min(26,bars[i])); }
+      else { bars[i] = 2; }
+      vctx.fillStyle = '#F3CA6B';
+      vctx.fillRect(i*w+1, 28-bars[i], w-2, bars[i]);
+    }
+    requestAnimationFrame(drawViz);
+  }
+  drawViz();
+  document.getElementById('playBtn').addEventListener('click', function(){
+    playing = !playing;
+    this.textContent = playing ? '❚❚' : '▶';
+  });
+
+  /* ================= Booking form submit + confetti ================= */
+  var form = document.getElementById('bookingForm');
+  var modalOverlay = document.getElementById('modalOverlay');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    fireConfetti();
+    modalOverlay.classList.add('open');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){ modalOverlay.classList.remove('open'); });
+
+  var confettiCanvas = document.getElementById('confetti-canvas');
+  var cctx = confettiCanvas.getContext('2d');
+  function resizeConfetti(){ confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+  resizeConfetti(); window.addEventListener('resize', resizeConfetti);
+  function fireConfetti(){
+    var particles = [];
+    var colors = ['#F3CA6B','#E66A00','#FDFBF7'];
+    for(var i=0;i<120;i++){
+      particles.push({
+        x: window.innerWidth/2, y: window.innerHeight/2,
+        vx:(Math.random()-0.5)*14, vy:(Math.random()-1)*14,
+        size: Math.random()*5+2, color: colors[Math.floor(Math.random()*colors.length)],
+        life: 100
+      });
+    }
+    (function anim(){
+      cctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+      var alive = false;
+      particles.forEach(function(p){
+        if(p.life<=0) return;
+        alive = true;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life -= 1.5;
+        cctx.globalAlpha = Math.max(p.life/100,0);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      cctx.globalAlpha = 1;
+      if(alive) requestAnimationFrame(anim);
+    })();
+  }
+
+  if(window.gsap && window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); }
+
+  /* ================= Three.js flute + particles ================= */
+  var canvas = document.getElementById('three-canvas');
+  var fallback = document.getElementById('expFallback');
+  var webglOK = (function(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } })();
+
+  if(webglOK && window.THREE){
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, canvas.parentElement.clientWidth/canvas.parentElement.clientHeight, 0.1, 100);
+    camera.position.set(0,0,5.8);
+    var renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    function sizeRenderer(){
+      var w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
+      renderer.setSize(w,h); camera.aspect = w/h; camera.updateProjectionMatrix();
+    }
+    sizeRenderer(); window.addEventListener('resize', sizeRenderer);
+
+    // High intensity golden lighting
+    var keyLight = new THREE.DirectionalLight(0xFFDF94, 4.0);
+    keyLight.position.set(5,5,7); scene.add(keyLight);
+    var backLight = new THREE.DirectionalLight(0xFF8800, 2.5);
+    backLight.position.set(-5,-3,-5); scene.add(backLight);
+    var fillLight = new THREE.PointLight(0xF3CA6B, 3.0, 15);
+    fillLight.position.set(0,0,5); scene.add(fillLight);
+    scene.add(new THREE.AmbientLight(0xFFF0C2, 2.2));
+
+    var fluteGroup = new THREE.Group();
+    
+    // Rich radiant gold metallic material
+    var fluteMat = new THREE.MeshStandardMaterial({
+      color: 0xFFD700,
+      metalness: 0.98,
+      roughness: 0.12,
+      emissive: 0x553300,
+      emissiveIntensity: 0.4
+    });
+
+    // 3D Flute Body (cylinder)
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 5.2, 48), fluteMat);
+    body.rotation.z = Math.PI / 2;
+    fluteGroup.add(body);
+
+    // Banded brass / saffron rings
+    var ringMat = new THREE.MeshStandardMaterial({ color: 0xE66A00, metalness: 1, roughness: 0.1 });
+    for(var r=0; r<6; r++){
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.025, 16, 36), ringMat);
+      ring.rotation.y = Math.PI / 2;
+      ring.position.x = -2.2 + r * 0.88;
+      fluteGroup.add(ring);
+    }
+
+    // 7 Finger Holes
+    var holeMat = new THREE.MeshStandardMaterial({ color: 0x050A12, metalness: 0.1, roughness: 0.8 });
+    for(var i=0; i<7; i++){
+      var hole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 16), holeMat);
+      hole.rotation.x = Math.PI / 2;
+      hole.position.x = -2.0 + i * 0.62;
+      hole.position.y = 0.16;
+      fluteGroup.add(hole);
+    }
+
+    // Central radiant gold aura sprite
+    var glowCanvas = document.createElement('canvas');
+    glowCanvas.width = glowCanvas.height = 256;
+    var gctx = glowCanvas.getContext('2d');
+    var grad = gctx.createRadialGradient(128,128,0,128,128,128);
+    grad.addColorStop(0,'rgba(255,223,148,0.95)');
+    grad.addColorStop(0.35,'rgba(243,202,107,0.5)');
+    grad.addColorStop(1,'rgba(243,202,107,0)');
+    gctx.fillStyle = grad; gctx.fillRect(0,0,256,256);
+    var glowTex = new THREE.CanvasTexture(glowCanvas);
+    var glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
+    glowSprite.scale.set(7.5,7.5,1);
+    fluteGroup.add(glowSprite);
+    scene.add(fluteGroup);
+
+    // Diya orbiting point light
+    var diyaLight = new THREE.PointLight(0xF3CA6B, 3.5, 10);
+    var diyaSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, color:0xE66A00 }));
+    diyaSprite.scale.set(1.4,1.4,1);
+    diyaLight.add(diyaSprite);
+    scene.add(diyaLight);
+
+    // Floating Gold Dust
+    function makeParticleLayer(count, spread, size, color, opacity){
+      var positions = new Float32Array(count*3);
+      for(var p=0;p<count;p++){
+        positions[p*3] = (Math.random()-0.5)*spread;
+        positions[p*3+1] = (Math.random()-0.5)*(spread*0.6);
+        positions[p*3+2] = (Math.random()-0.5)*spread*0.7;
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+      var mat = new THREE.PointsMaterial({ color:color, size:size, transparent:true, opacity:opacity, blending:THREE.AdditiveBlending, depthWrite:false });
+      var pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      return { geo:geo, pts:pts, count:count };
+    }
+    var nearParticles = makeParticleLayer(320, 10, 0.065, 0xF3CA6B, 0.95);
+    var farParticles  = makeParticleLayer(380, 16, 0.035, 0xE66A00, 0.6);
+
+    /* ===== 360 DEGREE INTERACTIVE ROTATION ===== */
+    var isDragging = false;
+    var previousPointerPosition = { x: 0, y: 0 };
+    var currentRotX = 0;
+    var currentRotY = 0;
+    var velX = 0;
+    var velY = 0;
+
+    canvas.addEventListener('pointerdown', function(e){
+      isDragging = true;
+      previousPointerPosition = { x: e.clientX, y: e.clientY };
+      canvas.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('pointermove', function(e){
+      if (!isDragging) return;
+      var deltaX = e.clientX - previousPointerPosition.x;
+      var deltaY = e.clientY - previousPointerPosition.y;
+
+      velY = deltaX * 0.008;
+      velX = deltaY * 0.008;
+
+      currentRotY += velY;
+      currentRotX += velX;
+
+      previousPointerPosition = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('pointerup', function(){
+      if(isDragging){
+        isDragging = false;
+        canvas.style.cursor = 'grab';
+      }
+    });
+
+    var clock = new THREE.Clock();
+    var fps = 60, frameCount = 0, lastCheck = performance.now(), tooSlow=false;
+    function animate(){
+      if(tooSlow) return;
+      requestAnimationFrame(animate);
+      var t = clock.getElapsedTime();
+
+      if (!isDragging) {
+        // Continuous smooth 360° auto-spin with momentum decay
+        currentRotY += 0.008 + velY;
+        velY *= 0.95;
+        velX *= 0.95;
+        currentRotX += velX;
+      }
+
+      fluteGroup.rotation.x = currentRotX;
+      fluteGroup.rotation.y = currentRotY;
+      fluteGroup.position.y = Math.sin(t*0.8)*0.2;
+
+      diyaLight.position.set(Math.cos(t*0.6)*3.0, Math.sin(t*0.9)*1.2 + 0.4, Math.sin(t*0.6)*3.0);
+      diyaSprite.material.opacity = 0.75 + Math.sin(t*8)*0.2;
+
+      nearParticles.pts.rotation.y = t*0.03;
+      farParticles.pts.rotation.y = -t*0.015;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  } else {
+    showFallback();
+  }
+
+  function showFallback(){
+    fallback.style.display = 'flex';
+    for(var i=0;i<24;i++){
+      var d = document.createElement('div');
+      d.className = 'dust';
+      d.style.left = Math.random()*100+'%';
+      d.style.top = Math.random()*100+'%';
+      d.style.animationDelay = (Math.random()*4)+'s';
+      d.style.animationDuration = (4+Math.random()*4)+'s';
+      fallback.appendChild(d);
+    }
+  }
+
+  /* ================= Mandala parallax via GSAP ScrollTrigger ================= */
+  ['petals1','petals2'].forEach(function(id, idx){
+    var g = document.getElementById(id);
+    var n = idx===0?12:8;
+    for(var i=0;i<n;i++){
+      var ang = (360/n)*i;
+      var line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1','100'); line.setAttribute('y1','20');
+      line.setAttribute('x2','100'); line.setAttribute('y2','45');
+      line.setAttribute('transform','rotate('+ang+' 100 100)');
+      g.appendChild(line);
+    }
+  });
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('#mandala1', {
+      rotation:360, ease:'none', transformOrigin:'center center',
+      scrollTrigger:{ trigger:'body', start:'top top', end:'bottom bottom', scrub:1.5 }
+    });
+    gsap.to('#mandala2', {
+      rotation:-360, ease:'none', transformOrigin:'center center',
+      scrollTrigger:{ trigger:'body', start:'top top', end:'bottom bottom', scrub:0.6 }
+    });
+    gsap.utils.toArray('.stat .num').forEach(function(el){
+      ScrollTrigger.create({
+        trigger: el, start:'top 85%', once:true,
+        onEnter: function(){ animateCount(el); }
+      });
+    });
+  } else {
+    document.querySelectorAll('.stat .num').forEach(animateCount);
+  }
+
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-target'),10);
+    var start = 0, dur = 1600, startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts-startTime)/dur, 1);
+      var val = Math.floor(progress*target);
+      el.textContent = val.toLocaleString();
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ================= Video grid ================= */
+  var videos = [
+    { title:'Mero Hai Barsana — Award Winning Live Performance', cat:'live', dur:'12:04', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' },
+    { title:'Radhe Radhe Barsane Wali Radhe — Stage Performance 1', cat:'live', dur:'18:47', img:'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200' },
+    { title:'Shri Radha Kripa Kataksha — Stage Performance 2', cat:'live', dur:'15:30', img:'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200' },
+    { title:'Kunj Bihari Shri Haridas — Stage Performance 3', cat:'live', dur:'22:10', img:'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200' },
+    { title:'Kishori Kuch Aisa Inayat Ho Jaye — Studio Track', cat:'studio', dur:'6:32', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' },
+    { title:'Bhajo Radhe Govinda — 60 Second Reel', cat:'shorts', dur:'0:58', img:'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200' },
+    { title:'Radhe Tere Charnon Ki Agar Dhooli — Full Track', cat:'studio', dur:'8:15', img:'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200' },
+    { title:'Vrindavan Harmonium Kirtan — Reel', cat:'shorts', dur:'0:41', img:'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200' },
+    { title:'Barsana Dhaam Kirtan Night — Studio Mix', cat:'studio', dur:'5:52', img:'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200' }
+  ];
+  var grid = document.getElementById('videoGrid');
+  videos.forEach(function(v){
+    var card = document.createElement('div');
+    card.className = 'video-card magnetic reveal';
+    card.setAttribute('data-cat', v.cat);
+    card.innerHTML =
+      '<div class="video-thumb img-frame"><a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer"><img data-src="'+v.img+'" alt="'+v.title+' thumbnail" /><span class="duration">'+v.dur+'</span></a></div>' +
+      '<div class="video-info"><h4>'+v.title+'</h4><a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer">Watch on YouTube @Madhav_Rasik ↗</a></div>';
+    grid.appendChild(card);
+  });
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('.video-card').forEach(function(c){
+      c.hidden = !(f==='all' || c.getAttribute('data-cat')===f);
+    });
+  });
+
+  /* ================= Gallery masonry + lightbox ================= */
+  var photos = [
+    'https://lh3.googleusercontent.com/d/1-pFy93i6OhYSQGbakxnAdVHASEdUuC4A=s1200',
+    'https://lh3.googleusercontent.com/d/1fum-dunQEZHqT45q4Y8K3BiOpGULcQt-=s1200',
+    'https://lh3.googleusercontent.com/d/1NVeynX3kepOCNi6UR8PZi7MZEjdr_4Iv=s1200',
+    'https://lh3.googleusercontent.com/d/1gw_FDAy-__TApgag81DmkpVqCxoz8JbG=s1200'
+  ];
+  var mgrid = document.getElementById('masonryGrid');
+  photos.forEach(function(src){
+    var img = document.createElement('img');
+    img.src = src; img.className = 'magnetic reveal';
+    img.addEventListener('click', function(){
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+    mgrid.appendChild(img);
+  });
+  document.getElementById('lightboxClose').addEventListener('click', function(){
+    document.getElementById('lightbox').classList.remove('open');
+  });
+
+  /* ================= Accordions ================= */
+  document.querySelectorAll('.accordion-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var item = this.parentElement;
+      item.classList.toggle('open');
+    });
+  });
+
+  /* ================= Language toggle ================= */
+  document.getElementById('langEn').addEventListener('click', function(){
+    document.body.classList.remove('lang-hi');
+    this.classList.add('active');
+    document.getElementById('langHi').classList.remove('active');
+  });
+  document.getElementById('langHi').addEventListener('click', function(){
+    document.body.classList.add('lang-hi');
+    this.classList.add('active');
+    document.getElementById('langEn').classList.remove('active');
+  });
+
+  /* ================= Intersection Observer for progressive reveal & lazy images ================= */
+  var reveals = document.querySelectorAll('.reveal, .reveal-stagger');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(function(r){ observer.observe(r); });
+
+  // Lazy images load with blur-up animation
+  var lazyImgs = document.querySelectorAll('img[data-src]');
+  var imgObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var img = entry.target;
+        img.src = img.getAttribute('data-src');
+        img.addEventListener('load', function(){
+          img.classList.add('loaded');
+          if(img.parentElement) img.parentElement.classList.add('settled');
+        });
+        imgObserver.unobserve(img);
+      }
+    });
+  }, { rootMargin: '100px' });
+  lazyImgs.forEach(function(img){ imgObserver.observe(img); });
+
+  /* ================= Mobile booking button scroll ================= */
+  var mobileBookBtn = document.getElementById('mobileBookBtn');
+  if(mobileBookBtn){
+    mobileBookBtn.addEventListener('click', function(){
+      document.getElementById('book').scrollIntoView({ behavior:'smooth' });
+    });
+  }
+
+});
+</script>
+</body>
+</html>

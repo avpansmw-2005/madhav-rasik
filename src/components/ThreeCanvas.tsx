@@ -1,68 +1,80 @@
 import React, { useRef, useState, useEffect, Suspense } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Check if WebGL is supported
-function isWebGLAvailable() {
-  try {
-    const canvas = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-  } catch (e) {
-    return false;
-  }
-}
 
-// 3D Flute (Bansuri) Component
+// 3D Flute (Bansuri) Component with 360° Drag Rotation
 const Flute: React.FC = () => {
   const groupRef = useRef<THREE.Group>(null);
-  const { size } = useThree();
-  const mouse = useRef({ x: 0, y: 0 });
+  const isDragging = useRef(false);
+  const previousPointer = useRef({ x: 0, y: 0 });
+  const rotation = useRef({ x: 0, y: 0 });
+  const velocity = useRef({ x: 0, y: 0 });
 
-  // Handle mouse move to capture coordinates
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      // Normalize mouse positions to [-1, 1]
-      mouse.current.x = (e.clientX / size.width) * 2 - 1;
-      mouse.current.y = -(e.clientY / size.height) * 2 + 1;
+    const handlePointerDown = (e: PointerEvent) => {
+      isDragging.current = true;
+      previousPointer.current = { x: e.clientX, y: e.clientY };
     };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [size]);
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!isDragging.current) return;
+      const deltaX = e.clientX - previousPointer.current.x;
+      const deltaY = e.clientY - previousPointer.current.y;
+
+      velocity.current.y = deltaX * 0.008;
+      velocity.current.x = deltaY * 0.008;
+
+      rotation.current.y += velocity.current.y;
+      rotation.current.x += velocity.current.x;
+
+      previousPointer.current = { x: e.clientX, y: e.clientY };
+    };
+
+    const handlePointerUp = () => {
+      isDragging.current = false;
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+    };
+  }, []);
 
   useFrame((state) => {
     if (!groupRef.current) return;
-
     const t = state.clock.getElapsedTime();
 
-    // Lerp rotation based on mouse coordinates for dynamic tilt
-    const targetRotZ = mouse.current.x * 0.25;
-    const targetRotX = mouse.current.y * 0.2 + 0.2; // default tilt
-    const targetRotY = mouse.current.x * 0.15;
+    if (!isDragging.current) {
+      // Continuous smooth 360° auto-spin with momentum decay
+      rotation.current.y += 0.008 + velocity.current.y;
+      velocity.current.y *= 0.95;
+      velocity.current.x *= 0.95;
+      rotation.current.x += velocity.current.x;
+    }
 
-    groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetRotZ, 0.05);
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
-
-    // Smooth hover float
-    const floatOffset = Math.sin(t * 1.5) * 0.15;
-    const targetY = mouse.current.y * 0.3 + floatOffset;
-    const targetX = mouse.current.x * 0.3;
-
-    groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, 0.05);
-    groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, 0.05);
+    groupRef.current.rotation.x = rotation.current.x;
+    groupRef.current.rotation.y = rotation.current.y;
+    groupRef.current.position.y = Math.sin(t * 0.8) * 0.15;
   });
 
   return (
-    <group ref={groupRef} scale={[1.2, 1.2, 1.2]}>
+    <group ref={groupRef} scale={[1.4, 1.4, 1.4]}>
       {/* Main Flute Body: Cylinder */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.07, 0.07, 3.8, 32]} />
+        <cylinderGeometry args={[0.12, 0.12, 4.8, 48]} />
         <meshStandardMaterial 
-          color="#F3CA6B" 
-          metalness={0.9} 
-          roughness={0.15} 
-          envMapIntensity={1.5}
+          color="#FFD700" 
+          metalness={0.98} 
+          roughness={0.12} 
+          emissive="#553300"
+          emissiveIntensity={0.4}
         />
       </mesh>
 
@@ -188,26 +200,7 @@ const FpsChecker: React.FC<FpsCheckerProps> = ({ onLowPerformance }) => {
 // Main ThreeCanvas Component with Fallback Logic
 export const ThreeCanvas: React.FC = () => {
   const [useFallback, setUseFallback] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // If WebGL is not supported, go straight to fallback
-  useEffect(() => {
-    if (!isWebGLAvailable()) {
-      setUseFallback(true);
-      setIsLoading(false);
-      return;
-    }
-
-    // Set 1.5s load timeout. If webgl is not loaded, switch to fallback
-    const timer = setTimeout(() => {
-      if (isLoading) {
-        setUseFallback(true);
-        setIsLoading(false);
-      }
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, [isLoading]);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Handle fallback trigger
   const handleFallback = () => {
@@ -253,19 +246,9 @@ export const ThreeCanvas: React.FC = () => {
           })}
         </div>
 
-        {/* CSS Flute Silhouette/Graphic */}
-        <div className="relative w-80 h-4 bg-gradient-to-r from-gold-liquid/40 via-gold-liquid to-gold-liquid/40 rounded-full shadow-[0_0_30px_rgba(243,202,107,0.3)] transform rotate-[-6deg] flex justify-around items-center px-4 animate-float-slow">
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-peacock-dark rounded-full"></div>
-          
-          {/* Saffron threads in CSS */}
-          <div className="absolute left-4 w-2 h-5 bg-saffron rounded-sm"></div>
-          <div className="absolute right-4 w-2 h-5 bg-saffron rounded-sm"></div>
+        {/* Golden Flute Image Graphic */}
+        <div className="relative w-full max-w-4xl px-6 flex justify-center items-center drop-shadow-[0_0_40px_rgba(243,202,107,0.7)] animate-float-slow">
+          <img src="/flute.png" alt="Golden Bansuri Flute with aura glow" className="w-full h-auto object-contain max-h-[320px]" />
         </div>
 
         <style>{`
