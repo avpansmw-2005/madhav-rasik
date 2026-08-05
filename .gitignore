@@ -18,6 +18,9 @@ dist-ssr
 .env.test.local
 .env.production.local
 
+# AI assistant skills (reinstall with: uipro init --ai claude)
+.claude/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

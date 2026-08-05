@@ -97,6 +97,22 @@ export const translations = {
       a3: "Madhav Rasik's devotional songs are available on Spotify (under Madhav Manish), YouTube (@madhav_rasik with 124K+ subscribers), Amazon Music, and Instagram (@madhav_rasik__official).",
       q4: "Does Madhav Rasik perform in Brampton, Canada and internationally?",
       a4: "Yes, Madhav Rasik regularly performs Shri Radha Naam Sankirtan, Krishna Bhajans, and devotional concerts in Brampton, Toronto, Vancouver, across Canada, Vrindavan (India), and international venues."
+    },
+    events: {
+      badge: "Sacred Offerings & Services",
+      title: "Devotional Performances & Event Services",
+      sub: "Bringing the celestial vibrations of Shri Radha Naam Sankirtan, Jagrans, and traditional Vedic bhajans to your sacred celebrations.",
+      reserveBtn: "Book Event Now",
+      item1Title: "Shri Radha Naam Sankirtan & Kirtan Sandhya",
+      item1Desc: "Soulful recitations of Shri Radha Naam and Vrindavan ras kirtans that fill every home and venue with divine peace and spiritual joy.",
+      item2Title: "Mata Ki Chowki & Grand Jagran",
+      item2Desc: "High-energy, blissful Mata Rani bhents and night-long Jagrans filled with intense devotion, traditional percussion, and divine blessings.",
+      item3Title: "Krishna Bhajan Sandhya & Satsang",
+      item3Desc: "Melodious Krishna recitals, traditional Raag-based renditions, and spiritual satsangs for temples, cultural centers, and private family gatherings.",
+      item4Title: "Wedding Devotional Music & Auspicious Ceremonies",
+      item4Desc: "Auspicious Mangal Gaan, Vedic Shloka recitations, and wedding kirtan services for sacred matrimonial celebrations.",
+      item5Title: "Temple Festivals & Cultural Galas",
+      item5Desc: "Inspiring devotional performances for major temple festivals, fundraisers, and community galas across Canada, USA, and worldwide."
     }
   },
   HI: {
@@ -195,6 +211,22 @@ export const translations = {
       a3: "आप माधव रसिक के पावन भजन स्पॉटीफाई (Madhav Manish), आधिकारिक यूट्यूब चैनल (@madhav_rasik - 124K+ रसिक), अमेजन म्यूजिक और इंस्टाग्राम पर सुन सकते हैं।",
       q4: "क्या माधव रसिक कनाडा और अंतरराष्ट्रीय स्तर पर कार्यक्रम करते हैं?",
       a4: "हाँ, माधव रसिक ब्रैम्पटन, टोरंटो, वैंकूवर (कनाडा), भारत (वृंदावन) एवं विश्वभर में धार्मिक कार्यक्रमों और संकीर्तन में अपनी प्रस्तुति देते हैं।"
+    },
+    events: {
+      badge: "पावन कार्यक्रम एवं संगीत सेवाएं",
+      title: "भक्ति कार्यक्रम एवं संकीर्तन सेवाएं",
+      sub: "श्री राधा नाम संकीर्तन, विशाल जागरण एवं प्रामाणिक वैदिक भजनों का अलौकिक रस आपके पावन आयोजनों तक पहुँचाना।",
+      reserveBtn: "कीर्तन सेवा आमंत्रित करें",
+      item1Title: "श्री राधा नाम संकीर्तन एवं भक्ति संध्या",
+      item1Desc: "श्री राधा नाम के सुमधुर संकीर्तन एवं वृंदावन रस धारा से संपूर्ण वातावरण को असीम शांति एवं आध्यात्मिक आनंद से परिपूर्ण करना।",
+      item2Title: "माता की चौकी एवं विशाल भगवती जागरण",
+      item2Desc: "माता रानी की पावन भेंटों, भक्तिमयी भजनों एवं पूरी रात चलने वाले जागरण का भव्य एवं भक्तिमय आयोजन।",
+      item3Title: "कृष्ण भजन संध्या एवं सत्संग",
+      item3Desc: "शास्त्रीय रागों पर आधारित श्री कृष्ण भजनों, पद गायन एवं धार्मिक सत्संगों की सुमधुर संगीतमय प्रस्तुति।",
+      item4Title: "शुभ विवाह भक्ति संगीत एवं मङ्गल गान",
+      item4Desc: "पावन वैवाहिक आयोजनों के अवसर पर वैदिक मङ्गल गान, मंत्रोच्चार एवं भक्ति कीर्तन सेवा।",
+      item5Title: "मंदिर उत्सव एवं सांस्कृतिक महोत्सव",
+      item5Desc: "कनाडा, अमेरिका एवं भारत के प्रमुख मंदिरों और धार्मिक संस्थाओं में पावन संकीर्तन एवं सांस्कृतिक प्रस्तुति।"
     }
   }
 };

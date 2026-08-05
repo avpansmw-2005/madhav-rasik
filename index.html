@@ -178,6 +178,39 @@
     border:1px solid var(--glass-border);
   }
 
+  /* ===== Header icon-only tooltip ===== */
+  .header-icon-tip{ position:relative; display:inline-flex; }
+  .header-icon-tooltip{
+    pointer-events:none;
+    position:absolute;
+    top:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(27,23,16,0.92);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(140,106,31,0.3);
+    color:#FAF6EE;
+    font-size:11px;
+    font-weight:600;
+    white-space:nowrap;
+    padding:5px 12px;
+    border-radius:8px;
+    opacity:0;
+    transition:opacity .2s ease;
+    z-index:200;
+    box-shadow:0 4px 16px rgba(0,0,0,0.25);
+  }
+  .header-icon-tooltip::before{
+    content:'';
+    position:absolute;
+    top:-5px; left:50%; transform:translateX(-50%) rotate(45deg);
+    width:9px; height:9px;
+    background:rgba(27,23,16,0.92);
+    border-top:1px solid rgba(140,106,31,0.3);
+    border-left:1px solid rgba(140,106,31,0.3);
+  }
+  .header-icon-tip:hover .header-icon-tooltip{ opacity:1; }
+
   .container{ max-width:1280px; margin:0 auto; padding:0 6vw; }
   section{ position:relative; }
 
@@ -353,6 +386,58 @@
     background:rgba(0,0,0,0.035); border:1px solid var(--glass-border); color:var(--ivory);
   }
   .field input::placeholder, .field textarea::placeholder{ color:rgba(197,178,136,.5); }
+
+  /* ===== CUSTOM EVENT-TYPE DROPDOWN =====
+     A native <select> popup is rendered by the OS, so its height and scrolling
+     can't be styled. This is a listbox we control. */
+  .cselect{ position:relative; }
+  .cselect-trigger{
+    width:100%; padding:11px 14px; border-radius:10px; font-size:.85rem; font-family:inherit;
+    background:rgba(0,0,0,0.035); border:1px solid var(--glass-border); color:var(--ivory);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    cursor:pointer; text-align:left; transition:border-color .2s, background .2s;
+  }
+  .cselect-trigger:hover{ border-color:var(--gold); background:rgba(140,106,31,.06); }
+  .cselect.open .cselect-trigger{ border-color:var(--gold); background:rgba(140,106,31,.06); }
+  .cselect-value{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cselect-caret{ color:var(--gold); font-size:.7rem; flex-shrink:0; transition:transform .25s ease; }
+  .cselect.open .cselect-caret{ transform:rotate(180deg); }
+
+  .cselect-panel{
+    position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:60;
+    /* the height cap + scroll the brief asked for */
+    max-height:210px; overflow-y:auto; overscroll-behavior:contain;
+    border-radius:12px; border:1px solid var(--gold); background:var(--bg-1);
+    box-shadow:0 18px 40px -12px rgba(26,18,6,.45);
+    padding:6px; display:none;
+  }
+  .cselect.open .cselect-panel{ display:block; animation:csIn .18s ease; }
+  @keyframes csIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+
+  .cselect-group{
+    font-size:.6rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold); padding:10px 10px 5px; position:sticky; top:-6px;
+    background:var(--bg-1);
+  }
+  .cselect-group + .cselect-opt{ margin-top:0; }
+  .cselect-opt{
+    padding:8px 10px; border-radius:8px; font-size:.82rem; color:var(--ivory);
+    cursor:pointer; display:flex; align-items:center; gap:8px; line-height:1.35;
+    transition:background .15s, color .15s;
+  }
+  .cselect-opt:hover, .cselect-opt.active{ background:rgba(140,106,31,.12); color:var(--gold); }
+  .cselect-opt[aria-selected="true"]{ background:rgba(140,106,31,.16); color:var(--gold); font-weight:600; }
+  .cselect-opt .tick{ margin-left:auto; color:var(--gold); opacity:0; font-size:.75rem; flex-shrink:0; }
+  .cselect-opt[aria-selected="true"] .tick{ opacity:1; }
+
+  /* Slim scrollbar to match the gold theme */
+  .cselect-panel::-webkit-scrollbar{ width:8px; }
+  .cselect-panel::-webkit-scrollbar-track{ background:transparent; }
+  .cselect-panel::-webkit-scrollbar-thumb{
+    background:rgba(140,106,31,.35); border-radius:999px; border:2px solid var(--bg-1);
+  }
+  .cselect-panel::-webkit-scrollbar-thumb:hover{ background:rgba(140,106,31,.6); }
+  .cselect-panel{ scrollbar-width:thin; scrollbar-color:rgba(140,106,31,.45) transparent; }
   .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .submit-btn{
     width:100%; padding:14px; border-radius:10px; border:none; margin-top:6px;
@@ -481,11 +566,58 @@
   .flute-quote cite{ display:block; margin-top:14px; font-family:'Plus Jakarta Sans', sans-serif; font-style:normal; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-muted); }
 
   /* ===== GALLERY ===== */
-  .masonry{ column-count:3; column-gap:16px; }
-  @media (max-width:900px){ .masonry{ column-count:2; } }
-  @media (max-width:560px){ .masonry{ column-count:1; } }
-  .masonry img{ width:100%; border-radius:14px; margin-bottom:16px; border:1px solid var(--glass-border); cursor:pointer; transition:transform .3s; }
-  .masonry img:hover{ transform:scale(1.02); }
+
+  /* ===== AUTOSCROLL CAROUSEL ===== */
+  .carousel{
+    position:relative; margin-bottom:40px; border-radius:20px;
+    border:1px solid var(--glass-border); background:rgba(255,255,255,.35);
+    padding:14px; overflow:hidden;
+  }
+  .carousel-viewport{ overflow:hidden; border-radius:14px; }
+  .carousel-track{
+    display:flex; gap:14px; will-change:transform;
+    transition:transform .8s cubic-bezier(.22,.7,.2,1);
+  }
+  .carousel-slide{
+    flex:0 0 calc((100% - 28px) / 3); position:relative;
+    border-radius:14px; overflow:hidden; border:1px solid var(--glass-border);
+    background:rgba(0,0,0,.04); cursor:pointer;
+  }
+  @media (max-width:900px){ .carousel-slide{ flex-basis:calc((100% - 14px) / 2); } }
+  @media (max-width:560px){ .carousel-slide{ flex-basis:100%; } }
+  .carousel-slide img{
+    width:100%; height:260px; object-fit:cover; display:block;
+    transition:transform .5s ease;
+  }
+  .carousel-slide:hover img{ transform:scale(1.05); }
+  .carousel-slide::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to top, rgba(12,8,2,.45), transparent 55%);
+    opacity:0; transition:opacity .4s ease;
+  }
+  .carousel-slide:hover::after{ opacity:1; }
+
+  .carousel-btn{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:6;
+    width:38px; height:38px; border-radius:50%; cursor:pointer;
+    border:1px solid var(--gold); background:rgba(251,246,234,.9);
+    color:var(--gold); font-size:1rem; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px -6px rgba(26,18,6,.4); transition:background .2s, transform .2s;
+  }
+  .carousel-btn:hover{ background:var(--gold); color:var(--bg-1); }
+  .carousel-btn.prev{ left:22px; }
+  .carousel-btn.next{ right:22px; }
+
+  .carousel-dots{ display:flex; gap:6px; justify-content:center; margin-top:12px; }
+  .carousel-dots button{
+    width:7px; height:7px; padding:0; border:none; border-radius:999px; cursor:pointer;
+    background:rgba(140,106,31,.3); transition:width .3s ease, background .3s ease;
+  }
+  .carousel-dots button.active{ width:20px; background:var(--gold); }
+
+  @media (prefers-reduced-motion:reduce){
+    .carousel-track{ transition:none; }
+  }
 
   .lightbox{
     position:fixed; inset:0; background:rgba(3,6,11,.92); z-index:2000;
@@ -567,6 +699,46 @@
   .modal-box p{ color:var(--gold-muted); font-size:.85rem; margin-bottom:20px; }
   .modal-box button{ padding:10px 24px; border-radius:999px; border:1px solid var(--gold); background:none; color:var(--gold); font-size:.8rem; }
   #confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:3001; }
+
+  /* ===== ALL EVENTS MODAL ===== */
+  .events-overlay{
+    position:fixed; inset:0; background:rgba(3,6,11,.86); backdrop-filter:blur(10px);
+    z-index:2500; display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .events-overlay.open{ display:flex; animation:evFade .25s ease; }
+  .events-box{
+    width:100%; max-width:940px; max-height:88vh; display:flex; flex-direction:column;
+    border-radius:24px; border:1.5px solid var(--gold); background:var(--bg-1);
+    box-shadow:0 30px 80px rgba(0,0,0,.6); overflow:hidden;
+    animation:evSlide .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .events-head{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:22px 26px 18px; border-bottom:1px solid var(--glass-border); flex-shrink:0;
+  }
+  .events-head .eyebrow{ margin-bottom:4px; }
+  .events-head h3{ font-family:'Cinzel',serif; font-size:1.3rem; color:var(--gold); font-weight:700; }
+  .events-close{
+    width:38px; height:38px; border-radius:50%; flex-shrink:0; cursor:pointer;
+    border:1px solid var(--glass-border); background:rgba(243,202,107,.08); color:var(--gold);
+    font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  .events-close:hover{ background:rgba(243,202,107,.2); }
+  .events-body{
+    overflow-y:auto; padding:24px 26px 26px;
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:16px;
+  }
+  .events-foot{
+    padding:16px 26px 22px; border-top:1px solid var(--glass-border);
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; flex-shrink:0;
+  }
+  @keyframes evFade{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes evSlide{ from{ opacity:0; transform:translateY(28px) scale(.97); } to{ opacity:1; transform:none; } }
+  @media (max-width:600px){
+    .events-box{ max-height:92vh; border-radius:18px; }
+    .events-head h3{ font-size:1.05rem; }
+    .events-body{ padding:18px; grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -590,22 +762,26 @@
     </div>
   </nav>
   <div class="header-right-group">
-    <!-- Email Link -->
-    <a href="mailto:madhavrasikofficial1@gmail.com" class="header-contact-item email-item magnetic" title="Email Us">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect width="20" height="16" x="2" y="4" rx="2"/>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-      </svg>
-      <span>madhavrasikofficial1@gmail.com</span>
-    </a>
+    <!-- Email Icon + Tooltip -->
+    <div style="position:relative;" class="header-icon-tip">
+      <a href="mailto:madhavrasikofficial1@gmail.com" aria-label="Email madhavrasikofficial1@gmail.com" style="width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(243,202,107,0.3);color:var(--gold);background:rgba(255,255,255,0.06);transition:all .25s ease;text-decoration:none;" class="magnetic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </a>
+      <div class="header-icon-tooltip">madhavrasikofficial1@gmail.com</div>
+    </div>
 
-    <!-- Phone Link -->
-    <a href="tel:+14376555535" class="header-contact-item phone-item magnetic" title="Call Us">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-      <span>+1 (437) 655-5535</span>
-    </a>
+    <!-- Phone Icon + Tooltip -->
+    <div style="position:relative;" class="header-icon-tip">
+      <a href="tel:+14376555535" aria-label="Call +1 (437) 655-5535" style="width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(243,202,107,0.3);color:var(--gold);background:rgba(255,255,255,0.06);transition:all .25s ease;text-decoration:none;" class="magnetic">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </a>
+      <div class="header-icon-tooltip">+1 (437) 655-5535</div>
+    </div>
 
     <!-- Real Colored YouTube Icon -->
     <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" class="social-icon-btn yt-btn magnetic" title="YouTube @Madhav_Rasik" aria-label="YouTube Channel">
@@ -684,12 +860,56 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="fType">Event Type</label>
-            <select id="fType">
-              <option>Private Kirtan</option>
-              <option>Jagran</option>
-              <option>Festival</option>
-              <option>Virtual</option>
+            <label for="fTypeTrigger">Event Type</label>
+            <!-- Custom listbox; the hidden native select below stays the source of truth
+                 so the submit handler keeps reading #fType.value unchanged. -->
+            <div class="cselect" id="fTypeSelect">
+              <button type="button" class="cselect-trigger" id="fTypeTrigger"
+                      aria-haspopup="listbox" aria-expanded="false">
+                <span class="cselect-value" id="fTypeValue">Shri Radha Naam Sankirtan &amp; Kirtan Sandhya</span>
+                <span class="cselect-caret">▼</span>
+              </button>
+              <div class="cselect-panel" id="fTypePanel" role="listbox" aria-labelledby="fTypeTrigger" tabindex="-1">
+                <div class="cselect-group">Kirtan &amp; Bhajan</div>
+                <div class="cselect-opt" role="option" aria-selected="true">🌺 Shri Radha Naam Sankirtan &amp; Kirtan Sandhya<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🕉️ Bhajan Sandhya &amp; Krishna Satsang<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🦚 Shyam Sankirtan &amp; Khatu Shyam Bhajan<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🙏 Guruji Satsang &amp; Guru Mahima Bhajan<span class="tick">✓</span></div>
+
+                <div class="cselect-group">Chowki, Jagran &amp; Path</div>
+                <div class="cselect-opt" role="option" aria-selected="false">🪔 Mata Ki Chowki<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🪔 Maa Bhagwati Jagran<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🚩 Shri Sundarkand Path<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">📖 Shri Ramayan Path / Akhand Ram Naam<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🏠 Satyanarayan Katha<span class="tick">✓</span></div>
+
+                <div class="cselect-group">Ceremonies &amp; Home Pooja</div>
+                <div class="cselect-opt" role="option" aria-selected="false">🏠 Griha Pravesh / Home Pooja<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">💒 Wedding Devotional Music &amp; Mangal Gaan<span class="tick">✓</span></div>
+
+                <div class="cselect-group">Events &amp; Other</div>
+                <div class="cselect-opt" role="option" aria-selected="false">🌏 Temple Festival / Community Gala<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🎓 Bhajan Workshop / Vocal Training<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">💻 Virtual / Online Program<span class="tick">✓</span></div>
+                <div class="cselect-opt" role="option" aria-selected="false">🕉 Other — All Types of Devotional Programs<span class="tick">✓</span></div>
+              </div>
+            </div>
+            <select id="fType" tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;">
+              <option>Shri Radha Naam Sankirtan &amp; Kirtan Sandhya</option>
+              <option>Bhajan Sandhya &amp; Krishna Satsang</option>
+              <option>Shyam Sankirtan &amp; Khatu Shyam Bhajan</option>
+              <option>Guruji Satsang &amp; Guru Mahima Bhajan</option>
+              <option>Mata Ki Chowki</option>
+              <option>Maa Bhagwati Jagran</option>
+              <option>Shri Sundarkand Path</option>
+              <option>Shri Ramayan Path / Akhand Ram Naam</option>
+              <option>Satyanarayan Katha</option>
+              <option>Griha Pravesh / Home Pooja</option>
+              <option>Wedding Devotional Music &amp; Mangal Gaan</option>
+              <option>Temple Festival / Community Gala</option>
+              <option>Bhajan Workshop / Vocal Training</option>
+              <option>Virtual / Online Program</option>
+              <option>Other — All Types of Devotional Programs</option>
             </select>
           </div>
           <div class="field">
@@ -769,6 +989,287 @@
   </div>
 </section>
 
+<!-- SERVICES & STAGE PERFORMANCE SHOWCASE -->
+<section id="services" style="padding:90px 0; background:rgba(250,246,238,0.4); border-top:1px solid var(--glass-border);">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center; margin-bottom:50px;">
+      <div class="eyebrow"><span data-en>Sacred Offerings &amp; Event Services</span><span data-hi>पावन कार्यक्रम एवं संगीत सेवाएं</span></div>
+      <h2><span data-en>Devotional Performances &amp; Event Services</span><span data-hi>भक्ति कार्यक्रम एवं संकीर्तन सेवाएं</span></h2>
+      <p style="max-width:650px; margin:12px auto 0; font-size:0.92rem; color:var(--gold-muted);">
+        <span data-en>Bringing the celestial vibrations of Shri Radha Naam Sankirtan, Jagrans, and traditional Vedic bhajans to your sacred celebrations.</span>
+        <span data-hi>श्री राधा नाम संकीर्तन, विशाल जागरण एवं प्रामाणिक वैदिक भजनों का अलौकिक रस आपके पावन आयोजनों तक पहुँचाना।</span>
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:40px; align-items:center;">
+      <!-- Left List of Events -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        
+        <div class="glass reveal" style="padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; gap:16px; align-items:flex-start;">
+          <div style="font-size:1.5rem; line-height:1; background:rgba(243,202,107,0.15); padding:10px; border-radius:12px; flex-shrink:0;">🌺</div>
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--gold); margin-bottom:4px;">
+              <span data-en>Shri Radha Naam Sankirtan &amp; Kirtan Sandhya</span>
+              <span data-hi class="devanagari">श्री राधा नाम संकीर्तन एवं भक्ति संध्या</span>
+            </h3>
+            <p style="font-size:0.82rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+              <span data-en>Soulful recitations of Shri Radha Naam and Vrindavan ras kirtans that fill every home and venue with divine peace and spiritual joy.</span>
+              <span data-hi>श्री राधा नाम के सुमधुर संकीर्तन एवं वृंदावन रस धारा से संपूर्ण वातावरण को असीम शांति एवं आध्यात्मिक आनंद से परिपूर्ण करना।</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="glass reveal" style="padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; gap:16px; align-items:flex-start;">
+          <div style="font-size:1.5rem; line-height:1; background:rgba(179,71,0,0.15); padding:10px; border-radius:12px; flex-shrink:0;">🪔</div>
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--gold); margin-bottom:4px;">
+              <span data-en>Mata Ki Chowki &amp; Grand Jagran</span>
+              <span data-hi class="devanagari">माता की चौकी एवं विशाल भगवती जागरण</span>
+            </h3>
+            <p style="font-size:0.82rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+              <span data-en>High-energy, blissful Mata Rani bhents and night-long Jagrans filled with intense devotion, traditional percussion, and divine blessings.</span>
+              <span data-hi>माता रानी की पावन भेंटों, भक्तिमयी भजनों एवं पूरी रात चलने वाले जागरण का भव्य एवं भक्तिमय आयोजन।</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="glass reveal" style="padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; gap:16px; align-items:flex-start;">
+          <div style="font-size:1.5rem; line-height:1; background:rgba(2,104,72,0.15); padding:10px; border-radius:12px; flex-shrink:0;">🕉️</div>
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--gold); margin-bottom:4px;">
+              <span data-en>Krishna Bhajan Sandhya &amp; Satsang</span>
+              <span data-hi class="devanagari">कृष्ण भजन संध्या एवं सत्संग</span>
+            </h3>
+            <p style="font-size:0.82rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+              <span data-en>Melodious Krishna recitals, traditional Raag-based renditions, and spiritual satsangs for temples, cultural centers, and private family gatherings.</span>
+              <span data-hi>शास्त्रीय रागों पर आधारित श्री कृष्ण भजनों, पद गायन एवं धार्मिक सत्संगों की सुमधुर संगीतमय प्रस्तुति।</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="glass reveal" style="padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; gap:16px; align-items:flex-start;">
+          <div style="font-size:1.5rem; line-height:1; background:rgba(225,48,108,0.15); padding:10px; border-radius:12px; flex-shrink:0;">💒</div>
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--gold); margin-bottom:4px;">
+              <span data-en>Wedding Devotional Music &amp; Auspicious Ceremonies</span>
+              <span data-hi class="devanagari">शुभ विवाह भक्ति संगीत एवं मङ्गल गान</span>
+            </h3>
+            <p style="font-size:0.82rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+              <span data-en>Auspicious Mangal Gaan, Vedic Shloka recitations, and wedding kirtan services for sacred matrimonial celebrations.</span>
+              <span data-hi>पावन वैवाहिक आयोजनों के अवसर पर वैदिक मङ्गल गान, मंत्रोच्चार एवं भक्ति कीर्तन सेवा।</span>
+            </p>
+          </div>
+        </div>
+
+
+        <div style="margin-top:10px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <a href="#book" class="nav-cta magnetic" style="display:inline-block; padding:12px 28px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.85rem;">
+            <span data-en>⚡ Reserve Event Kirtan</span>
+            <span data-hi>⚡ कीर्तन सेवा बुक करें</span>
+          </a>
+          <button id="seeAllEventsBtn" type="button" class="magnetic" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:999px; cursor:pointer; font-weight:700; font-size:0.85rem; font-family:inherit; color:var(--gold); background:rgba(243,202,107,0.08); border:1.5px solid var(--gold); backdrop-filter:blur(8px); transition:background 0.25s ease, transform 0.2s ease;">
+            <span>🗓️</span>
+            <span data-en>See All Events</span>
+            <span data-hi>सभी कार्यक्रम देखें</span>
+            <span style="opacity:0.7; font-size:0.78rem;">(12)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column Stage Photo -->
+      <div style="display:flex; justify-content:center;">
+        <div style="position:relative; width:100%; max-width:440px; border-radius:24px; overflow:hidden; border:2px solid var(--gold); box-shadow:0 16px 40px rgba(140,106,31,0.25);">
+          <img src="/stage.jpeg" alt="Madhav Rasik Live Stage Performance" style="width:100%; height:440px; object-fit:cover; display:block; transition:transform 0.5s ease;" />
+          <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%); pointer-events:none;"></div>
+          <div style="position:absolute; top:16px; left:16px; padding:6px 14px; border-radius:999px; background:rgba(5,10,18,0.7); backdrop-filter:blur(10px); border:1px solid var(--gold); font-size:0.75rem; font-weight:700; color:var(--gold);">
+            ✨ Live Stage Darshan
+          </div>
+          <div style="position:absolute; bottom:16px; left:16px; right:16px; color:white;">
+            <h4 style="font-family:'Cinzel', serif; font-size:1.1rem; color:var(--gold); font-weight:700;">Madhav Rasik (@Madhav_Rasik)</h4>
+            <p style="font-size:0.78rem; opacity:0.9;">Devotional Vocalist &amp; Kirtan Artist • Canada &amp; Worldwide</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL EVENTS MODAL -->
+<div class="events-overlay" id="eventsOverlay" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
+  <div class="events-box glass">
+    <div class="events-head">
+      <div>
+        <div class="eyebrow">
+          <span data-en>✨ Complete Service Catalogue</span>
+          <span data-hi>✨ संपूर्ण सेवा सूची</span>
+        </div>
+        <h3 id="eventsModalTitle">
+          <span data-en>All Events &amp; Devotional Services</span>
+          <span data-hi class="devanagari">सभी कार्यक्रम एवं सेवाएं</span>
+        </h3>
+      </div>
+      <button class="events-close" id="eventsCloseBtn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="events-body">
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(243,202,107,0.16); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🌺</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Shri Radha Naam Sankirtan &amp; Kirtan Sandhya</span>
+          <span data-hi class="devanagari">श्री राधा नाम संकीर्तन एवं भक्ति संध्या</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Soulful recitations of Shri Radha Naam and Vrindavan ras kirtans. Available as a 1-hour to full-evening format with live harmonium, tabla, and chorus.</span>
+          <span data-hi>श्री राधा नाम के सुमधुर संकीर्तन एवं वृंदावन रस धारा। हारमोनियम, तबला एवं भजन मंडली सहित 1 घंटे से पूर्ण संध्या तक।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(179,71,0,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🪔</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Mata Ki Chowki &amp; Maa Bhagwati Jagran</span>
+          <span data-hi class="devanagari">माता की चौकी एवं माँ भगवती जागरण</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Traditional Navratri chowkis, monthly Jagrans, and Mata celebrations. Full night format with energetic bhents, dhol, and devi stotra recitations.</span>
+          <span data-hi>नवरात्रि चौकी, मासिक जागरण एवं माता उत्सव। भेंट, ढोल एवं देवी स्तोत्र पाठ सहित पूर्ण रात्रि कार्यक्रम।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(2,104,72,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🕉️</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Bhajan Sandhya &amp; Krishna Satsang</span>
+          <span data-hi class="devanagari">भजन संध्या एवं कृष्ण सत्संग</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Classical raag-based devotional sessions featuring Yaman, Bhairavi, and Bhairav. Ideal for cultural events, anniversaries, and private satsangs.</span>
+          <span data-hi>यमन, भैरवी एवं भैरव रागों पर आधारित भक्ति सत्र। सांस्कृतिक आयोजनों, वर्षगाँठों एवं विशेष सत्संगों के लिए आदर्श।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(194,65,12,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🚩</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Shri Sundarkand Path</span>
+          <span data-hi class="devanagari">श्री सुंदरकाण्ड पाठ</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Melodious Sundarkand recitation with sangeet, chaupai gayan, and Hanuman Chalisa. Traditional 2–3 hour paath, ideal for Tuesdays and family sankalp poojas.</span>
+          <span data-hi>संगीतमय सुंदरकाण्ड पाठ, चौपाई गायन एवं हनुमान चालीसा। पारंपरिक 2–3 घंटे का पाठ, मंगलवार एवं पारिवारिक संकल्प पूजा हेतु आदर्श।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(29,78,216,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🦚</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Shyam Sankirtan &amp; Khatu Shyam Bhajan</span>
+          <span data-hi class="devanagari">श्याम संकीर्तन एवं खाटू श्याम भजन</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Heart-touching Khatu Naresh bhajans for Shyam Baba chowkis, Ekadashi kirtans, Phalgun Mela, and Nishan Yatra programs.</span>
+          <span data-hi>खाटू नरेश के मनमोहक भजन — श्याम बाबा की चौकी, एकादशी कीर्तन, फाल्गुन मेला एवं निशान यात्रा हेतु।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(21,128,61,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🙏</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Guruji Satsang &amp; Guru Mahima Bhajan</span>
+          <span data-hi class="devanagari">गुरुजी सत्संग एवं गुरु महिमा भजन</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Serene satsang with Guru vandana and spiritual discourse. Suited for Guru Purnima, ashram satsangs, and weekly sangat gatherings.</span>
+          <span data-hi>गुरु वंदना एवं आध्यात्मिक प्रवचन सहित शांतिमय सत्संग। गुरु पूर्णिमा, आश्रम सत्संग एवं साप्ताहिक संगत हेतु।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(180,83,9,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">📖</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Shri Ramayan Path &amp; Akhand Ram Naam</span>
+          <span data-hi class="devanagari">श्री रामायण पाठ एवं अखण्ड राम नाम</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Sacred Ramcharitmanas recitation as Akhand Ramayan (24-hour), Navahn Parayan (9-day), or single-chapter paath, concluding with hawan and aarti.</span>
+          <span data-hi>श्री रामचरितमानस पाठ — अखण्ड रामायण (24 घंटे), नवाह्न पारायण (9 दिवसीय) अथवा एकल काण्ड पाठ। हवन एवं आरती सहित समापन।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(123,47,190,0.18); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🏠</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Satyanarayan Katha &amp; Griha Pravesh Pooja</span>
+          <span data-hi class="devanagari">सत्यनारायण कथा एवं गृह प्रवेश पूजन</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Auspicious Vedic kirtan for Satyanarayan Katha, housewarming, Naamkaran, and all sacred home rituals.</span>
+          <span data-hi>सत्यनारायण कथा, गृह प्रवेश, नामकरण एवं समस्त पावन गृह अनुष्ठानों हेतु वैदिक कीर्तन सेवा।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(225,48,108,0.16); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">💒</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Wedding Devotional Music &amp; Mangal Gaan</span>
+          <span data-hi class="devanagari">शुभ विवाह भक्ति संगीत एवं मङ्गल गान</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Covers the full wedding ceremony: Ganesh vandana, Mangal phere, and post-ceremony kirtans. Available for Hindu, Sikh, and inter-faith ceremonies.</span>
+          <span data-hi>गणेश वंदना, मङ्गल फेरे एवं विवाहोत्तर कीर्तन सहित संपूर्ण विवाह कार्यक्रम। हिंदू, सिख एवं अंतर-धार्मिक समारोहों हेतु।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(0,168,225,0.16); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🌏</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Temple Festivals &amp; Community Galas</span>
+          <span data-hi class="devanagari">मंदिर उत्सव एवं सांस्कृतिक महोत्सव</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Large-scale stage performances for temple fundraisers, Diwali galas, and South Asian cultural festivals. Fully equipped with PA system.</span>
+          <span data-hi>मंदिर फंडरेजर, दीपावली गाला एवं दक्षिण एशियाई सांस्कृतिक उत्सवों के लिए भव्य मंच प्रस्तुति। PA सिस्टम सहित।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(217,119,6,0.16); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🎓</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>Bhajan Workshops &amp; Vocal Training</span>
+          <span data-hi class="devanagari">भजन कार्यशाला एवं स्वर प्रशिक्षण</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Workshops for groups, schools, temples, and community centres. Online and in-person. Covers basic swaras to advanced raag bhajans.</span>
+          <span data-hi>समूह, विद्यालयों, मंदिरों एवं सामुदायिक केंद्रों के लिए कार्यशालाएं। ऑनलाइन एवं व्यक्तिगत। बेसिक स्वर से उन्नत राग भजनों तक।</span>
+        </p>
+      </div>
+
+      <div class="ev-card glass" style="padding:18px; border-radius:14px; border:1px solid var(--glass-border);">
+        <div style="font-size:1.5rem; line-height:1; background:rgba(243,202,107,0.16); padding:10px; border-radius:12px; display:inline-block; margin-bottom:10px;">🕉</div>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+          <span data-en>All Types of Devotional Programs</span>
+          <span data-hi class="devanagari">सभी प्रकार के भक्ति कार्यक्रम</span>
+        </h4>
+        <p style="font-size:0.78rem; color:var(--ivory); opacity:0.85; line-height:1.6;">
+          <span data-en>Bhagwat Katha, Shiv Charcha, Sai Sandhya, Ganpati Utsav, Navratri programs, anniversary bhajans, shanti path and more — arranged as per your family’s tradition.</span>
+          <span data-hi>भागवत कथा, शिव चर्चा, साईं संध्या, गणपति उत्सव, नवरात्रि कार्यक्रम, वर्षगाँठ भजन, शांति पाठ इत्यादि — आपके परिवार की परंपरा के अनुरूप।</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="events-foot">
+      <a href="#book" class="nav-cta magnetic" id="eventsModalBookBtn" style="display:inline-block; padding:12px 28px; border-radius:999px; text-decoration:none; font-weight:700; font-size:0.85rem;">
+        <span data-en>⚡ Reserve Event Kirtan</span>
+        <span data-hi>⚡ कीर्तन सेवा बुक करें</span>
+      </a>
+      <button type="button" class="events-dismiss" id="eventsDismissBtn" style="padding:12px 24px; border-radius:999px; cursor:pointer; font-family:inherit; font-weight:600; font-size:0.85rem; color:var(--gold-muted); background:none; border:1.5px solid var(--glass-border);">
+        <span data-en>Close</span>
+        <span data-hi>बंद करें</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- GALLERY -->
 <section id="gallery" style="padding:100px 0;">
   <div class="container">
@@ -781,7 +1282,16 @@
       <span data-hi class="devanagari">"जहाँ राधा नाम का संकीर्तन होता है, वहाँ सर्वेश्वर श्री कृष्ण स्वयं निवास करते हैं।"</span>
       <cite>— Shri Vrindavan Mahatmya</cite>
     </blockquote>
-    <div class="masonry" id="masonryGrid"></div>
+    <!-- Infinite autoscroll carousel (5s per step) -->
+    <div class="carousel reveal" id="galleryCarousel">
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <button type="button" class="carousel-btn prev" id="carouselPrev" aria-label="Previous image">‹</button>
+      <button type="button" class="carousel-btn next" id="carouselNext" aria-label="Next image">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
   </div>
 </section>
 
@@ -1060,6 +1570,86 @@ document.addEventListener('DOMContentLoaded', function(){
     this.textContent = playing ? '❚❚' : '▶';
   });
 
+  /* ================= Custom Event Type dropdown ================= */
+  (function(){
+    var wrap    = document.getElementById('fTypeSelect');
+    var trigger = document.getElementById('fTypeTrigger');
+    var panel   = document.getElementById('fTypePanel');
+    var valueEl = document.getElementById('fTypeValue');
+    var native  = document.getElementById('fType');
+    if (!wrap || !trigger || !panel || !native) return;
+
+    var opts = Array.prototype.slice.call(panel.querySelectorAll('.cselect-opt'));
+
+    // Option text carries a leading emoji; the native select values do not.
+    function labelOf(el){
+      return el.textContent.replace('✓','').trim().replace(/^[^\w(]+\s*/, '');
+    }
+
+    function close(){
+      wrap.classList.remove('open');
+      trigger.setAttribute('aria-expanded','false');
+      opts.forEach(function(o){ o.classList.remove('active'); });
+    }
+    function open(){
+      wrap.classList.add('open');
+      trigger.setAttribute('aria-expanded','true');
+      var sel = panel.querySelector('.cselect-opt[aria-selected="true"]');
+      if (sel) sel.scrollIntoView({ block:'nearest' });
+    }
+
+    function select(el){
+      opts.forEach(function(o){ o.setAttribute('aria-selected','false'); });
+      el.setAttribute('aria-selected','true');
+      var label = labelOf(el);
+      valueEl.textContent = label;
+      // Keep the hidden native select in sync so submit still reads #fType.value
+      for (var i = 0; i < native.options.length; i++) {
+        if (native.options[i].text === label) { native.selectedIndex = i; break; }
+      }
+    }
+
+    trigger.addEventListener('click', function(e){
+      e.stopPropagation();
+      wrap.classList.contains('open') ? close() : open();
+    });
+
+    opts.forEach(function(el){
+      el.addEventListener('click', function(){ select(el); close(); trigger.focus(); });
+    });
+
+    // Click outside closes
+    document.addEventListener('click', function(e){
+      if (!wrap.contains(e.target)) close();
+    });
+
+    // Keyboard: arrows move, Enter/Space picks, Escape closes
+    trigger.addEventListener('keydown', function(e){
+      var isOpen = wrap.classList.contains('open');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) { open(); return; }
+        var cur = panel.querySelector('.cselect-opt.active') ||
+                  panel.querySelector('.cselect-opt[aria-selected="true"]');
+        var i = opts.indexOf(cur);
+        var next = e.key === 'ArrowDown'
+          ? Math.min(opts.length - 1, i + 1)
+          : Math.max(0, i - 1);
+        opts.forEach(function(o){ o.classList.remove('active'); });
+        opts[next].classList.add('active');
+        opts[next].scrollIntoView({ block:'nearest' });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        if (isOpen) {
+          e.preventDefault();
+          var act = panel.querySelector('.cselect-opt.active');
+          if (act) { select(act); close(); }
+        }
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+  })();
+
   /* ================= Booking form submit + confetti ================= */
   var form = document.getElementById('bookingForm');
   var modalOverlay = document.getElementById('modalOverlay');
@@ -1205,23 +1795,149 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   });
 
-  /* ================= Gallery masonry + lightbox ================= */
+  /* ================= Gallery photos + lightbox ================= */
   var photos = [
+    'image8.jpeg',
+    'image9.jpeg',
+    'image10.jpeg',
+    'image11.jpeg',
+    'image12.jpeg',
     'award_perf1.jpg',
-    'stage_perf1.jpg',
-    'stage_perf2.jpg',
-    'stage_perf3.jpg'
+    'stage.jpeg',
+    'stage.png',
   ];
-  var mgrid = document.getElementById('masonryGrid');
-  photos.forEach(function(src){
-    var img = document.createElement('img');
-    img.src = src; img.className = 'magnetic reveal';
-    img.addEventListener('click', function(){
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
+
+  /* ================= Autoscroll carousel (infinite, 5s) ================= */
+  (function(){
+    var track    = document.getElementById('carouselTrack');
+    var viewport = document.getElementById('carouselViewport');
+    var dotsWrap = document.getElementById('carouselDots');
+    var carousel = document.getElementById('galleryCarousel');
+    if (!track || !viewport) return;
+
+    var STEP_MS = 5000;
+    var index = 0, timer = null, animating = false;
+
+    function makeSlide(src, isClone){
+      var slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      var img = document.createElement('img');
+      img.src = src;
+      img.loading = 'lazy';
+      img.alt = 'Madhav Rasik devotional performance';
+      slide.appendChild(img);
+      // Clones are decorative duplicates; hide them from assistive tech
+      if (isClone) slide.setAttribute('aria-hidden', 'true');
+      slide.addEventListener('click', function(){
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.add('open');
+      });
+      return slide;
+    }
+
+    photos.forEach(function(src){ track.appendChild(makeSlide(src, false)); });
+
+    // How many slides fit at the current breakpoint (3 / 2 / 1)
+    function perView(){
+      var w = window.innerWidth;
+      return w <= 560 ? 1 : (w <= 900 ? 2 : 3);
+    }
+
+    // Clone enough leading slides to fill one screen, so the wrap is seamless
+    var maxClones = 3;
+    for (var c = 0; c < maxClones; c++) {
+      track.appendChild(makeSlide(photos[c % photos.length], true));
+    }
+
+    function slideStep(){
+      var first = track.querySelector('.carousel-slide');
+      if (!first) return 0;
+      var gap = parseFloat(getComputedStyle(track).gap) || 0;
+      return first.getBoundingClientRect().width + gap;
+    }
+
+    function apply(withTransition){
+      track.style.transition = withTransition
+        ? 'transform .8s cubic-bezier(.22,.7,.2,1)'
+        : 'none';
+      track.style.transform = 'translate3d(-' + (index * slideStep()) + 'px,0,0)';
+    }
+
+    function renderDots(){
+      dotsWrap.innerHTML = '';
+      photos.forEach(function(_, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to image ' + (i + 1));
+        if (i === index % photos.length) b.className = 'active';
+        b.addEventListener('click', function(){
+          index = i; apply(true); renderDots(); restart();
+        });
+        dotsWrap.appendChild(b);
+      });
+    }
+
+    function next(){
+      if (animating) return;
+      animating = true;
+      index++;
+      apply(true);
+      renderDots();
+    }
+
+    function prev(){
+      if (animating) return;
+      // Stepping back from the start: jump to the mirrored tail first, then ease back
+      if (index === 0) {
+        index = photos.length;
+        apply(false);
+        void track.offsetWidth; // force reflow so the next move animates
+      }
+      animating = true;
+      index--;
+      apply(true);
+      renderDots();
+    }
+
+    // When we've scrolled a full set, snap back to the real start invisibly
+    track.addEventListener('transitionend', function(e){
+      if (e.propertyName !== 'transform') return;
+      animating = false;
+      if (index >= photos.length) {
+        index = index % photos.length;
+        apply(false);
+        renderDots();
+      }
     });
-    mgrid.appendChild(img);
-  });
+
+    function start(){ if (!timer) timer = setInterval(next, STEP_MS); }
+    function stop(){ clearInterval(timer); timer = null; }
+    function restart(){ stop(); start(); }
+
+    document.getElementById('carouselNext').addEventListener('click', function(){ next(); restart(); });
+    document.getElementById('carouselPrev').addEventListener('click', function(){ prev(); restart(); });
+
+    // Pause while hovered, and while the tab is hidden
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    document.addEventListener('visibilitychange', function(){
+      document.hidden ? stop() : start();
+    });
+
+    // Recompute offsets when the breakpoint changes
+    var lastPer = perView();
+    window.addEventListener('resize', function(){
+      if (perView() !== lastPer) { lastPer = perView(); index = 0; }
+      apply(false);
+    });
+
+    renderDots();
+    apply(false);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  })();
+
+  // Lightbox close — shared by the carousel slides
   document.getElementById('lightboxClose').addEventListener('click', function(){
     document.getElementById('lightbox').classList.remove('open');
   });
@@ -1312,6 +2028,46 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }, { rootMargin: '100px' });
   lazyImgs.forEach(function(img){ imgObserver.observe(img); });
+
+  /* ================= All Events modal ================= */
+  var seeAllBtn      = document.getElementById('seeAllEventsBtn');
+  var eventsOverlay  = document.getElementById('eventsOverlay');
+  if (seeAllBtn && eventsOverlay) {
+    var openEventsModal = function(){
+      eventsOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    var closeEventsModal = function(){
+      eventsOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    seeAllBtn.addEventListener('click', openEventsModal);
+    document.getElementById('eventsCloseBtn').addEventListener('click', closeEventsModal);
+    document.getElementById('eventsDismissBtn').addEventListener('click', closeEventsModal);
+
+    // Booking CTA inside the modal: close first, then let the #book anchor run
+    document.getElementById('eventsModalBookBtn').addEventListener('click', closeEventsModal);
+
+    // Click on the backdrop (not the box) closes
+    eventsOverlay.addEventListener('click', function(e){
+      if (e.target === eventsOverlay) closeEventsModal();
+    });
+
+    // Escape closes
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && eventsOverlay.classList.contains('open')) closeEventsModal();
+    });
+
+    seeAllBtn.addEventListener('mouseenter', function(){
+      seeAllBtn.style.background = 'rgba(243,202,107,0.18)';
+      seeAllBtn.style.transform = 'translateY(-2px)';
+    });
+    seeAllBtn.addEventListener('mouseleave', function(){
+      seeAllBtn.style.background = 'rgba(243,202,107,0.08)';
+      seeAllBtn.style.transform = 'none';
+    });
+  }
 
   /* ================= Mobile booking button scroll ================= */
   var mobileBookBtn = document.getElementById('mobileBookBtn');

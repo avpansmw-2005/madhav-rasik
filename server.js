@@ -170,6 +170,113 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
+// ─────────────────────────────────────────────────────────────
+//  /api/social-stats  — Real-time social follower counts
+//  Cache: 1 hour in-memory so APIs aren't hammered on every page load
+// ─────────────────────────────────────────────────────────────
+let statsCache = null;
+let statsCacheTime = 0;
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+
+// Fallback static numbers (shown if APIs are unavailable / keys missing)
+const STATIC_FALLBACK = {
+  youtube:   { count: 124000, label: '124K+',  raw: 124000 },
+  instagram: { count: 6700,   label: '6.7K+',  raw: 6700   },
+  facebook:  { count: 105000, label: '105K+',  raw: 105000 },
+  cached: false,
+  source: 'static-fallback',
+};
+
+function formatCount(n) {
+  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M+';
+  if (n >= 1_000)     return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'K+';
+  return String(n);
+}
+
+app.get('/api/social-stats', async (req, res) => {
+  // Return cache if still fresh
+  if (statsCache && Date.now() - statsCacheTime < CACHE_TTL_MS) {
+    return res.json({ ...statsCache, cached: true });
+  }
+
+  const YT_API_KEY     = process.env.YT_API_KEY;
+  const YT_CHANNEL_ID  = process.env.YT_CHANNEL_ID  || 'UCxxxxxxxxxxxxxxxx'; // set in .env
+  const FB_PAGE_ID     = process.env.FB_PAGE_ID      || 'Radhavaa';
+  const FB_ACCESS_TOKEN= process.env.FB_ACCESS_TOKEN;
+  const IG_USER_ID     = process.env.IG_USER_ID;
+  const IG_ACCESS_TOKEN= process.env.IG_ACCESS_TOKEN;
+
+  const result = {
+    youtube:   { ...STATIC_FALLBACK.youtube },
+    instagram: { ...STATIC_FALLBACK.instagram },
+    facebook:  { ...STATIC_FALLBACK.facebook },
+    source: 'api',
+    cached: false,
+    fetchedAt: new Date().toISOString(),
+  };
+
+  // ── YouTube Data API v3 ──────────────────────────────────────
+  if (YT_API_KEY && YT_CHANNEL_ID && !YT_CHANNEL_ID.startsWith('UCxxx')) {
+    try {
+      const ytUrl = `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${YT_CHANNEL_ID}&key=${YT_API_KEY}`;
+      const ytRes  = await fetch(ytUrl);
+      const ytData = await ytRes.json();
+      const stats  = ytData?.items?.[0]?.statistics;
+      if (stats?.subscriberCount) {
+        const raw = parseInt(stats.subscriberCount, 10);
+        result.youtube = { raw, count: raw, label: formatCount(raw) };
+        console.log(`[SocialStats] YouTube subscribers: ${formatCount(raw)}`);
+      }
+    } catch (e) {
+      console.error('[SocialStats] YouTube API error:', e.message);
+    }
+  } else {
+    console.log('[SocialStats] YouTube: using fallback (YT_API_KEY or YT_CHANNEL_ID not set)');
+  }
+
+  // ── Facebook Graph API ───────────────────────────────────────
+  if (FB_ACCESS_TOKEN && FB_PAGE_ID) {
+    try {
+      const fbUrl  = `https://graph.facebook.com/v19.0/${FB_PAGE_ID}?fields=fan_count&access_token=${FB_ACCESS_TOKEN}`;
+      const fbRes  = await fetch(fbUrl);
+      const fbData = await fbRes.json();
+      if (fbData?.fan_count) {
+        const raw = parseInt(fbData.fan_count, 10);
+        result.facebook = { raw, count: raw, label: formatCount(raw) };
+        console.log(`[SocialStats] Facebook fans: ${formatCount(raw)}`);
+      }
+    } catch (e) {
+      console.error('[SocialStats] Facebook API error:', e.message);
+    }
+  } else {
+    console.log('[SocialStats] Facebook: using fallback (FB_ACCESS_TOKEN not set)');
+  }
+
+  // ── Instagram Graph API ──────────────────────────────────────
+  if (IG_ACCESS_TOKEN && IG_USER_ID) {
+    try {
+      const igUrl  = `https://graph.facebook.com/v19.0/${IG_USER_ID}?fields=followers_count&access_token=${IG_ACCESS_TOKEN}`;
+      const igRes  = await fetch(igUrl);
+      const igData = await igRes.json();
+      if (igData?.followers_count) {
+        const raw = parseInt(igData.followers_count, 10);
+        result.instagram = { raw, count: raw, label: formatCount(raw) };
+        console.log(`[SocialStats] Instagram followers: ${formatCount(raw)}`);
+      }
+    } catch (e) {
+      console.error('[SocialStats] Instagram API error:', e.message);
+    }
+  } else {
+    console.log('[SocialStats] Instagram: using fallback (IG_ACCESS_TOKEN not set)');
+  }
+
+  // Store in cache
+  statsCache = result;
+  statsCacheTime = Date.now();
+
+  return res.json(result);
+});
+
 // Fallback to index.html for any SPA routes
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));

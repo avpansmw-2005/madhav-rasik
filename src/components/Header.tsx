@@ -139,27 +139,39 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
           </div>
         </nav>
 
-        {/* Right: Contact info + YT, Insta, FB Icons ONLY */}
+        {/* Right: Contact icons + YT, Insta, FB Icons ONLY */}
         <div className="hidden md:flex items-center gap-2.5">
-          {/* Email */}
-          <a
-            href="mailto:madhavrasikofficial1@gmail.com"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-gold-liquid/20 text-ivory hover:text-gold-liquid hover:border-gold-liquid transition-all duration-300 backdrop-blur-md"
-            title="Email Us"
-          >
-            <Mail size={13} className="text-gold-liquid flex-shrink-0" />
-            <span className="hidden lg:inline text-[11px]">madhavrasikofficial1@gmail.com</span>
-          </a>
+          {/* Email — icon only with tooltip */}
+          <div className="relative group">
+            <a
+              href="mailto:madhavrasikofficial1@gmail.com"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 border border-gold-liquid/25 text-gold-liquid hover:text-ivory hover:border-gold-liquid hover:bg-gold-liquid/15 transition-all duration-300 backdrop-blur-md flex-shrink-0"
+              aria-label="Email madhavrasikofficial1@gmail.com"
+            >
+              <Mail size={14} />
+            </a>
+            {/* Tooltip */}
+            <div className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded-lg bg-[#1B1710]/90 backdrop-blur-md border border-gold-liquid/20 text-[11px] font-medium text-ivory whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 shadow-lg">
+              madhavrasikofficial1@gmail.com
+              <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#1B1710]/90 border-t border-l border-gold-liquid/20 rotate-45" />
+            </div>
+          </div>
 
-          {/* Phone */}
-          <a
-            href="tel:+14376555535"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-gold-liquid/20 text-ivory hover:text-gold-liquid hover:border-gold-liquid transition-all duration-300 backdrop-blur-md"
-            title="Call Us"
-          >
-            <Phone size={13} className="text-gold-liquid flex-shrink-0" />
-            <span className="text-[11px]">+1 (437) 655-5535</span>
-          </a>
+          {/* Phone — icon only with tooltip */}
+          <div className="relative group">
+            <a
+              href="tel:+14376555535"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 border border-gold-liquid/25 text-gold-liquid hover:text-ivory hover:border-gold-liquid hover:bg-gold-liquid/15 transition-all duration-300 backdrop-blur-md flex-shrink-0"
+              aria-label="Call +1 (437) 655-5535"
+            >
+              <Phone size={14} />
+            </a>
+            {/* Tooltip */}
+            <div className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 rounded-lg bg-[#1B1710]/90 backdrop-blur-md border border-gold-liquid/20 text-[11px] font-medium text-ivory whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 shadow-lg">
+              +1 (437) 655-5535
+              <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#1B1710]/90 border-t border-l border-gold-liquid/20 rotate-45" />
+            </div>
+          </div>
 
           {/* YouTube Icon (Real Colored) */}
           <a

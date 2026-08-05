@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { StatsCounter } from './components/StatsCounter';
 import { YoutubeHub } from './components/YoutubeHub';
+import { EventServices } from './components/EventServices';
 import { Gallery } from './components/Gallery';
 import { BioAndLyrics } from './components/BioAndLyrics';
 import { FAQSection } from './components/FAQSection';
@@ -151,6 +152,9 @@ function App() {
           
           {/* YouTube Hub Spotlight and grid */}
           <YoutubeHub currentLang={lang} />
+
+          {/* Devotional Performances & Event Services with Stage Photo */}
+          <EventServices currentLang={lang} />
           
           {/* Photo Masonry Gallery with share & lightbox */}
           <Gallery currentLang={lang} />
