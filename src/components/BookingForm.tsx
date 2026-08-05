@@ -1,8 +1,14 @@
 import React, { useState, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Calendar, User, Phone, MapPin, MessageSquare, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
 
-export const BookingForm: React.FC = () => {
+interface BookingFormProps {
+  currentLang?: Language;
+}
+
+export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) => {
+  const t = translations[currentLang].booking;
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -120,10 +126,10 @@ export const BookingForm: React.FC = () => {
       >
         <div>
           <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-gold-liquid font-bold mb-2">
-            Secure Your Date
+            {t.title}
           </span>
           <h3 className="font-english text-xl md:text-2xl font-semibold text-ivory mb-6 tracking-wide">
-            Divine Bookings
+            {t.title}
           </h3>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -137,7 +143,7 @@ export const BookingForm: React.FC = () => {
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Your Name *"
+                placeholder={`${t.nameLabel} *`}
                 required
                 className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
               />
@@ -153,7 +159,7 @@ export const BookingForm: React.FC = () => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="WhatsApp / Phone *"
+                placeholder={`${t.phoneLabel} *`}
                 required
                 className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
               />
@@ -170,11 +176,11 @@ export const BookingForm: React.FC = () => {
                 onChange={handleChange}
                 className="w-full bg-peacock-medium border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none appearance-none cursor-pointer"
               >
-                <option value="Private Kirtan">Private Kirtan / Bhajan Satsang</option>
-                <option value="Jagran">Grand Jagran / Chowki</option>
-                <option value="Festival">Temple Fundraiser / Community Gala</option>
-                <option value="Wedding">Wedding Devotional Music</option>
-                <option value="Virtual">Virtual / Online Devotional Session</option>
+                <option value="Private Kirtan">{currentLang === 'EN' ? 'Private Kirtan / Bhajan Satsang' : 'निजी संकीर्तन / भजन सत्संग'}</option>
+                <option value="Jagran">{currentLang === 'EN' ? 'Grand Jagran / Chowki' : 'विशाल जागरण / चौकी'}</option>
+                <option value="Festival">{currentLang === 'EN' ? 'Temple Fundraiser / Community Gala' : 'मंदिर उत्सव / सार्वजनिक कार्यक्रम'}</option>
+                <option value="Wedding">{currentLang === 'EN' ? 'Wedding Devotional Music' : 'विवाह भक्ति संगीत'}</option>
+                <option value="Virtual">{currentLang === 'EN' ? 'Virtual / Online Devotional Session' : 'ऑनलाइन / वर्चुअल संकीर्तन'}</option>
               </select>
             </div>
 
@@ -188,7 +194,7 @@ export const BookingForm: React.FC = () => {
                 name="location"
                 value={formData.location}
                 onChange={handleChange}
-                placeholder="City, Province (e.g. Surrey, Surrey BC, Brampton ON) *"
+                placeholder={`${t.cityPlaceholder} *`}
                 required
                 className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
               />
@@ -218,7 +224,7 @@ export const BookingForm: React.FC = () => {
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Special requests or devotional notes..."
+                placeholder={t.messagePlaceholder}
                 rows={3}
                 className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none resize-none"
               />
@@ -235,10 +241,10 @@ export const BookingForm: React.FC = () => {
               {isSubmitting ? (
                 <>
                   <div className="w-4 h-4 border-2 border-peacock-dark border-t-transparent rounded-full animate-spin"></div>
-                  <span>Connecting...</span>
+                  <span>{t.submitting}</span>
                 </>
               ) : (
-                <span className="font-sans font-bold text-peacock-dark">Request Auspicious Booking</span>
+                <span className="font-sans font-bold text-peacock-dark">{t.submitBtn}</span>
               )}
             </button>
           </form>
@@ -264,11 +270,11 @@ export const BookingForm: React.FC = () => {
               राधे राधे!
             </h4>
             <h5 className="font-english text-lg font-semibold text-ivory mb-4 tracking-wider">
-              Radhe Radhe!
+              {t.successTitle}
             </h5>
             
             <p className="text-gold-muted text-sm leading-relaxed mb-6">
-              Your devotional booking request has been successfully transmitted. Our management will respond to confirm details on your provided phone/WhatsApp number within <strong className="text-gold-liquid">4 hours</strong>.
+              {t.successMsg}
             </p>
 
             <button

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Copy, MessageSquare, ZoomIn } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
 
 interface GalleryImage {
   id: string;
@@ -61,9 +62,14 @@ const GALLERY_IMAGES: GalleryImage[] = [
   },
 ];
 
-export const Gallery: React.FC = () => {
+interface GalleryProps {
+  currentLang?: Language;
+}
+
+export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [copied, setCopied] = useState(false);
+  const t = translations[currentLang].gallery;
 
   const handleShareCopy = (img: GalleryImage) => {
     const textToCopy = `${window.location.origin} - Look at "${img.title}" in the Radhe Govind Sangeet Portfolio!`;
@@ -89,13 +95,13 @@ export const Gallery: React.FC = () => {
         {/* Title */}
         <div className="text-center mb-16">
           <span className="text-[11px] uppercase tracking-[0.25em] text-gold-liquid font-bold block mb-3">
-            Visual Darshan
+            {t.badge}
           </span>
-          <h2 className="font-devanagari text-4xl md:text-5xl text-shimmer select-none leading-tight mb-4">
-            भक्ति दर्शन दीर्घा
+          <h2 className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl text-shimmer select-none leading-tight mb-4`}>
+            {t.title}
           </h2>
           <p className="font-sans text-sm text-gold-muted max-w-xl mx-auto">
-            A visual narrative of divine kirtans, community fundraisers, and classical bhajan concerts across Brampton, Surrey, Vancouver, and Toronto.
+            {t.sub}
           </p>
         </div>
 

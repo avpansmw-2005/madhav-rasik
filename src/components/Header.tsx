@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Menu, X } from 'lucide-react';
+import { Clock, Menu, X, Mail, Phone, Globe } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  currentLang: Language;
+  setLang: (lang: Language) => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
   const [torontoTime, setTorontoTime] = useState('');
   const [vancouverTime, setVancouverTime] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const t = translations[currentLang].nav;
 
   // Dynamic Timezone calculation
   useEffect(() => {
@@ -52,8 +60,10 @@ export const Header: React.FC = () => {
 
   return (
     <header 
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 px-4 md:px-8 py-4 ${
-        scrolled ? 'bg-peacock-dark/90 backdrop-blur-md shadow-lg border-b border-white/5' : 'bg-transparent'
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 px-4 md:px-8 py-3.5 ${
+        scrolled 
+          ? 'bg-[#FAF6EE]/40 backdrop-blur-xl shadow-md border-b border-[#8C6A1F]/20' 
+          : 'bg-[#FAF6EE]/40 backdrop-blur-md border-b border-[#8C6A1F]/10'
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
@@ -69,24 +79,24 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Center: Floating pill menu */}
-        <nav className="hidden md:flex items-center gap-6 glass-panel rounded-full px-6 py-2.5 shadow-inner border border-gold-liquid/15 backdrop-blur-xl">
+        <nav className="hidden md:flex items-center gap-5 glass-panel rounded-full px-6 py-2 shadow-inner border border-gold-liquid/15 backdrop-blur-xl">
           <button 
             onClick={() => scrollToSection('media')} 
             className="text-xs font-semibold tracking-wider text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer focus:outline-none"
           >
-            Media Hub
+            {t.music}
           </button>
           <button 
             onClick={() => scrollToSection('gallery')} 
             className="text-xs font-semibold tracking-wider text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer focus:outline-none"
           >
-            Darshan Gallery
+            {t.gallery}
           </button>
           <button 
             onClick={() => scrollToSection('story')} 
             className="text-xs font-semibold tracking-wider text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer focus:outline-none"
           >
-            Our Story
+            {t.story}
           </button>
           
           <div className="w-[1px] h-4 bg-white/10" />
@@ -95,22 +105,105 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-3 text-[10px] font-semibold text-gold-muted">
             <Clock size={11} className="text-gold-liquid animate-pulse" />
             <span className="select-none uppercase tracking-wider">
-              GTA: <strong className="text-ivory font-sans">{torontoTime}</strong>
+              {t.torontoTime}: <strong className="text-ivory font-sans">{torontoTime}</strong>
             </span>
             <span className="select-none uppercase tracking-wider">
-              GVA: <strong className="text-ivory font-sans">{vancouverTime}</strong>
+              {t.vancouverTime}: <strong className="text-ivory font-sans">{vancouverTime}</strong>
             </span>
+          </div>
+
+          <div className="w-[1px] h-4 bg-white/10" />
+
+          {/* Language Switcher Button Group */}
+          <div className="flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
+            <button
+              onClick={() => setLang('EN')}
+              className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 cursor-pointer ${
+                currentLang === 'EN'
+                  ? 'bg-gold-liquid text-peacock-dark shadow-sm'
+                  : 'text-gold-muted hover:text-ivory'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLang('HI')}
+              className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 cursor-pointer ${
+                currentLang === 'HI'
+                  ? 'bg-gold-liquid text-peacock-dark shadow-sm'
+                  : 'text-gold-muted hover:text-ivory'
+              }`}
+            >
+              HI
+            </button>
           </div>
         </nav>
 
-        {/* Right: Quick Booking CTA with pulse glow border */}
-        <div className="hidden md:block">
-          <button
-            onClick={() => scrollToSection('booking-section')}
-            className="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-transparent text-gold-liquid border border-gold-liquid hover:bg-gold-liquid hover:text-peacock-dark transition-all duration-300 shadow-[0_0_10px_rgba(243,202,107,0.1)] hover:shadow-[0_0_20px_rgba(243,202,107,0.4)] animate-glow-pulse cursor-pointer outline-none"
+        {/* Right: Contact info + YT, Insta, FB Icons ONLY */}
+        <div className="hidden md:flex items-center gap-2.5">
+          {/* Email */}
+          <a
+            href="mailto:madhavrasikofficial1@gmail.com"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-gold-liquid/20 text-ivory hover:text-gold-liquid hover:border-gold-liquid transition-all duration-300 backdrop-blur-md"
+            title="Email Us"
           >
-            ⚡ Quick Booking
-          </button>
+            <Mail size={13} className="text-gold-liquid flex-shrink-0" />
+            <span className="hidden lg:inline text-[11px]">madhavrasikofficial1@gmail.com</span>
+          </a>
+
+          {/* Phone */}
+          <a
+            href="tel:+14376555535"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-gold-liquid/20 text-ivory hover:text-gold-liquid hover:border-gold-liquid transition-all duration-300 backdrop-blur-md"
+            title="Call Us"
+          >
+            <Phone size={13} className="text-gold-liquid flex-shrink-0" />
+            <span className="text-[11px]">+1 (437) 655-5535</span>
+          </a>
+
+          {/* YouTube Icon (Real Colored) */}
+          <a
+            href="https://www.youtube.com/@madhav_rasik"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-full bg-[#FF0000] flex items-center justify-center text-white shadow-[0_0_10px_rgba(255,0,0,0.35)] hover:shadow-[0_0_18px_rgba(255,0,0,0.75)] hover:scale-110 transition-all duration-300 flex-shrink-0"
+            title="YouTube @Madhav_Rasik"
+            aria-label="YouTube Channel"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+
+          {/* Instagram Icon (Real Colored) */}
+          <a
+            href="https://www.instagram.com/madhav_rasik__official"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-[0_0_10px_rgba(220,39,67,0.35)] hover:shadow-[0_0_18px_rgba(220,39,67,0.75)] hover:scale-110 transition-all duration-300 flex-shrink-0"
+            title="Instagram @madhav_rasik__official"
+            aria-label="Instagram Profile"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          {/* Facebook Icon (Real Colored) */}
+          <a
+            href="https://www.facebook.com/Radhavaa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-full bg-[#1877F2] flex items-center justify-center text-white shadow-[0_0_10px_rgba(24,119,242,0.35)] hover:shadow-[0_0_18px_rgba(24,119,242,0.75)] hover:scale-110 transition-all duration-300 flex-shrink-0"
+            title="Facebook @Radhavaa"
+            aria-label="Facebook Profile"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
         </div>
 
         {/* Mobile Menu Trigger */}
@@ -134,30 +227,111 @@ export const Header: React.FC = () => {
             <span>Surrey: <strong className="text-ivory font-sans">{vancouverTime}</strong></span>
           </div>
 
-          <div className="flex flex-col space-y-4">
+          <div className="flex flex-col space-y-3">
+            <a
+              href="mailto:madhavrasikofficial1@gmail.com"
+              className="flex items-center gap-3 p-3 bg-white/[0.03] border border-white/5 rounded-xl text-xs font-medium text-ivory hover:text-gold-liquid"
+            >
+              <Mail size={16} className="text-gold-liquid" />
+              <span>madhavrasikofficial1@gmail.com</span>
+            </a>
+            <a
+              href="tel:+14376555535"
+              className="flex items-center gap-3 p-3 bg-white/[0.03] border border-white/5 rounded-xl text-xs font-medium text-ivory hover:text-gold-liquid"
+            >
+              <Phone size={16} className="text-gold-liquid" />
+              <span>+1 (437) 655-5535</span>
+            </a>
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.youtube.com/@madhav_rasik"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#FF0000] text-white text-xs font-semibold shadow-md"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>YouTube</span>
+              </a>
+              <a
+                href="https://www.instagram.com/madhav_rasik__official"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white text-xs font-semibold shadow-md"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://www.facebook.com/Radhavaa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#1877F2] text-white text-xs font-semibold shadow-md"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span>Facebook</span>
+              </a>
+            </div>
+            {/* Mobile Language Toggle */}
+            <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/5 rounded-xl text-xs font-semibold text-gold-muted">
+              <span className="flex items-center gap-2 text-ivory">
+                <Globe size={15} className="text-gold-liquid" />
+                <span>Language / भाषा:</span>
+              </span>
+              <div className="flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
+                <button
+                  onClick={() => setLang('EN')}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
+                    currentLang === 'EN'
+                      ? 'bg-gold-liquid text-peacock-dark shadow-sm'
+                      : 'text-gold-muted hover:text-ivory'
+                  }`}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => setLang('HI')}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
+                    currentLang === 'HI'
+                      ? 'bg-gold-liquid text-peacock-dark shadow-sm'
+                      : 'text-gold-muted hover:text-ivory'
+                  }`}
+                >
+                  हिन्दी
+                </button>
+              </div>
+            </div>
+
             <button
               onClick={() => scrollToSection('media')}
-              className="w-full py-3.5 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
+              className="w-full py-3 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
             >
-              Media Hub
+              {t.music}
             </button>
             <button
               onClick={() => scrollToSection('gallery')}
-              className="w-full py-3.5 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
+              className="w-full py-3 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
             >
-              Darshan Gallery
+              {t.gallery}
             </button>
             <button
               onClick={() => scrollToSection('story')}
-              className="w-full py-3.5 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
+              className="w-full py-3 bg-white/[0.02] border border-white/5 hover:border-gold-liquid/30 text-left px-5 rounded-xl text-sm font-semibold tracking-wider text-gold-liquid cursor-pointer outline-none"
             >
-              Our Story
+              {t.story}
             </button>
             <button
               onClick={() => scrollToSection('booking-section')}
-              className="w-full py-4 bg-gradient-to-r from-gold-liquid to-gold-glow text-peacock-dark rounded-xl text-center text-xs font-bold uppercase tracking-widest cursor-pointer outline-none shadow-md"
+              className="w-full py-3.5 bg-gradient-to-r from-gold-liquid to-gold-glow text-peacock-dark rounded-xl text-center text-xs font-bold uppercase tracking-widest cursor-pointer outline-none shadow-md"
             >
-              ⚡ Request Booking
+              ⚡ {t.booking}
             </button>
           </div>
         </div>

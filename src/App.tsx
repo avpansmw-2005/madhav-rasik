@@ -8,6 +8,7 @@ import { YoutubeHub } from './components/YoutubeHub';
 import { Gallery } from './components/Gallery';
 import { BioAndLyrics } from './components/BioAndLyrics';
 import { Footer } from './components/Footer';
+import { FloatingSocialDock } from './components/FloatingSocialDock';
 
 function App() {
   const [lang, setLang] = useState<'EN' | 'HI'>('EN');
@@ -138,26 +139,29 @@ function App() {
 
       {/* Main Page Layout Wrapper */}
       <div className="flex flex-col min-h-screen bg-peacock-dark text-ivory selection:bg-gold-liquid selection:text-peacock-dark">
-        <Header />
+        <Header currentLang={lang} setLang={setLang} />
         
         <main className="flex-grow">
           {/* Hero Section (including audio HUD & Booking form) */}
           <Hero currentLang={lang} />
           
           {/* YouTube Live Counter statistics */}
-          <StatsCounter />
+          <StatsCounter currentLang={lang} />
           
           {/* YouTube Hub Spotlight and grid */}
-          <YoutubeHub />
+          <YoutubeHub currentLang={lang} />
           
           {/* Photo Masonry Gallery with share & lightbox */}
-          <Gallery />
+          <Gallery currentLang={lang} />
           
           {/* Story narratives and Bhajan Lyric accordions */}
-          <BioAndLyrics />
+          <BioAndLyrics currentLang={lang} />
         </main>
         
         <Footer currentLang={lang} setLang={setLang} />
+        
+        {/* Floating Social & Streaming Music Dock */}
+        <FloatingSocialDock currentLang={lang} />
       </div>
     </>
   );

@@ -3,10 +3,10 @@ import gsap from 'gsap';
 import { MapPin, ArrowDown } from 'lucide-react';
 import { AudioVisualizer } from './AudioVisualizer';
 import { BookingForm } from './BookingForm';
-import { ThreeCanvas } from './ThreeCanvas';
+import { translations, type Language } from '../i18n/translations';
 
 interface HeroProps {
-  currentLang: 'EN' | 'HI';
+  currentLang: Language;
 }
 
 export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
@@ -14,37 +14,38 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
 
-  const shlokaText = "कस्तूरीतिलकं ललाटपटले वक्षःस्थले कौस्तुभम्। नासाग्रे वरमौक्तिकं करतले वेणुं करे कङ्कणम्॥";
+  const t = translations[currentLang].hero;
 
   useEffect(() => {
-    // GSAP animation for Main Title
+    // GSAP Stagger animation for title & shloka
+    if (shlokaRef.current) {
+      const text = shlokaRef.current.innerText;
+      shlokaRef.current.innerHTML = text
+        .split('')
+        .map((char) => `<span class="inline-block opacity-0 translate-y-2">${char === ' ' ? '&nbsp;' : char}</span>`)
+        .join('');
+
+      gsap.to(shlokaRef.current.children, {
+        opacity: 1,
+        y: 0,
+        duration: 0.05,
+        stagger: 0.02,
+        ease: 'power1.out',
+        delay: 0.8,
+      });
+    }
+
     if (titleRef.current) {
-      gsap.fromTo(titleRef.current,
+      gsap.fromTo(
+        titleRef.current,
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', delay: 0.2 }
       );
     }
 
-    // GSAP character reveal for Shloka
-    if (shlokaRef.current) {
-      const chars = shlokaRef.current.querySelectorAll('.shloka-char');
-      gsap.fromTo(chars,
-        { opacity: 0, y: 8, filter: 'blur(3px)' },
-        {
-          opacity: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          duration: 0.04,
-          stagger: 0.015,
-          ease: 'sine.out',
-          delay: 0.8,
-        }
-      );
-    }
-
-    // GSAP reveal for subtitle/pill
     if (subtitleRef.current) {
-      gsap.fromTo(subtitleRef.current,
+      gsap.fromTo(
+        subtitleRef.current,
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 1, ease: 'power2.out', delay: 0.5 }
       );
@@ -61,11 +62,8 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
   return (
     <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
       
-      {/* 3D Flute & Sacred Geometry Canvas Background */}
-      <ThreeCanvas />
-
-      {/* Radial overlay for text readability */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(5,10,18,0.75)_0%,rgba(5,10,18,0.92)_80%)] pointer-events-none" />
+      {/* Ambient background glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(243,202,107,0.06)_0%,rgba(5,10,18,0)_70%)] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -78,36 +76,25 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-gold-liquid/25 shadow-inner">
                 <MapPin size={12} className="text-saffron animate-bounce" />
                 <span className="text-[10px] md:text-xs font-semibold tracking-wider text-ivory">
-                  📍 Canada • GTA, Vancouver & US Bookings
+                  {t.locationPill}
                 </span>
               </div>
 
               {/* Monogram or Bilingual Intro label */}
               <span className="block text-xs md:text-sm uppercase tracking-[0.2em] text-gold-liquid font-semibold">
-                {currentLang === 'EN' ? 'Spiritual Musician & Vocalist' : 'अध्यात्म स्वर साधक'}
+                {t.badge}
               </span>
             </div>
 
             {/* Regal Shimmer Main Title */}
             <h1 
               ref={titleRef}
-              className="font-devanagari text-4xl md:text-5xl lg:text-6xl text-shimmer leading-[1.15] select-none font-bold drop-shadow-md"
+              className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl lg:text-6xl text-shimmer leading-[1.15] select-none font-bold drop-shadow-md`}
             >
-              {currentLang === 'EN' ? (
-                <>
-                  सुरों में श्री कृष्ण <br />
-                  <span className="font-english font-medium text-3xl md:text-4xl lg:text-5xl text-ivory block mt-3">
-                    Devotional Melodies Dedicated to Lord Krishna
-                  </span>
-                </>
-              ) : (
-                <>
-                  सुरों में श्री कृष्ण <br />
-                  <span className="font-english font-medium text-3xl md:text-4xl lg:text-5xl text-ivory block mt-3">
-                    परमात्मा की दिव्य ध्वनि
-                  </span>
-                </>
-              )}
+              {t.titleMain} <br />
+              <span className="font-english font-medium text-2xl md:text-3xl lg:text-4xl text-ivory block mt-3">
+                {t.titleSub}
+              </span>
             </h1>
 
             {/* Sanskrit Shloka Character GSAP Reveal */}
@@ -118,9 +105,9 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
 
               <p 
                 ref={shlokaRef}
-                className="font-devanagari text-base md:text-lg leading-relaxed text-gold-glow italic select-none"
+                className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-sans'} text-base md:text-lg leading-relaxed text-gold-glow italic select-none`}
               >
-                {shlokaText.split('').map((char, index) => (
+                {t.shloka.split('').map((char, index) => (
                   <span 
                     key={index} 
                     className="shloka-char inline-block opacity-0"
@@ -145,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
 
           {/* Right Column: Top-Mounted Booking Form */}
           <div id="booking-section" className="lg:col-span-5 w-full">
-            <BookingForm />
+            <BookingForm currentLang={currentLang} />
           </div>
 
         </div>

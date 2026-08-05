@@ -82,9 +82,14 @@
 
   /* ===== NAV ===== */
   header.site-nav{
-    position:fixed; top:18px; left:0; right:0; z-index:500;
+    position:fixed; top:0; left:0; right:0; z-index:1000;
     display:flex; align-items:center; justify-content:space-between;
-    padding:0 4vw;
+    padding:10px 4vw;
+    background:rgba(250,246,238,0.40);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(140,106,31,0.25);
+    box-shadow:0 4px 16px rgba(62,39,35,0.06);
   }
   .logo{
     font-family:'Cinzel', serif; font-weight:700; font-size:1.05rem;
@@ -114,6 +119,77 @@
     animation:spin 3s linear infinite; z-index:-1; opacity:.55;
   }
   @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* Header Contact & Social Group */
+  .header-right-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--ivory);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-contact-item svg {
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .header-contact-item:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(243, 202, 107, 0.15);
+    box-shadow: 0 4px 12px rgba(140, 106, 31, 0.15);
+  }
+  .social-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+  .social-icon-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+  }
+  .social-icon-btn.yt-btn {
+    background: #FF0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.35);
+  }
+  .social-icon-btn.yt-btn:hover {
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.75);
+  }
+  .social-icon-btn.ig-btn {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 0 10px rgba(220, 39, 67, 0.35);
+  }
+  .social-icon-btn.ig-btn:hover {
+    box-shadow: 0 0 18px rgba(220, 39, 67, 0.75);
+  }
+
+  @media (max-width: 1150px) {
+    .header-contact-item.email-item span { display: none; }
+    .header-contact-item.email-item { padding: 8px; border-radius: 50%; }
+  }
+  @media (max-width: 820px) {
+    .header-contact-item.phone-item span { display: none; }
+    .header-contact-item.phone-item { padding: 8px; border-radius: 50%; }
+  }
   @media (max-width:900px){ .pill-menu{ display:none; } }
 
   /* ===== HERO ===== */
@@ -402,13 +478,57 @@
 <header class="site-nav">
   <div class="logo">Madhav Rasik<span>DEVOTIONAL VOCALIST &amp; MUSICIAN • @Madhav_Rasik</span></div>
   <nav class="pill-menu glass">
-    <a href="#experience" class="magnetic">Experience</a>
-    <a href="#music" class="magnetic">Music</a>
-    <a href="#gallery" class="magnetic">Gallery</a>
-    <a href="#story" class="magnetic">Story</a>
+    <a href="#experience" class="magnetic"><span data-en>Experience</span><span data-hi>अनुभव</span></a>
+    <a href="#music" class="magnetic"><span data-en>Music</span><span data-hi>संगीत संग्रह</span></a>
+    <a href="#gallery" class="magnetic"><span data-en>Gallery</span><span data-hi>दर्शन दीर्घा</span></a>
+    <a href="#story" class="magnetic"><span data-en>Story</span><span data-hi>भक्ति कथा</span></a>
     <span class="tz-indicator" id="tzClock">Toronto / Vancouver Time</span>
+    <div class="lang-toggle" style="margin-left:6px;">
+      <button class="active" id="langEnHeader">EN</button>
+      <button id="langHiHeader">HI</button>
+    </div>
   </nav>
-  <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" class="nav-cta magnetic">▶ YouTube @Madhav_Rasik</a>
+  <div class="header-right-group">
+    <!-- Email Link -->
+    <a href="mailto:madhavrasikofficial1@gmail.com" class="header-contact-item email-item magnetic" title="Email Us">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="16" x="2" y="4" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span>madhavrasikofficial1@gmail.com</span>
+    </a>
+
+    <!-- Phone Link -->
+    <a href="tel:+14376555535" class="header-contact-item phone-item magnetic" title="Call Us">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>+1 (437) 655-5535</span>
+    </a>
+
+    <!-- Real Colored YouTube Icon -->
+    <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" class="social-icon-btn yt-btn magnetic" title="YouTube @Madhav_Rasik" aria-label="YouTube Channel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="white"/>
+      </svg>
+    </a>
+
+    <!-- Real Colored Instagram Icon -->
+    <a href="https://www.instagram.com/madhav_rasik__official" target="_blank" rel="noopener noreferrer" class="social-icon-btn ig-btn magnetic" title="Instagram @madhav_rasik__official" aria-label="Instagram Profile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+
+    <!-- Real Colored Facebook Icon -->
+    <a href="https://www.facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="social-icon-btn fb-btn magnetic" style="background:#1877F2; border-radius:999px; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; color:white; transition:transform .3s;" title="Facebook @Radhavaa" aria-label="Facebook Profile">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+      </svg>
+    </a>
+  </div>
 </header>
 
 <!-- HERO -->
@@ -416,27 +536,32 @@
   <div class="container hero-grid">
     <div>
       <div class="loc-pill glass">📍 Official Channel: youtube.com/@madhav_rasik • Serving Canada &amp; Worldwide</div>
-      <h1 class="hero-title devanagari">
-        श्री राधा रानी के पावन सुर
-        <span class="en">Devotional Kirtans by Madhav Rasik (@Madhav_Rasik)</span>
+      <h1 class="hero-title">
+        <span data-en class="font-english">Devotional Melodies of Shri Radha Rani<span class="en" style="display:block; margin-top:8px; font-size:0.6em; font-weight:500; color:var(--ivory);">Kirtans &amp; Sacred Bhajans by Madhav Rasik (@Madhav_Rasik)</span></span>
+        <span data-hi class="devanagari">श्री राधा रानी के पावन सुर<span class="en" style="display:block; margin-top:8px; font-size:0.6em; font-weight:500; color:var(--ivory);">माधव रसिक द्वारा पावन संकीर्तन (@Madhav_Rasik)</span></span>
       </h1>
-      <p class="shloka devanagari" id="shlokaText">राधे तू बड़भागिनी, कौन तपस्या कीन।<br>तीन लोक तारन तरन, सो तेरे आधीन॥</p>
+      <p class="shloka" id="shlokaText">
+        <span data-en>Radhe, you are most fortunate; what supreme penance have you performed that the Savior of the three worlds is under your divine grace?</span>
+        <span data-hi class="devanagari">राधे तू बड़भागिनी, कौन तपस्या कीन।<br>तीन लोक तारन तरन, सो तेरे आधीन॥</span>
+      </p>
 
       <div class="audio-hud glass">
+        <audio id="heroAudio" src="/Shri%20Radha-%20Madhav%20Rasik%20MASTER.wav" loop preload="auto"></audio>
         <button class="play-btn magnetic" id="playBtn" aria-label="Play sample track">▶</button>
         <div class="audio-meta">
-          <div class="track-name">Mero Hai Barsana — Live Kirtan</div>
-          <div class="track-sub">Madhav Rasik (@Madhav_Rasik) • Vrindavan Series</div>
+          <div class="track-name"><span data-en>Shri Radha — Master Voice</span><span data-hi>श्री राधा — पावन स्वर</span></div>
+          <div class="track-sub">Madhav Rasik (@Madhav_Rasik) • Live Recording</div>
         </div>
         <canvas id="viz" width="100" height="28"></canvas>
       </div>
 
-      <!-- Social Media Links Bar -->
-      <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
-        <a href="https://facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--gold);">📘 Facebook</a>
-        <a href="https://instagram.com/madhav_10008" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--saffron);">📸 Instagram</a>
-        <a href="https://twitter.com/Madhav_1008?t=Jpf1cQZvEg0CWIN4muI3hQ&amp;s=09" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--gold);">🐦 Twitter / X</a>
-        <a href="https://youtube.com/channel/UCooudEoI_auUxUXFeQGiyaA" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:var(--saffron);">▶ YouTube</a>
+      <!-- Social Media & Streaming Links Bar -->
+      <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
+        <a href="https://open.spotify.com/artist/4iPrHOiTy5AhdAczCVy65S" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:#1DB954; background:rgba(29,185,84,0.1); border:1px solid rgba(29,185,84,0.3);">🟢 Spotify</a>
+        <a href="https://music.amazon.in/artists/B0B7K44Y9F/madhav-manish" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:#00A8E1; background:rgba(0,168,225,0.1); border:1px solid rgba(0,168,225,0.3);">📦 Amazon Music</a>
+        <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:#FF0000; background:rgba(255,0,0,0.1); border:1px solid rgba(255,0,0,0.3);">▶ YouTube (124K)</a>
+        <a href="https://www.instagram.com/madhav_rasik__official" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:#E1306C; background:rgba(225,48,108,0.1); border:1px solid rgba(225,48,108,0.3);">📸 Instagram (6.7K)</a>
+        <a href="https://www.facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="glass magnetic" style="padding:7px 14px; border-radius:999px; font-size:.75rem; font-weight:600; color:#1877F2; background:rgba(24,119,242,0.1); border:1px solid rgba(24,119,242,0.3);">📘 Facebook (105K)</a>
       </div>
     </div>
 
@@ -481,16 +606,7 @@
   </div>
 </section>
 
-<!-- 3D EXPERIENCE -->
-<section class="experience" id="experience">
-  <div class="exp-bg-aura"></div>
-  <canvas id="three-canvas" style="cursor:grab;"></canvas>
-  <div class="exp-fallback" id="expFallback"></div>
-  <div class="exp-caption">
-    <div class="display">3D Interactive Bansuri</div>
-    <p>✨ Click & Drag anywhere on screen to rotate 360° in 3D space ✨</p>
-  </div>
-</section>
+
 
 <!-- MANDALA PARALLAX WRAPPER + MUSIC -->
 <section id="music" style="padding:100px 0;">
@@ -511,14 +627,16 @@
 
   <div class="container" style="position:relative; z-index:1;">
     <div class="section-head reveal">
-      <div class="eyebrow">Radha Rani Kirtan Series</div>
-      <h2>The <span class="hi devanagari">श्री राधा</span> Melodies Hub</h2>
+      <div class="eyebrow"><span data-en>Official YouTube Channel</span><span data-hi>आधिकारिक यूट्यूब चैनल</span></div>
+      <h2><span data-en>Sacred Kirtans &amp; Meditative Melodies</span><span data-hi>पावन संकीर्तन एवं मधुर भजन</span></h2>
     </div>
 
     <div class="stats-row reveal-stagger">
-      <div class="stat"><div class="num" data-target="1270" id="statSubs">0</div><div class="label">Subscribers (@Madhav_Rasik)</div></div>
-      <div class="stat"><div class="num" data-target="235621" id="statViews">0</div><div class="label">Total Kirtan Views</div></div>
-      <div class="stat"><div class="num" data-target="78" id="statTracks">0</div><div class="label">Devotional Videos</div></div>
+      <div class="stat"><div class="num" data-target="124000" id="statSubs">0</div><div class="label"><span data-en>YouTube Subscribers (@Madhav_Rasik)</span><span data-hi>यूट्यूब रसिक श्रोता (@Madhav_Rasik)</span></div></div>
+      <div class="stat"><div class="num" data-target="6728" id="statFollowers">0</div><div class="label"><span data-en>Instagram Followers (@madhav_rasik__official)</span><span data-hi>इंस्टाग्राम फॉलोअर्स (@madhav_rasik__official)</span></div></div>
+      <div class="stat"><div class="num" data-target="105000" id="statFbFollowers">0</div><div class="label"><span data-en>Facebook Followers (@Radhavaa)</span><span data-hi>फेसबुक फॉलोअर्स (@Radhavaa)</span></div></div>
+      <div class="stat"><div class="num" data-target="235621" id="statViews">0</div><div class="label"><span data-en>Total Kirtan Views</span><span data-hi>कुल संकीर्तन दृश्य</span></div></div>
+      <div class="stat"><div class="num" data-target="78" id="statTracks">0</div><div class="label"><span data-en>Devotional Videos</span><span data-hi>पावन भजन वीडियो</span></div></div>
     </div>
 
     <div class="spotlight reveal">
@@ -550,11 +668,12 @@
 <section id="gallery" style="padding:100px 0;">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Moments of Divine Grace</div>
-      <h2>Stage, Temple &amp; <span class="hi devanagari">राधा सत्संग</span></h2>
+      <div class="eyebrow"><span data-en>Moments of Divine Grace</span><span data-hi>भगवद दर्शन एवं सेवा</span></div>
+      <h2><span data-en>Stage, Temple &amp; Radha Satsang Gallery</span><span data-hi>मंच, मंदिर एवं राधा सत्संग दीर्घा</span></h2>
     </div>
-    <blockquote class="flute-quote reveal">
-      <span class="devanagari">"</span>जहाँ राधा नाम का संकीर्तन होता है, वहाँ सर्वेश्वर श्री कृष्ण स्वयं निवास करते हैं।<span class="devanagari">"</span>
+    <blockquote class="devotional-quote reveal">
+      <span data-en>"Wherever the names of Shri Radha Rani are chanted, the Supreme Lord Shri Krishna resides."</span>
+      <span data-hi class="devanagari">"जहाँ राधा नाम का संकीर्तन होता है, वहाँ सर्वेश्वर श्री कृष्ण स्वयं निवास करते हैं।"</span>
       <cite>— Shri Vrindavan Mahatmya</cite>
     </blockquote>
     <div class="masonry" id="masonryGrid"></div>
@@ -565,42 +684,71 @@
 <section id="story" style="padding:100px 0 140px;">
   <div class="container bio-grid">
     <div class="reveal">
-      <h2>The Journey of Devotion &amp; Faith<br><span class="hi devanagari">श्री राधा कृपा और संगीत</span></h2>
-      <p>Nurtured from childhood in the divine love of Shri Radha Rani — from a holy ashram tradition in Delhi to weekend satsangs across Mississauga — the artist grew up dedicating every raag and melody to Kishori Ji's lotus feet.</p>
-      <p>Today, that voice fills temple halls from Brampton to Surrey to Calgary, drawing second-generation Indo-Canadian families into the ecstatic bliss of Radhe-Radhe call-and-response kirtan and sacred Vrindavan bhajans.</p>
-      <p>Every satsang, jagran, and festival is performed not as a musical concert, but as a humble flower of devotion offered at the lotus feet of Shri Radha Rani and Banke Bihari.</p>
+      <h2>
+        <span data-en>A Journey of Devotion</span>
+        <span data-hi class="devanagari">श्री राधा नाम संकीर्तन एवं साधना</span>
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:16px; font-size:0.95rem; line-height:1.7; color:var(--ivory);">
+        <p>
+          <span data-en>From the peaceful valleys of Himachal Pradesh to the vibrant devotional community of Brampton, Canada, his journey has always been guided by one divine connection — the love and blessings of Shri Radha Rani and Thakur Ji.</span>
+          <span data-hi class="devanagari">हिमाचल प्रदेश की शांत एवं पावन वादियों से लेकर ब्रैम्पटन, कनाडा के भक्तिमय रसिक समाज तक, उनकी जीवन यात्रा सदैव एक ही अलौकिक सूत्र से बंध रही है — श्री राधा रानी और ठाकुर जी का असीम प्रेम एवं पावन आशीर्वाद।</span>
+        </p>
+        <p>
+          <span data-en>Blessed with a soulful and melodious voice, he considers singing not as a performance, but as a humble seva at the feet of Radha Rani. Every chant, every bhajan, and every note carries the feeling of devotion, surrender, and प्रेम (divine love).</span>
+          <span data-hi class="devanagari">सुमधुर एवं भावपूर्ण स्वर से विभूषित, वे गायन को कोई मंच प्रदर्शन न मानकर श्री राधा रानी के पावन युगल चरणों में एक निष्काम सेवा मानते हैं। उनका प्रत्येक संकीर्तन, प्रत्येक भजन और स्वर का हर कण अनन्य भक्ति, आत्म-समर्पण एवं भगवद प्रेम के भाव से परिपूर्ण है।</span>
+        </p>
+        <p>
+          <span data-en>Deeply connected with Radha Naam Jap, he spreads the bliss of Radha Naam Sankirtan, Krishna Bhajans, Mata Rani Bhajans, and devotional melodies that create an atmosphere filled with peace, faith, and spiritual joy.</span>
+          <span data-hi class="devanagari">राधा नाम जाप और संकीर्तन से निरंतर जुड़े रहकर, वे श्री राधा नाम संकीर्तन, श्री कृष्ण भजनों, माता रानी भजनों एवं वैदिक मंत्रोच्चार का दिव्य रस प्रवाहित करते हैं, जिससे हर वातावरण असीम शांति, विशुद्ध श्रद्धा और आध्यात्मिक आनंद से भर उठता है।</span>
+        </p>
+        <p>
+          <span data-en>His divine connection with the sacred land of Vrindavan adds a special essence to his bhakti journey, where he has had the opportunity to offer his voice in the land of Shri Radha Krishna's eternal प्रेम.</span>
+          <span data-hi class="devanagari">पावन वृंदावन धाम से उनका अनन्य आत्मिक जुड़ाव उनकी भक्ति यात्रा को अद्वितीय बनाता है, जहाँ उन्हें श्री राधा कृष्ण की नित्य निकुंज लीला स्थली में अपने स्वरों की अंजलि समर्पित करने का अलौकिक सौभाग्य प्राप्त हुआ है।</span>
+        </p>
+        <p>
+          <span data-en>Through his devotional singing, his heartfelt wish is simple — to bring the feeling of Vrindavan into every home, fill hearts with the sweetness of Radha Naam, and inspire more souls to walk the beautiful path of bhakti.</span>
+          <span data-hi class="devanagari">अपने भक्ति संगीत के माध्यम से उनकी हार्दिक अभिलाषा अत्यंत सहज है — श्री वृंदावन रस के भाव को हर घर तक पहुँचाना, हर हृदय को राधा नाम की मधुरता से सराबोर करना, और अधिक से अधिक आत्माओं को भक्ति के पावन पथ पर चलने की प्रेरणा देना।</span>
+        </p>
+        <blockquote style="border-left:3px solid var(--gold); padding:12px 16px; background:rgba(243,202,107,0.06); border-radius:0 10px 10px 0; margin-top:8px; font-weight:500;">
+          "जहाँ राधा नाम का स्मरण होता है, वहाँ प्रेम और शांति का वास होता है। जहाँ भक्ति होती है, वहाँ श्री राधा रानी और ठाकुर जी की कृपा सदैव बनी रहती है।"<br>
+          <strong style="color:var(--saffron); display:block; margin-top:6px;">🌺 राधे राधे 🌺</strong>
+        </blockquote>
+      </div>
     </div>
     <div class="reveal">
       <div class="accordion-item open">
-        <button class="accordion-head magnetic">Kishori Kuch Aisa Inayat Ho Jaye <span class="plus">+</span></button>
+        <button class="accordion-head magnetic"><span data-en>Kishori Kuch Aisa Inayat Ho Jaye</span><span data-hi>किशोरी कुछ ऐसा इंतज़ाम हो जाए</span> <span class="plus">+</span></button>
         <div class="accordion-body" style="max-height:400px;">
           <div class="accordion-inner">
-            <div class="devanagari">किशोरी कुछ ऐसा इंतज़ाम हो जाए।<br>जुबां पे राधा राधा नाम हो जाए॥</div>
-            <div class="translit">Kishori Kuch Aisa Inayat Ho Jaye, Juban Pe Radha Radha Naam Ho Jaye.</div>
+            <div class="translit" data-en>Kishori Kuch Aisa Inayat Ho Jaye, Juban Pe Radha Radha Naam Ho Jaye.</div>
+            <div class="devanagari" data-hi>किशोरी कुछ ऐसा इंतज़ाम हो जाए।<br>जुबां पे राधा राधा नाम हो जाए॥</div>
+            <div class="translit" data-hi>Kishori Kuch Aisa Inayat Ho Jaye, Juban Pe Radha Radha Naam Ho Jaye.</div>
             <div class="raag">Raag Vrindavani Sarang</div>
-            <button class="sample-btn magnetic" data-sample="1"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+            <button class="sample-btn magnetic" data-sample="1"><span class="bars"><i></i><i></i><i></i></span> <span data-en>Play Sample</span><span data-hi>नमूना सुनें</span></button>
           </div>
         </div>
       </div>
       <div class="accordion-item">
-        <button class="accordion-head magnetic">Radhe Radhe Barsane Wali Radhe <span class="plus">+</span></button>
+        <button class="accordion-head magnetic"><span data-en>Radhe Radhe Barsane Wali Radhe</span><span data-hi>राधे राधे बरसाने वाली राधे</span> <span class="plus">+</span></button>
         <div class="accordion-body">
           <div class="accordion-inner">
-            <div class="devanagari">राधे राधे बरसाने वाली राधे।<br>श्री राधिके महारानी की जय॥</div>
-            <div class="translit">Radhe Radhe Barsane Wali Radhe, Shri Radhike Maharani Ki Jai.</div>
+            <div class="translit" data-en>Radhe Radhe Barsane Wali Radhe, Shri Radhike Maharani Ki Jai.</div>
+            <div class="devanagari" data-hi>राधे राधे बरसाने वाली राधे।<br>श्री राधिके महारानी की जय॥</div>
+            <div class="translit" data-hi>Radhe Radhe Barsane Wali Radhe, Shri Radhike Maharani Ki Jai.</div>
             <div class="raag">Raag Yaman</div>
-            <button class="sample-btn magnetic" data-sample="2"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+            <button class="sample-btn magnetic" data-sample="2"><span class="bars"><i></i><i></i><i></i></span> <span data-en>Play Sample</span><span data-hi>नमूना सुनें</span></button>
           </div>
         </div>
       </div>
       <div class="accordion-item">
-        <button class="accordion-head magnetic">Shri Radha Kripa Kataksha Stotram <span class="plus">+</span></button>
+        <button class="accordion-head magnetic"><span data-en>Shri Radha Kripa Kataksha Stotram</span><span data-hi>श्री राधा कृपा कटाक्ष स्तोत्रम्</span> <span class="plus">+</span></button>
         <div class="accordion-body">
           <div class="accordion-inner">
-            <div class="devanagari">मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणी।<br>प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनी॥</div>
-            <div class="translit">Munindra-vrinda-vandite triloka-shoka-harini, Prasanna-vaktra-pankaje nikunja-bhu-vilasini.</div>
+            <div class="translit" data-en>Munindra-vrinda-vandite triloka-shoka-harini, Prasanna-vaktra-pankaje nikunja-bhu-vilasini.</div>
+            <div class="devanagari" data-hi>मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणी।<br>प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनी॥</div>
+            <div class="translit" data-hi>Munindra-vrinda-vandite triloka-shoka-harini, Prasanna-vaktra-pankaje nikunja-bhu-vilasini.</div>
             <div class="raag">Raag Bhairavi</div>
-            <button class="sample-btn magnetic" data-sample="3"><span class="bars"><i></i><i></i><i></i></span> Play Sample</button>
+            <button class="sample-btn magnetic" data-sample="3"><span class="bars"><i></i><i></i><i></i></span> <span data-en>Play Sample</span><span data-hi>नमूना सुनें</span></button>
           </div>
         </div>
       </div>
@@ -617,7 +765,7 @@
       </div>
       <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:.8rem; font-weight:600; color:var(--gold);">
         <a href="https://facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" class="magnetic">Facebook ↗</a>
-        <a href="https://instagram.com/madhav_10008" target="_blank" rel="noopener noreferrer" class="magnetic">Instagram ↗</a>
+        <a href="https://www.instagram.com/madhav_rasik__official" target="_blank" rel="noopener noreferrer" class="magnetic">Instagram ↗</a>
         <a href="https://twitter.com/Madhav_1008?t=Jpf1cQZvEg0CWIN4muI3hQ&amp;s=09" target="_blank" rel="noopener noreferrer" class="magnetic">Twitter / X ↗</a>
         <a href="https://youtube.com/channel/UCooudEoI_auUxUXFeQGiyaA" target="_blank" rel="noopener noreferrer" class="magnetic">YouTube ↗</a>
       </div>
@@ -782,186 +930,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
   if(window.gsap && window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); }
 
-  /* ================= Three.js flute + particles ================= */
-  var canvas = document.getElementById('three-canvas');
-  var fallback = document.getElementById('expFallback');
-  var webglOK = (function(){ try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; } })();
 
-  if(webglOK && window.THREE){
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(45, canvas.parentElement.clientWidth/canvas.parentElement.clientHeight, 0.1, 100);
-    camera.position.set(0,0,5.8);
-    var renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-    function sizeRenderer(){
-      var w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
-      renderer.setSize(w,h); camera.aspect = w/h; camera.updateProjectionMatrix();
-    }
-    sizeRenderer(); window.addEventListener('resize', sizeRenderer);
 
-    // High intensity golden lighting
-    var keyLight = new THREE.DirectionalLight(0xFFDF94, 4.0);
-    keyLight.position.set(5,5,7); scene.add(keyLight);
-    var backLight = new THREE.DirectionalLight(0xFF8800, 2.5);
-    backLight.position.set(-5,-3,-5); scene.add(backLight);
-    var fillLight = new THREE.PointLight(0xF3CA6B, 3.0, 15);
-    fillLight.position.set(0,0,5); scene.add(fillLight);
-    scene.add(new THREE.AmbientLight(0xFFF0C2, 2.2));
 
-    var fluteGroup = new THREE.Group();
-    
-    // Rich radiant gold metallic material
-    var fluteMat = new THREE.MeshStandardMaterial({
-      color: 0xFFD700,
-      metalness: 0.98,
-      roughness: 0.12,
-      emissive: 0x553300,
-      emissiveIntensity: 0.4
-    });
-
-    // 3D Flute Body (cylinder)
-    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 5.2, 48), fluteMat);
-    body.rotation.z = Math.PI / 2;
-    fluteGroup.add(body);
-
-    // Banded brass / saffron rings
-    var ringMat = new THREE.MeshStandardMaterial({ color: 0xE66A00, metalness: 1, roughness: 0.1 });
-    for(var r=0; r<6; r++){
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.025, 16, 36), ringMat);
-      ring.rotation.y = Math.PI / 2;
-      ring.position.x = -2.2 + r * 0.88;
-      fluteGroup.add(ring);
-    }
-
-    // 7 Finger Holes
-    var holeMat = new THREE.MeshStandardMaterial({ color: 0x050A12, metalness: 0.1, roughness: 0.8 });
-    for(var i=0; i<7; i++){
-      var hole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 16), holeMat);
-      hole.rotation.x = Math.PI / 2;
-      hole.position.x = -2.0 + i * 0.62;
-      hole.position.y = 0.16;
-      fluteGroup.add(hole);
-    }
-
-    // Central radiant gold aura sprite
-    var glowCanvas = document.createElement('canvas');
-    glowCanvas.width = glowCanvas.height = 256;
-    var gctx = glowCanvas.getContext('2d');
-    var grad = gctx.createRadialGradient(128,128,0,128,128,128);
-    grad.addColorStop(0,'rgba(255,223,148,0.95)');
-    grad.addColorStop(0.35,'rgba(243,202,107,0.5)');
-    grad.addColorStop(1,'rgba(243,202,107,0)');
-    gctx.fillStyle = grad; gctx.fillRect(0,0,256,256);
-    var glowTex = new THREE.CanvasTexture(glowCanvas);
-    var glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));
-    glowSprite.scale.set(7.5,7.5,1);
-    fluteGroup.add(glowSprite);
-    scene.add(fluteGroup);
-
-    // Diya orbiting point light
-    var diyaLight = new THREE.PointLight(0xF3CA6B, 3.5, 10);
-    var diyaSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, color:0xE66A00 }));
-    diyaSprite.scale.set(1.4,1.4,1);
-    diyaLight.add(diyaSprite);
-    scene.add(diyaLight);
-
-    // Floating Gold Dust
-    function makeParticleLayer(count, spread, size, color, opacity){
-      var positions = new Float32Array(count*3);
-      for(var p=0;p<count;p++){
-        positions[p*3] = (Math.random()-0.5)*spread;
-        positions[p*3+1] = (Math.random()-0.5)*(spread*0.6);
-        positions[p*3+2] = (Math.random()-0.5)*spread*0.7;
-      }
-      var geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
-      var mat = new THREE.PointsMaterial({ color:color, size:size, transparent:true, opacity:opacity, blending:THREE.AdditiveBlending, depthWrite:false });
-      var pts = new THREE.Points(geo, mat);
-      scene.add(pts);
-      return { geo:geo, pts:pts, count:count };
-    }
-    var nearParticles = makeParticleLayer(320, 10, 0.065, 0xF3CA6B, 0.95);
-    var farParticles  = makeParticleLayer(380, 16, 0.035, 0xE66A00, 0.6);
-
-    /* ===== 360 DEGREE INTERACTIVE ROTATION ===== */
-    var isDragging = false;
-    var previousPointerPosition = { x: 0, y: 0 };
-    var currentRotX = 0;
-    var currentRotY = 0;
-    var velX = 0;
-    var velY = 0;
-
-    canvas.addEventListener('pointerdown', function(e){
-      isDragging = true;
-      previousPointerPosition = { x: e.clientX, y: e.clientY };
-      canvas.style.cursor = 'grabbing';
-    });
-
-    window.addEventListener('pointermove', function(e){
-      if (!isDragging) return;
-      var deltaX = e.clientX - previousPointerPosition.x;
-      var deltaY = e.clientY - previousPointerPosition.y;
-
-      velY = deltaX * 0.008;
-      velX = deltaY * 0.008;
-
-      currentRotY += velY;
-      currentRotX += velX;
-
-      previousPointerPosition = { x: e.clientX, y: e.clientY };
-    });
-
-    window.addEventListener('pointerup', function(){
-      if(isDragging){
-        isDragging = false;
-        canvas.style.cursor = 'grab';
-      }
-    });
-
-    var clock = new THREE.Clock();
-    var fps = 60, frameCount = 0, lastCheck = performance.now(), tooSlow=false;
-    function animate(){
-      if(tooSlow) return;
-      requestAnimationFrame(animate);
-      var t = clock.getElapsedTime();
-
-      if (!isDragging) {
-        // Continuous smooth 360° auto-spin with momentum decay
-        currentRotY += 0.008 + velY;
-        velY *= 0.95;
-        velX *= 0.95;
-        currentRotX += velX;
-      }
-
-      fluteGroup.rotation.x = currentRotX;
-      fluteGroup.rotation.y = currentRotY;
-      fluteGroup.position.y = Math.sin(t*0.8)*0.2;
-
-      diyaLight.position.set(Math.cos(t*0.6)*3.0, Math.sin(t*0.9)*1.2 + 0.4, Math.sin(t*0.6)*3.0);
-      diyaSprite.material.opacity = 0.75 + Math.sin(t*8)*0.2;
-
-      nearParticles.pts.rotation.y = t*0.03;
-      farParticles.pts.rotation.y = -t*0.015;
-
-      renderer.render(scene, camera);
-    }
-    animate();
-  } else {
-    showFallback();
-  }
-
-  function showFallback(){
-    fallback.style.display = 'flex';
-    for(var i=0;i<24;i++){
-      var d = document.createElement('div');
-      d.className = 'dust';
-      d.style.left = Math.random()*100+'%';
-      d.style.top = Math.random()*100+'%';
-      d.style.animationDelay = (Math.random()*4)+'s';
-      d.style.animationDuration = (4+Math.random()*4)+'s';
-      fallback.appendChild(d);
-    }
-  }
 
   /* ================= Mandala parallax via GSAP ScrollTrigger ================= */
   ['petals1','petals2'].forEach(function(id, idx){
@@ -1012,22 +983,27 @@ document.addEventListener('DOMContentLoaded', function(){
 
   /* ================= Video grid ================= */
   var videos = [
-    { title:'Mero Hai Barsana — Live Vrindavan Kirtan', cat:'live', dur:'12:04', url:'https://youtu.be/nc4Xv6X5hbI', img:'award_perf1.jpg' },
-    { title:'Shri Radha Kripa Kataksha Stotram', cat:'studio', dur:'6:32', url:'https://youtu.be/BXh_A4drEPM', img:'stage_perf1.jpg' },
-    { title:'Radhe Radhe Barsane Wali Radhe — Live Kirtan', cat:'live', dur:'18:47', url:'https://youtu.be/IswEKQhQXfE', img:'stage_perf2.jpg' },
-    { title:'Kunj Bihari Shri Haridas — Bhajan Sandhya', cat:'live', dur:'15:30', url:'https://youtu.be/rzeWFfQlwbo', img:'stage_perf3.jpg' },
-    { title:'Kishori Kuch Aisa Inayat Ho Jaye', cat:'studio', dur:'8:15', url:'https://youtu.be/ulr9bZQkkJc', img:'award_perf1.jpg' },
-    { title:'Radhe Tere Charnon Ki Agar Dhooli — Shorts Reel', cat:'shorts', dur:'0:58', url:'https://youtu.be/dv9yMcuoTRU', img:'stage_perf1.jpg' },
-    { title:'Barsana Dhaam Kirtan Night Highlights', cat:'live', dur:'22:10', url:'https://youtu.be/08qOF0ILY7I', img:'stage_perf2.jpg' }
+    { title:'Madhav Rasik ji Reveals Best Bhajan Techniques', cat:'studio', dur:'14:20', url:'https://youtu.be/YRLc0NbRhCQ', img:'https://img.youtube.com/vi/YRLc0NbRhCQ/hqdefault.jpg' },
+    { title:'Bhajan Sandhya | 50th Anniversary Grand Celebration', cat:'live', dur:'45:10', url:'https://www.youtube.com/live/M6CEJW42U6s', img:'https://img.youtube.com/vi/M6CEJW42U6s/hqdefault.jpg' },
+    { title:'Radhe Radhe 🙏🏾 Live Barsana Kirtan Snippet', cat:'shorts', dur:'0:59', url:'https://youtube.com/shorts/iev0DkiZbKo', img:'https://img.youtube.com/vi/iev0DkiZbKo/hqdefault.jpg' },
+    { title:'Khatu Wala Shyam Dhani 🙏🌺 | Madhav Rasik Reel', cat:'shorts', dur:'0:58', url:'https://youtube.com/shorts/g_Ev3IYM7zo', img:'https://img.youtube.com/vi/g_Ev3IYM7zo/hqdefault.jpg' },
+    { title:'Jai Mata Di 🙏💐 | Jagran & Mata Rani Bhajan Reel', cat:'shorts', dur:'0:55', url:'https://youtube.com/shorts/yRq2KzJ0k5w', img:'https://img.youtube.com/vi/yRq2KzJ0k5w/hqdefault.jpg' },
+    { title:'स्वामिनी हे लाडली हे 🙏💐 | Swamini Hey Laadli Hey', cat:'shorts', dur:'0:45', url:'https://youtube.com/shorts/4RJ_MW4pdb0', img:'https://img.youtube.com/vi/4RJ_MW4pdb0/hqdefault.jpg' }
   ];
   var grid = document.getElementById('videoGrid');
   videos.forEach(function(v){
     var card = document.createElement('div');
     card.className = 'video-card magnetic reveal';
     card.setAttribute('data-cat', v.cat);
+    var yid = v.url.split('/').pop().replace('shorts/','').replace('watch?v=','').split('?')[0];
     card.innerHTML =
-      '<div class="video-thumb img-frame"><a href="'+v.url+'" target="_blank" rel="noopener noreferrer"><img src="'+v.img+'" alt="'+v.title+' thumbnail" /><span class="duration">'+v.dur+'</span></a></div>' +
-      '<div class="video-info"><h4>'+v.title+'</h4><a href="'+v.url+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>';
+      '<div class="video-thumb img-frame" style="position:relative; aspect-ratio:16/9; width:100%; overflow:hidden; background:#000;">' +
+        '<iframe src="https://www.youtube.com/embed/' + yid + '?rel=0" title="' + v.title + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; position:absolute; top:0; left:0; border:none; border-radius:12px 12px 0 0;"></iframe>' +
+      '</div>' +
+      '<div class="video-info" style="padding:16px;">' +
+        '<h4 style="font-size:0.95rem; font-weight:600; margin-bottom:8px; line-height:1.4;">' + v.title + '</h4>' +
+        '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" style="color:var(--saffron); font-size:0.8rem; font-weight:600; text-decoration:none; display:inline-block; margin-top:4px;">Watch on YouTube ↗</a>' +
+      '</div>';
     grid.appendChild(card);
   });
   document.getElementById('tabs').addEventListener('click', function(e){
@@ -1071,16 +1047,54 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 
   /* ================= Language toggle ================= */
-  document.getElementById('langEn').addEventListener('click', function(){
-    document.body.classList.remove('lang-hi');
-    this.classList.add('active');
-    document.getElementById('langHi').classList.remove('active');
+  function setLanguage(lang) {
+    if (lang === 'hi') {
+      document.body.classList.add('lang-hi');
+      ['langHi', 'langHiHeader'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.classList.add('active');
+      });
+      ['langEn', 'langEnHeader'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+    } else {
+      document.body.classList.remove('lang-hi');
+      ['langEn', 'langEnHeader'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.classList.add('active');
+      });
+      ['langHi', 'langHiHeader'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+    }
+  }
+
+  ['langEn', 'langEnHeader'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){ setLanguage('en'); });
   });
-  document.getElementById('langHi').addEventListener('click', function(){
-    document.body.classList.add('lang-hi');
-    this.classList.add('active');
-    document.getElementById('langEn').classList.remove('active');
+  ['langHi', 'langHiHeader'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function(){ setLanguage('hi'); });
   });
+
+  /* ================= Hero Audio HUD ================= */
+  var pBtn = document.getElementById('playBtn');
+  var hAudio = document.getElementById('heroAudio');
+  if (pBtn && hAudio) {
+    pBtn.addEventListener('click', function(){
+      if (hAudio.paused) {
+        hAudio.play().then(function(){
+          pBtn.textContent = '❚❚';
+        }).catch(function(e){ console.warn(e); });
+      } else {
+        hAudio.pause();
+        pBtn.textContent = '▶';
+      }
+    });
+  }
 
   /* ================= Intersection Observer for progressive reveal & lazy images ================= */
   var reveals = document.querySelectorAll('.reveal, .reveal-stagger');
@@ -1119,7 +1133,45 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
+  /* ================= Floating Social Dock Toggle ================= */
+  var dockBtn = document.getElementById('dockToggleBtnHtml');
+  var dockMenu = document.getElementById('dockMenuHtml');
+  if (dockBtn && dockMenu) {
+    dockBtn.addEventListener('click', function(){
+      var isHidden = dockMenu.style.display === 'none' || !dockMenu.style.display;
+      dockMenu.style.display = isHidden ? 'flex' : 'none';
+      dockBtn.textContent = isHidden ? '✕' : '🎵';
+    });
+  }
+
 });
 </script>
+
+<!-- Floating Bottom-Right Speed-Dial Music & Social Dock -->
+<div id="floatingDockHtml" style="position:fixed; bottom:24px; right:24px; z-index:9990; display:flex; flex-direction:column; align-items:flex-end;">
+  <div id="dockMenuHtml" style="display:none; flex-direction:column; gap:10px; margin-bottom:12px; align-items:flex-end;">
+    <a href="https://open.spotify.com/artist/4iPrHOiTy5AhdAczCVy65S" target="_blank" rel="noopener noreferrer" style="background:#1DB954; color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(29,185,84,0.4);">
+      🟢 Listen on Spotify
+    </a>
+    <a href="https://music.amazon.in/artists/B0B7K44Y9F/madhav-manish" target="_blank" rel="noopener noreferrer" style="background:#00A8E1; color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(0,168,225,0.4);">
+      📦 Amazon Music Artist
+    </a>
+    <a href="https://www.youtube.com/@madhav_rasik" target="_blank" rel="noopener noreferrer" style="background:#FF0000; color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(255,0,0,0.4);">
+      ▶ YouTube (124K)
+    </a>
+    <a href="https://www.instagram.com/madhav_rasik__official" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(45deg, #f09433, #e6683c, #bc1888); color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(225,48,108,0.4);">
+      📸 Instagram (6,728)
+    </a>
+    <a href="https://www.facebook.com/Radhavaa" target="_blank" rel="noopener noreferrer" style="background:#1877F2; color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(24,119,242,0.4);">
+      📘 Facebook (105K)
+    </a>
+    <a href="https://wa.me/14376555535" target="_blank" rel="noopener noreferrer" style="background:#25D366; color:white; border-radius:999px; padding:10px 18px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(37,211,102,0.4);">
+      💬 WhatsApp Seva
+    </a>
+  </div>
+  <button id="dockToggleBtnHtml" style="width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg, #F3CA6B, #FFDF94); color:#050A12; border:2px solid #FFDF94; font-size:22px; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(243,202,107,0.4);" aria-label="Toggle Social & Music Dock">
+    🎵
+  </button>
+</div>
 </body>
 </html>

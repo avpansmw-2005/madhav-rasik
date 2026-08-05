@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Music, ChevronDown, ChevronUp, BookOpen, Disc, Play } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
 
 interface Bhajan {
   title: string;
@@ -41,8 +42,13 @@ const BHAJANS: Bhajan[] = [
   },
 ];
 
-export const BioAndLyrics: React.FC = () => {
+interface BioAndLyricsProps {
+  currentLang?: Language;
+}
+
+export const BioAndLyrics: React.FC<BioAndLyricsProps> = ({ currentLang = 'EN' }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const t = translations[currentLang].bio;
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -60,27 +66,26 @@ export const BioAndLyrics: React.FC = () => {
           {/* Left Column: Story/Bio */}
           <div className="lg:col-span-5 space-y-6">
             <span className="text-[11px] uppercase tracking-[0.25em] text-gold-liquid font-bold block">
-              Divine Calling
+              {t.badge}
             </span>
             
-            <h2 className="font-devanagari text-4xl md:text-5xl text-ivory leading-tight">
-              भक्ति और संगीत
+            <h2 className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl text-ivory leading-tight`}>
+              {t.title}
             </h2>
             
             <h3 className="font-english text-lg text-gold-liquid tracking-wider font-semibold">
-              The Journey of Faith & Music
+              {currentLang === 'EN' ? "The Journey of Faith & Music" : "संगीत एवं भक्ति साधना"}
             </h3>
 
             <div className="space-y-4 text-sm text-gold-muted/95 leading-relaxed font-sans">
-              <p>
-                Rooted in the eternal soils of Vrindavan and trained under traditional Vedic vocal architectures, <strong>Radhe Govind Sangeet</strong> brings a sophisticated synthesis of classical Indian ragas and modern ambient music to the Indo-Canadian community.
-              </p>
-              <p>
-                From private meditative Satsangs in Vancouver to massive temple fundraiser galas in the Greater Toronto Area (GTA), our music serves as a spiritual portal. Each composition is designed to preserve cultural authenticity while connecting younger, modern generations with ancient Sanskrit vibrations.
-              </p>
-              <p className="border-l-2 border-gold-liquid pl-4 italic text-ivory">
-                "Music is not an exhibition of technique; it is a direct communion with the Divine. When we sing the names of Krishna, the boundaries of geography fade away, bringing Vrindavan directly into our hearts here in Canada."
-              </p>
+              <p>{t.p1}</p>
+              <p>{t.p2}</p>
+              <p>{t.p3}</p>
+              <p>{t.p4}</p>
+              <p>{t.p5}</p>
+              <div className="border-l-2 border-gold-liquid pl-4 py-2 text-ivory bg-gold-liquid/5 rounded-r-lg font-devanagari text-sm md:text-base leading-relaxed shadow-sm">
+                {t.quote}
+              </div>
             </div>
             
             <div className="pt-4 flex items-center gap-4">
@@ -90,7 +95,7 @@ export const BioAndLyrics: React.FC = () => {
                 <div className="w-9 h-9 rounded-full border border-gold-liquid/30 bg-peacock-medium flex items-center justify-center text-[10px] text-gold-liquid font-bold">CGY</div>
               </div>
               <span className="text-xs font-semibold text-gold-muted">
-                Serving GTA, Metro Vancouver, Calgary & across North America.
+                {currentLang === 'EN' ? "Serving GTA, Metro Vancouver, Calgary & across North America." : "कनाडा, अमेरिका एवं विश्वभर में सेवारत।"}
               </span>
             </div>
           </div>
@@ -98,11 +103,11 @@ export const BioAndLyrics: React.FC = () => {
           {/* Right Column: Lyric Accordion Drawer */}
           <div className="lg:col-span-7 space-y-6">
             <span className="text-[11px] uppercase tracking-[0.25em] text-gold-liquid font-bold block">
-              Bhajan Lyrics & Raga Meta
+              {t.lyricsTitle}
             </span>
             
             <h3 className="font-english text-xl text-ivory tracking-wider font-semibold flex items-center gap-2 mb-6">
-              <BookOpen size={20} className="text-gold-liquid" /> Interactive Lyric Drawer
+              <BookOpen size={20} className="text-gold-liquid" /> {t.lyricsSub}
             </h3>
 
             <div className="space-y-4">
@@ -167,25 +172,51 @@ export const BioAndLyrics: React.FC = () => {
                             </div>
                           </div>
 
-                          {/* Devanagari Lyrics */}
-                          <div className="space-y-2.5">
-                            <span className="text-[10px] uppercase font-bold tracking-wider text-gold-liquid">
-                              Devanagari (Sanskrit / Hindi)
-                            </span>
-                            <p className="font-devanagari text-lg leading-relaxed text-ivory whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
-                              {bhajan.devanagari}
-                            </p>
-                          </div>
+                          {currentLang === 'EN' ? (
+                            <>
+                              {/* Transliteration First in English Mode */}
+                              <div className="space-y-2.5">
+                                <span className="text-[10px] uppercase font-bold tracking-wider text-gold-liquid">
+                                  English Lyrics & Transliteration
+                                </span>
+                                <p className="font-sans text-xs md:text-sm leading-relaxed text-ivory whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
+                                  {bhajan.transliteration}
+                                </p>
+                              </div>
 
-                          {/* Transliteration */}
-                          <div className="space-y-2.5">
-                            <span className="text-[10px] uppercase font-bold tracking-wider text-gold-muted">
-                              English Transliteration
-                            </span>
-                            <p className="font-sans text-xs md:text-sm leading-relaxed text-gold-muted/95 whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
-                              {bhajan.transliteration}
-                            </p>
-                          </div>
+                              {/* Devanagari Script */}
+                              <div className="space-y-2.5">
+                                <span className="text-[10px] uppercase font-bold tracking-wider text-gold-muted/80">
+                                  Devanagari Script (Hindi / Sanskrit)
+                                </span>
+                                <p className="font-devanagari text-base leading-relaxed text-gold-muted/90 whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
+                                  {bhajan.devanagari}
+                                </p>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              {/* Devanagari First in Hindi Mode */}
+                              <div className="space-y-2.5">
+                                <span className="text-[10px] uppercase font-bold tracking-wider text-gold-liquid">
+                                  भजन बोल (देवनागरी)
+                                </span>
+                                <p className="font-devanagari text-lg leading-relaxed text-ivory whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
+                                  {bhajan.devanagari}
+                                </p>
+                              </div>
+
+                              {/* Transliteration */}
+                              <div className="space-y-2.5">
+                                <span className="text-[10px] uppercase font-bold tracking-wider text-gold-muted/80">
+                                  अंग्रेजी लिप्यांतर (Transliteration)
+                                </span>
+                                <p className="font-sans text-xs md:text-sm leading-relaxed text-gold-muted/90 whitespace-pre-line bg-white/[0.01] p-4 rounded-lg border border-white/5 shadow-inner">
+                                  {bhajan.transliteration}
+                                </p>
+                              </div>
+                            </>
+                          )}
 
                           {/* Action Link */}
                           <div className="pt-2">

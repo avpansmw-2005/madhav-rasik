@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { Music } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
 
 interface FooterProps {
-  currentLang: 'EN' | 'HI';
-  setLang: (lang: 'EN' | 'HI') => void;
+  currentLang: Language;
+  setLang: (lang: Language) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const t = translations[currentLang].footer;
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('bookings@radhegovindsangeet.ca');
+    navigator.clipboard.writeText('madhavrasikofficial1@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -32,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
               RADHE GOVIND SANGEET
             </span>
             <p className="text-[11px] text-gold-muted/80 mt-1 max-w-[260px] mx-auto md:mx-0 leading-relaxed font-sans">
-              Spiritual Vocalist & Musician specializing in Hindi Krishna Bhajans, Kirtans, and Devotional Music.
+              {t.tagline}
             </p>
           </div>
 
@@ -53,10 +54,10 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
               </div>
               <div className="text-left font-sans">
                 <span className="text-[10px] font-bold text-gold-liquid uppercase tracking-wider block">
-                  North American Bookings
+                  {currentLang === 'EN' ? "North American Bookings" : "उत्तरी अमेरिका संकीर्तन सेवा"}
                 </span>
                 <span className="text-[11px] text-ivory font-semibold block leading-tight">
-                  Serving Canada & USA
+                  {t.serving}
                 </span>
               </div>
             </div>
@@ -96,10 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
           {/* Contact Copy & Copyright */}
           <div className="order-2 md:order-1 font-sans">
             <p className="text-[10px] text-gold-muted">
-              © {new Date().getFullYear()} Radhe Govind Sangeet. All Rights Reserved.
-            </p>
-            <p className="text-[9px] text-gold-muted/60 mt-0.5">
-              Designed with sacred metrics and traditional architectures.
+              © {new Date().getFullYear()} Radhe Govind Sangeet. {t.rights}
             </p>
           </div>
 
@@ -109,62 +107,81 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
               onClick={handleCopyEmail}
               className="glass-panel text-gold-liquid hover:text-gold-glow px-4 py-2 rounded-lg text-xs font-semibold tracking-wider flex items-center gap-2 border border-white/5 hover:border-gold-liquid/40 transition-all duration-300 outline-none cursor-pointer"
             >
-              <span>bookings@radhegovindsangeet.ca</span>
+              <span>madhavrasikofficial1@gmail.com</span>
               <span className="text-[9px] uppercase bg-gold-liquid/10 text-gold-glow px-1.5 py-0.5 rounded border border-gold-liquid/25">
-                {copiedEmail ? 'Copied' : 'Copy'}
+                {copiedEmail ? t.copiedEmail : t.copyEmail}
               </span>
             </button>
           </div>
 
           {/* Social Icons */}
-          <div className="flex items-center gap-4 order-3">
+          <div className="flex items-center gap-3 order-3">
+            {/* Spotify */}
             <a 
-              href="https://youtube.com" 
+              href="https://open.spotify.com/artist/4iPrHOiTy5AhdAczCVy65S" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer p-1"
+              className="text-gold-muted hover:text-[#1DB954] transition-colors duration-200 cursor-pointer p-1"
+              aria-label="Spotify Profile"
+              title="Listen on Spotify"
+            >
+              <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm5.521 17.341c-.217.357-.681.469-1.038.252-2.846-1.74-6.429-2.133-10.652-1.168-.403.093-.807-.16-.9-.562-.092-.403.16-.807.562-.9 4.622-1.056 8.587-.611 11.776 1.34.357.217.47.681.252 1.038zm1.472-3.272c-.273.444-.856.587-1.3.314-3.256-2.001-8.22-2.583-12.073-1.413-.499.152-1.026-.134-1.178-.633-.152-.499.134-1.026.633-1.178 4.417-1.34 9.892-.692 13.604 1.59.444.273.587.856.314 1.3zm.145-3.41c-.328.528-1.02.695-1.548.367-3.792-2.251-10.052-2.46-13.687-1.357-.597.181-1.229-.158-1.41-.755-.181-.597.158-1.229.755-1.41 4.22-1.282 11.134-1.036 15.523 1.607.528.328.695 1.02.367 1.548z"/>
+              </svg>
+            </a>
+
+            {/* Amazon Music */}
+            <a 
+              href="https://music.amazon.in/artists/B0B7K44Y9F/madhav-manish" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-gold-muted hover:text-[#00A8E1] transition-colors duration-200 cursor-pointer p-1"
+              aria-label="Amazon Music Profile"
+              title="Amazon Music Artist"
+            >
+              <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
+                <path d="M14.07 11.23c-1.54.4-3.03.88-4.57 1.25-1.37.33-2.61.08-3.45-.98-.67-.85-.72-2.15-.12-3.1 1.08-1.7 3.63-2.2 5.56-2.25 1.02-.03 2.05.02 3.07.13v-.35c0-.82-.13-1.78-.69-2.39-.56-.62-1.46-.77-2.25-.77-1.2 0-2.33.37-3.14 1.28-.27.31-.69.41-1.06.27l-2.04-.77c-.35-.13-.53-.51-.38-.85.49-1.08 1.4-1.89 2.47-2.35 1.42-.61 3.07-.74 4.59-.44 1.8.35 3.12 1.34 3.73 3.02.43 1.18.38 2.52.38 3.79v5.99c0 .76.13 1.49.52 2.14.18.3.06.69-.26.83l-2.04.91c-.34.15-.74.02-.92-.3-.34-.61-.48-1.3-.54-1.99-.48.65-1.12 1.18-1.86 1.53-1.07.51-2.28.69-3.46.54-1.48-.19-2.77-.97-3.5-2.27-.72-1.29-.69-2.92.1-4.14 1.01-1.56 2.82-2.26 4.62-2.62zm-.5 3.32c.98-.24 1.95-.54 2.92-.85v-1.86c-.73-.1-1.48-.16-2.22-.14-1.19.03-2.58.33-3.05 1.49-.38.93.26 2.02 1.25 2.16.71.1 1.43-.09 2.1-.8zm-4.73 7.8c5.44 2.17 10.98.71 14.17-1.82.35-.28.45-.77.22-1.13-.22-.36-.71-.48-1.08-.22-2.82 2.23-7.79 3.51-12.6 1.59-.42-.17-.89.04-1.06.46-.17.42.04.89.46 1.06l-.11.06z"/>
+              </svg>
+            </a>
+
+            {/* YouTube */}
+            <a 
+              href="https://www.youtube.com/@madhav_rasik" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-gold-muted hover:text-[#FF0000] transition-colors duration-200 cursor-pointer p-1"
               aria-label="YouTube Channel"
             >
-              {/* YouTube SVG */}
               <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
                 <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
               </svg>
             </a>
+
+            {/* Instagram */}
             <a 
-              href="https://spotify.com" 
+              href="https://www.instagram.com/madhav_rasik__official" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer p-1"
-              aria-label="Spotify Profile"
-            >
-              <Music size={16} />
-            </a>
-            <a 
-              href="https://instagram.com" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer p-1"
+              className="text-gold-muted hover:text-[#E1306C] transition-colors duration-200 cursor-pointer p-1"
               aria-label="Instagram Profile"
             >
-              {/* Instagram SVG */}
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
               </svg>
             </a>
+
+            {/* Facebook */}
             <a 
-              href="https://apple.com" 
+              href="https://www.facebook.com/Radhavaa" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-gold-muted hover:text-gold-liquid transition-colors duration-250 cursor-pointer p-1"
-              aria-label="Website"
+              className="text-gold-muted hover:text-[#1877F2] transition-colors duration-200 cursor-pointer p-1"
+              aria-label="Facebook Profile"
             >
-              {/* Globe SVG */}
-              <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
           </div>

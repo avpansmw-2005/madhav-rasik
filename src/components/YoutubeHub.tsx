@@ -1,5 +1,10 @@
 import React, { useState, useRef } from 'react';
-import { Play, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { translations, type Language } from '../i18n/translations';
+
+interface YoutubeHubProps {
+  currentLang?: Language;
+}
 
 interface VideoData {
   id: string;
@@ -15,70 +20,70 @@ interface VideoData {
 
 const VIDEOS: VideoData[] = [
   {
-    id: '1',
-    title: 'Radhe Govind Krishna Kirtan Live Surrey BC',
-    category: 'live',
-    categoryLabel: 'Live Kirtans (GTA/Surrey)',
-    duration: '14:25',
-    date: 'July 2026',
-    youtubeId: 'DPHFf8mF_mQ', // Sample popular devotional ID
-    thumbnailUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600',
-    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-concert-stage-light-during-a-performance-41525-large.mp4',
-  },
-  {
-    id: '2',
-    title: 'Achyutam Keshavam Studio Shringar Edit',
+    id: 'YRLc0NbRhCQ',
+    title: 'Madhav Rasik ji Reveals Best Bhajan Techniques for Spiritual Growth | Bum Bum Bhole',
     category: 'studio',
-    categoryLabel: 'Studio Tracks',
-    duration: '05:40',
-    date: 'May 2026',
-    youtubeId: 'yv731e8V34U',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600',
+    categoryLabel: 'Studio & Vocal',
+    duration: '14:20',
+    date: 'Aug 2026',
+    youtubeId: 'YRLc0NbRhCQ',
+    thumbnailUrl: 'https://img.youtube.com/vi/YRLc0NbRhCQ/hqdefault.jpg',
     previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-particle-motion-in-gold-and-orange-43093-large.mp4',
   },
   {
-    id: '3',
-    title: 'Madhurashtakam - Sweetness of Lord Krishna',
-    category: 'studio',
-    categoryLabel: 'Studio Tracks',
-    duration: '06:12',
-    date: 'March 2026',
-    youtubeId: 'Tz87FwBqGjE',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=80&w=600',
+    id: 'M6CEJW42U6s',
+    title: 'Bhajan Sandhya (भजन संध्या) | 50th Anniversary Grand Celebration ✨ Madhav Rasik Live',
+    category: 'live',
+    categoryLabel: 'Live Kirtan',
+    duration: '45:10',
+    date: 'Aug 2026',
+    youtubeId: 'M6CEJW42U6s',
+    thumbnailUrl: 'https://img.youtube.com/vi/M6CEJW42U6s/hqdefault.jpg',
+    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-concert-stage-light-during-a-performance-41525-large.mp4',
+  },
+  {
+    id: 'iev0DkiZbKo',
+    title: 'Radhe Radhe 🙏🏾💐🎤🎶 Live Barsana Kirtan Snippet',
+    category: 'shorts',
+    categoryLabel: 'Shorts & Reels',
+    duration: '0:59',
+    date: 'Aug 2026',
+    youtubeId: 'iev0DkiZbKo',
+    thumbnailUrl: 'https://img.youtube.com/vi/iev0DkiZbKo/hqdefault.jpg',
     previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sparkles-floating-against-a-dark-background-30043-large.mp4',
   },
   {
-    id: '4',
-    title: 'Toronto ISKCON Janmashtami Gala 2025 Live',
-    category: 'live',
-    categoryLabel: 'Live Kirtans (GTA/Surrey)',
-    duration: '22:10',
-    date: 'Sept 2025',
-    youtubeId: '8QJp6v6xI4A',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=600',
-    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-concert-stage-light-during-a-performance-41525-large.mp4',
-  },
-  {
-    id: '5',
-    title: 'Govind Bolo Hari Gopal Bolo - Reels Short',
+    id: 'g_Ev3IYM7zo',
+    title: 'Khatu Wala Shyam Dhani 🙏🌺 | Madhav Rasik Bhajan Reel',
     category: 'shorts',
     categoryLabel: 'Shorts & Reels',
-    duration: '00:58',
-    date: 'Jan 2026',
-    youtubeId: 'eH6i1e8zIok',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600',
-    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-warm-fireworks-burst-on-black-background-40763-large.mp4',
+    duration: '0:58',
+    date: 'Aug 2026',
+    youtubeId: 'g_Ev3IYM7zo',
+    thumbnailUrl: 'https://img.youtube.com/vi/g_Ev3IYM7zo/hqdefault.jpg',
+    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-particle-motion-in-gold-and-orange-43093-large.mp4',
   },
   {
-    id: '6',
-    title: 'Calgary Community Satsang Harinam Kirtan',
-    category: 'live',
-    categoryLabel: 'Live Kirtans (GTA/Surrey)',
-    duration: '18:35',
-    date: 'Nov 2025',
-    youtubeId: '5L4c6q6xI4B',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600',
-    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-particle-motion-in-gold-and-orange-43093-large.mp4',
+    id: 'yRq2KzJ0k5w',
+    title: 'Jai Mata Di 🙏💐 | Jagran & Mata Rani Bhajan Reel',
+    category: 'shorts',
+    categoryLabel: 'Shorts & Reels',
+    duration: '0:55',
+    date: 'Aug 2026',
+    youtubeId: 'yRq2KzJ0k5w',
+    thumbnailUrl: 'https://img.youtube.com/vi/yRq2KzJ0k5w/hqdefault.jpg',
+    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sparkles-floating-against-a-dark-background-30043-large.mp4',
+  },
+  {
+    id: '4RJ_MW4pdb0',
+    title: 'स्वामिनी हे लाडली हे 🙏💐 | Swamini Hey Laadli Hey | Barsana Kirtan',
+    category: 'shorts',
+    categoryLabel: 'Shorts & Reels',
+    duration: '0:45',
+    date: 'Aug 2026',
+    youtubeId: '4RJ_MW4pdb0',
+    thumbnailUrl: 'https://img.youtube.com/vi/4RJ_MW4pdb0/hqdefault.jpg',
+    previewUrl: 'https://assets.mixkit.co/videos/preview/mixkit-concert-stage-light-during-a-performance-41525-large.mp4',
   },
 ];
 
@@ -111,13 +116,12 @@ const Filigree: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ position 
   );
 };
 
-export const YoutubeHub: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'live' | 'studio' | 'shorts'>('all');
-  const [hoveredVideo, setHoveredVideo] = useState<string | null>(null);
-  
-  // Spotlight 3D Tilt Ref
-  const spotlightRef = useRef<HTMLDivElement>(null);
+export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) => {
+  const [activeTab, setActiveTab] = useState<'all' | 'kirtan' | 'bhajan' | 'studio'>('all');
   const [spotlightTilt, setSpotlightTilt] = useState({ x: 0, y: 0 });
+  
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const t = translations[currentLang].youtube;
 
   const handleSpotlightMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = spotlightRef.current;
@@ -146,13 +150,13 @@ export const YoutubeHub: React.FC = () => {
         {/* Title */}
         <div className="text-center mb-16">
           <span className="text-[11px] uppercase tracking-[0.25em] text-gold-liquid font-bold block mb-3">
-            Bhaktimay Videos
+            {t.badge}
           </span>
-          <h2 className="font-devanagari text-4xl md:text-5xl text-shimmer select-none leading-tight mb-4">
-            भक्ति संगीत प्रवाह
+          <h2 className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl text-shimmer select-none leading-tight mb-4`}>
+            {t.title}
           </h2>
           <p className="font-sans text-sm text-gold-muted max-w-xl mx-auto">
-            Experience divine kirtans, meditative bhajan recitals, and studio albums bridging traditional Vedic roots with premium acoustic arrangements.
+            {t.sub}
           </p>
         </div>
 
@@ -224,47 +228,16 @@ export const YoutubeHub: React.FC = () => {
               <div
                 key={video.id}
                 className="group glass-panel rounded-xl overflow-hidden shadow-md flex flex-col relative transform hover:-translate-y-1.5 transition-all duration-300"
-                onMouseEnter={() => setHoveredVideo(video.id)}
-                onMouseLeave={() => setHoveredVideo(null)}
               >
-                {/* Thumbnail / Video Preview Area */}
+                {/* Embedded YouTube Iframe Player Area */}
                 <div className="relative aspect-video w-full overflow-hidden bg-black border-b border-white/5">
-                  
-                  {/* Default static image */}
-                  <img
-                    src={video.thumbnailUrl}
-                    alt={video.title}
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
-                      hoveredVideo === video.id ? 'opacity-0 scale-105' : 'opacity-100'
-                    }`}
+                  <iframe
+                    src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0`}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full object-cover border-0"
                   />
-
-                  {/* Looping video snippet on hover */}
-                  {hoveredVideo === video.id && (
-                    <video
-                      src={video.previewUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="absolute inset-0 w-full h-full object-cover scale-105 transition-opacity duration-300"
-                    />
-                  )}
-
-                  {/* Hover dark tint overlay */}
-                  <div className="absolute inset-0 bg-peacock-dark/20 group-hover:bg-peacock-dark/40 transition-colors duration-300 pointer-events-none" />
-
-                  {/* Play Action Circle Overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <div className="w-12 h-12 rounded-full bg-gold-liquid text-peacock-dark flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform duration-300">
-                      <Play size={18} fill="currentColor" className="ml-0.5" />
-                    </div>
-                  </div>
-
-                  {/* Duration Badge */}
-                  <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-peacock-dark/80 text-[10px] text-ivory font-semibold tracking-wider border border-white/10 select-none">
-                    {video.duration}
-                  </div>
                 </div>
 
                 {/* Info Content */}

@@ -34,8 +34,8 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     }
   }, [isMutedGlobal, audioRef]);
 
-  // Audio source URL - high quality instrumental track
-  const audioUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+  // Audio source URL - Master Recording of Madhav Rasik
+  const audioUrl = encodeURI("/Shri Radha- Madhav Rasik MASTER.wav");
 
   // Initialize Web Audio API on first Play
   const initAudioContext = () => {
@@ -237,9 +237,9 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
 
           {/* Track Information */}
           <div className="flex flex-col select-none">
-            <span className="text-[11px] uppercase tracking-wider text-gold-muted font-semibold">Devotional Melody</span>
-            <span className="text-xs text-ivory font-bold truncate max-w-[170px]">
-              Achyutam Keshavam Live
+            <span className="text-[11px] uppercase tracking-wider text-gold-muted font-semibold">Madhav Rasik Voice</span>
+            <span className="text-xs text-ivory font-bold truncate max-w-[190px]">
+              Shri Radha — Master Recording
             </span>
           </div>
         </div>
