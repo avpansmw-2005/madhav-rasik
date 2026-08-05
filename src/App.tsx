@@ -7,6 +7,7 @@ import { StatsCounter } from './components/StatsCounter';
 import { YoutubeHub } from './components/YoutubeHub';
 import { Gallery } from './components/Gallery';
 import { BioAndLyrics } from './components/BioAndLyrics';
+import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { FloatingSocialDock } from './components/FloatingSocialDock';
 
@@ -156,6 +157,9 @@ function App() {
           
           {/* Story narratives and Bhajan Lyric accordions */}
           <BioAndLyrics currentLang={lang} />
+
+          {/* Frequently Asked Questions Knowledge Base for SEO & GEO */}
+          <FAQSection currentLang={lang} />
         </main>
         
         <Footer currentLang={lang} setLang={setLang} />

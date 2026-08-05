@@ -84,6 +84,19 @@ export const translations = {
       rights: "All Rights Reserved. Dedicated to the Lotus Feet of Shri Radha Rani.",
       copyEmail: "Copy Email",
       copiedEmail: "Copied!",
+    },
+    faq: {
+      badge: "Knowledge Base & Booking Info",
+      title: "Frequently Asked Questions",
+      sub: "Everything you need to know about Madhav Rasik, booking Shri Radha Naam Sankirtan, and streaming official tracks.",
+      q1: "Who is Madhav Rasik?",
+      a1: "Madhav Rasik (also known as Madhav Manish) is a soulful devotional vocalist and kirtan artist guided by the divine grace of Shri Radha Rani and Thakur Ji. Hailing from Himachal Pradesh and based in Brampton, Ontario, Canada, he spreads the bliss of Shri Radha Naam Sankirtan, Krishna Bhajans, and Mata Rani Bhajans across Canada, Vrindavan, and worldwide.",
+      q2: "How can I book Madhav Rasik for a Kirtan, Jagran, or Bhajan Sandhya?",
+      a2: "You can book Madhav Rasik for private Kirtan sessions, Jagrans, Mata Ki Chowki, Bhajan Sandhya, and spiritual festivals by emailing madhavrasikofficial1@gmail.com or calling +1 (437) 655-5535.",
+      q3: "Where can I listen to Madhav Rasik's official music?",
+      a3: "Madhav Rasik's devotional songs are available on Spotify (under Madhav Manish), YouTube (@madhav_rasik with 124K+ subscribers), Amazon Music, and Instagram (@madhav_rasik__official).",
+      q4: "Does Madhav Rasik perform in Brampton, Canada and internationally?",
+      a4: "Yes, Madhav Rasik regularly performs Shri Radha Naam Sankirtan, Krishna Bhajans, and devotional concerts in Brampton, Toronto, Vancouver, across Canada, Vrindavan (India), and international venues."
     }
   },
   HI: {
@@ -169,6 +182,19 @@ export const translations = {
       rights: "सर्वाधिकार सुरक्षित। श्री राधा रानी के युगल चरणों में समर्पित।",
       copyEmail: "ईमेल प्रतिलिपि करें",
       copiedEmail: "कॉपी हो गया!",
+    },
+    faq: {
+      badge: "सूचना एवं बुकिंग जानकारी",
+      title: "सामान्यतः पूछे जाने वाले प्रश्न (FAQ)",
+      sub: "माधव रसिक, श्री राधा नाम संकीर्तन बुकिंग एवं आधिकारिक भजनों के संबंध में संपूर्ण जानकारी।",
+      q1: "माधव रसिक कौन हैं?",
+      a1: "माधव रसिक (माधव मनीष) श्री राधा रानी और ठाकुर जी की कृपा से सुशोभित एक पावन रसिक गायक एवं संकीर्तन साधक हैं। हिमाचल प्रदेश की पावन भूमि से लेकर ब्रैम्पटन, कनाडा तक, वे श्री राधा नाम संकीर्तन, कृष्ण भजनों और माता रानी भजनों का रस प्रवाहित करते हैं।",
+      q2: "कीर्तन, जागरण या भक्ति संध्या बुकिंग कैसे करें?",
+      a2: "आप madhavrasikofficial1@gmail.com पर ईमेल भेजकर अथवा फोन/व्हाट्सएप नंबर +1 (437) 655-5535 पर संपर्क करके निजी संकीर्तन, जागरण या माता की चौकी बुक कर सकते हैं।",
+      q3: "माधव रसिक के आधिकारिक भजन कहाँ सुनें?",
+      a3: "आप माधव रसिक के पावन भजन स्पॉटीफाई (Madhav Manish), आधिकारिक यूट्यूब चैनल (@madhav_rasik - 124K+ रसिक), अमेजन म्यूजिक और इंस्टाग्राम पर सुन सकते हैं।",
+      q4: "क्या माधव रसिक कनाडा और अंतरराष्ट्रीय स्तर पर कार्यक्रम करते हैं?",
+      a4: "हाँ, माधव रसिक ब्रैम्पटन, टोरंटो, वैंकूवर (कनाडा), भारत (वृंदावन) एवं विश्वभर में धार्मिक कार्यक्रमों और संकीर्तन में अपनी प्रस्तुति देते हैं।"
     }
   }
 };

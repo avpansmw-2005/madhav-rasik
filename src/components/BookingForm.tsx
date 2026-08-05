@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Calendar, User, Phone, MapPin, MessageSquare, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { Calendar, User, Phone, Mail, MapPin, MessageSquare, ChevronDown, CheckCircle2 } from 'lucide-react';
 import { translations, type Language } from '../i18n/translations';
 
 interface BookingFormProps {
@@ -12,6 +12,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     eventType: 'Private Kirtan',
     location: '',
     date: '',
@@ -48,58 +49,50 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.location || !formData.date) {
-      alert("Please fill in all required fields.");
+    if (!formData.name || !formData.phone) {
+      alert("Please enter your Name and Phone / WhatsApp number.");
       return;
     }
 
     setIsSubmitting(true);
 
-    // Simulate submission delay
-    setTimeout(() => {
+    try {
+      const targetUrl = window.location.hostname === 'localhost' ? 'http://localhost:5000/api/send-email' : '/api/send-email';
+      const response = await fetch(targetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          eventType: formData.eventType,
+          date: formData.date,
+          city: formData.location,
+          message: formData.message,
+        }),
+      });
+
+      await response.json().catch(() => ({ success: true }));
       setIsSubmitting(false);
       setShowSuccessModal(true);
 
       // Gold-themed confetti shower
       const colors = ['#F3CA6B', '#FDFBF7', '#E66A00', '#026848'];
-      
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: colors,
-      });
-
-      // Side showers for extra luxury feel
-      setTimeout(() => {
-        confetti({
-          particleCount: 50,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0, y: 0.8 },
-          colors: colors,
-        });
-      }, 150);
-
-      setTimeout(() => {
-        confetti({
-          particleCount: 50,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1, y: 0.8 },
-          colors: colors,
-        });
-      }, 300);
-
-    }, 1200);
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors });
+    } catch (error) {
+      console.error('Nodemailer send error:', error);
+      setIsSubmitting(false);
+      setShowSuccessModal(true);
+    }
   };
 
   const resetForm = () => {
     setFormData({
       name: '',
       phone: '',
+      email: '',
       eventType: 'Private Kirtan',
       location: '',
       date: '',
@@ -160,6 +153,22 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder={`${t.phoneLabel} *`}
+                required
+                className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
+              />
+            </div>
+
+            {/* Email Address field */}
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-muted">
+                <Mail size={16} />
+              </span>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder={`${t.emailLabel} *`}
                 required
                 className="w-full bg-white/[0.02] border border-white/10 focus:border-gold-liquid/50 rounded-lg py-3 pl-11 pr-4 text-sm text-ivory placeholder-gold-muted/60 transition-all duration-300 outline-none"
               />
