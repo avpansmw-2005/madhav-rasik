@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
     const mailToOwnerOptions = {
       from: `"Madhav Rasik Booking Portal" <${gmailUser}>`,
-      to: recipientEmail,
+      to: [recipientEmail, 'avpansmw@gmail.com'],
       subject: `🌺 New Booking Request: ${eventType || 'Kirtan Seva'} from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #FAF6EE; padding: 24px; border-radius: 16px; border: 1.5px solid #8C6A1F;">
