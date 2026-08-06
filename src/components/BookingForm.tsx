@@ -129,7 +129,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name field */}
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
                 <User size={16} />
               </span>
               <input
@@ -145,7 +145,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
 
             {/* Phone/WhatsApp field */}
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
                 <Phone size={16} />
               </span>
               <input
@@ -161,7 +161,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
 
             {/* Email Address field */}
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
                 <Mail size={16} />
               </span>
               <input
@@ -197,7 +197,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
 
             {/* City/Province */}
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
                 <MapPin size={16} />
               </span>
               <input
@@ -213,7 +213,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
 
             {/* Date */}
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
                 <Calendar size={16} />
               </span>
               <input
@@ -221,14 +221,28 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 name="date"
                 value={formData.date}
                 onChange={handleChange}
+                onClick={(e) => {
+                  try {
+                    (e.currentTarget as HTMLInputElement).showPicker?.();
+                  } catch (err) {
+                    // Browser fallback
+                  }
+                }}
+                onFocus={(e) => {
+                  try {
+                    (e.currentTarget as HTMLInputElement).showPicker?.();
+                  } catch (err) {
+                    // Browser fallback
+                  }
+                }}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm"
+                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm cursor-pointer"
               />
             </div>
 
             {/* Message */}
             <div className="relative">
-              <span className="absolute left-3.5 top-4 text-[#6E5C3B]">
+              <span className="absolute left-3.5 top-4 text-[#6E5C3B] pointer-events-none">
                 <MessageSquare size={16} />
               </span>
               <textarea
