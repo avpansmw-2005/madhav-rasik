@@ -17,15 +17,18 @@ const GALLERY_IMAGES: GalleryImage[] = [
   { id: '6', src: '/image9.jpeg', alt: 'Shri Sundarkand Path Recitation' },
 ];
 
-// Extend images array to provide seamless infinite wrapping with zero empty spaces
-const EXTENDED_IMAGES = [...GALLERY_IMAGES, ...GALLERY_IMAGES];
+const TOTAL = GALLERY_IMAGES.length; // 6
+// Create 3 sets of images: Set 0 (0-5), Set 1 (6-11), Set 2 (12-17)
+const EXTENDED_IMAGES = [...GALLERY_IMAGES, ...GALLERY_IMAGES, ...GALLERY_IMAGES];
 
 interface GalleryProps {
   currentLang?: Language;
 }
 
 export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
-  const [startIndex, setStartIndex] = useState(0);
+  // Start in middle set (index TOTAL = 6)
+  const [startIndex, setStartIndex] = useState(TOTAL);
+  const [isTransitioning, setIsTransitioning] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
@@ -58,11 +61,34 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
     if (isHovered || selectedIndex !== null) return;
 
     const timer = setInterval(() => {
-      setStartIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+      nextSlide();
     }, 5000);
 
     return () => clearInterval(timer);
   }, [isHovered, selectedIndex]);
+
+  // Handle seamless wrap reset after transition ends
+  const handleTransitionEnd = () => {
+    if (startIndex >= TOTAL * 2) {
+      // Reached Set 2 -> snap back to Set 1 without transition
+      setIsTransitioning(false);
+      setStartIndex((prev) => prev - TOTAL);
+    } else if (startIndex < TOTAL) {
+      // Slid back into Set 0 -> snap forward to Set 1 without transition
+      setIsTransitioning(false);
+      setStartIndex((prev) => prev + TOTAL);
+    }
+  };
+
+  // Re-enable transition on next render tick if it was disabled for snapping
+  useEffect(() => {
+    if (!isTransitioning) {
+      const id = requestAnimationFrame(() => {
+        setIsTransitioning(true);
+      });
+      return () => cancelAnimationFrame(id);
+    }
+  }, [isTransitioning]);
 
   // Keyboard navigation for modal lightbox
   useEffect(() => {
@@ -77,19 +103,21 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
   }, [selectedIndex]);
 
   const nextSlide = () => {
-    setStartIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+    setIsTransitioning(true);
+    setStartIndex((prev) => prev + 1);
   };
 
   const prevSlide = () => {
-    setStartIndex((prev) => (prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1));
+    setIsTransitioning(true);
+    setStartIndex((prev) => prev - 1);
   };
 
   const nextModalImage = () => {
-    setSelectedIndex((prev) => (prev !== null ? (prev + 1) % GALLERY_IMAGES.length : 0));
+    setSelectedIndex((prev) => (prev !== null ? (prev + 1) % TOTAL : 0));
   };
 
   const prevModalImage = () => {
-    setSelectedIndex((prev) => (prev !== null ? (prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1) : 0));
+    setSelectedIndex((prev) => (prev !== null ? (prev === 0 ? TOTAL - 1 : prev - 1) : 0));
   };
 
   // Mobile Touch Swipe Handlers
@@ -115,6 +143,7 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
 
   // Compute translateX percentage dynamically according to visibleCount
   const translatePercent = startIndex * (100 / visibleCount);
+  const activeDotIndex = ((startIndex % TOTAL) + TOTAL) % TOTAL;
 
   return (
     <section id="gallery" className="pt-16 pb-12 relative overflow-hidden">
@@ -142,15 +171,16 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Sliding Track using extended images array */}
+          {/* Sliding Track using 3x extended images array */}
           <div 
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform gap-4 sm:gap-6"
+            onTransitionEnd={handleTransitionEnd}
+            className={`flex ${isTransitioning ? 'transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]' : ''} will-change-transform gap-4 sm:gap-6`}
             style={{
               transform: `translateX(calc(-${translatePercent}% - ${startIndex * 16}px))`,
             }}
           >
             {EXTENDED_IMAGES.map((img, idx) => {
-              const originalIndex = idx % GALLERY_IMAGES.length;
+              const originalIndex = idx % TOTAL;
               return (
                 <div
                   key={`${img.id}-${idx}`}
@@ -189,26 +219,28 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
           <button
             type="button"
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               prevSlide();
             }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-xl border border-[#8C6A1F]/40 transition-all duration-300 cursor-pointer outline-none active:scale-95"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto"
             aria-label="Previous Image"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={26} strokeWidth={2.5} />
           </button>
 
           {/* Right Arrow Button */}
           <button
             type="button"
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               nextSlide();
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-xl border border-[#8C6A1F]/40 transition-all duration-300 cursor-pointer outline-none active:scale-95"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto"
             aria-label="Next Image"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={26} strokeWidth={2.5} />
           </button>
 
           {/* Dot Indicators */}
@@ -217,9 +249,12 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
               <button
                 key={idx}
                 type="button"
-                onClick={() => setStartIndex(idx)}
+                onClick={() => {
+                  setIsTransitioning(true);
+                  setStartIndex(TOTAL + idx);
+                }}
                 className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer border border-[#8C6A1F]/30 ${
-                  idx === startIndex ? 'w-8 bg-[#8C6A1F]' : 'w-2.5 bg-[#8C6A1F]/40 hover:bg-[#8C6A1F]/70'
+                  idx === activeDotIndex ? 'w-8 bg-[#8C6A1F]' : 'w-2.5 bg-[#8C6A1F]/40 hover:bg-[#8C6A1F]/70'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

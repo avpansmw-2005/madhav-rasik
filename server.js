@@ -154,7 +154,7 @@ app.post('/api/send-email', async (req, res) => {
 
             <!-- Footer Links -->
             <div style="text-align: center; font-size: 12.5px; color: #6E5C3B;">
-              <p style="margin: 0 0 8px 0;">Official Website: <a href="https://madhavrasik.com" style="color: #8C6A1F; font-weight: bold;">madhavrasik.com</a> | YouTube: <a href="https://www.youtube.com/@madhav_rasik" style="color: #FF0000; font-weight: bold;">@madhav_rasik (2K+)</a></p>
+              <p style="margin: 0 0 8px 0;">Official Website: <a href="https://madhav-rasik.vercel.app" style="color: #8C6A1F; font-weight: bold;">madhav-rasik.vercel.app</a> | YouTube: <a href="https://www.youtube.com/@madhav_rasik" style="color: #FF0000; font-weight: bold;">@madhav_rasik (2K+)</a></p>
               <p style="margin: 0; font-size: 11.5px; color: #8C6A1F;">Dedicated to the Lotus Feet of Shri Radha Rani • Serving Canada & Worldwide</p>
             </div>
           </div>
