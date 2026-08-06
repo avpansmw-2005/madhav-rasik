@@ -1,65 +1,20 @@
-import React, { useState } from 'react';
-import { X, Copy, MessageSquare, ZoomIn } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { translations, type Language } from '../i18n/translations';
 
 interface GalleryImage {
   id: string;
   src: string;
-  title: string;
-  category: string;
-  location: string;
-  description: string;
+  alt: string;
 }
 
 const GALLERY_IMAGES: GalleryImage[] = [
-  {
-    id: '1',
-    src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200',
-    title: 'Vocal Shringar Recital',
-    category: 'Vocal Performance',
-    location: 'Toronto, ON',
-    description: 'Lead vocals dedicated to Krishna Kirtan during the annual GTA Shravan Mahotsav.',
-  },
-  {
-    id: '2',
-    src: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=1200',
-    title: 'Divine Congregation',
-    category: 'Live Kirtan',
-    location: 'Surrey, BC',
-    description: 'Devotees raising hands and chanting Harinam Kirtan at the Surrey Devotional Gala.',
-  },
-  {
-    id: '3',
-    src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200',
-    title: 'Grand Jagran Stage',
-    category: 'Jagran Atmosphere',
-    location: 'Brampton, ON',
-    description: 'Vibrant stage lighting and acoustic ambiance for the Grand Jagran night.',
-  },
-  {
-    id: '4',
-    src: 'https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=80&w=1200',
-    title: 'Vrindavan Dham Darshan',
-    category: 'Spiritual Atmosphere',
-    location: 'Temple Setting',
-    description: 'Ethereal lights and garlands setting a sacred space for deep meditative bhajans.',
-  },
-  {
-    id: '5',
-    src: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200',
-    title: 'Acoustic Harmonium & Flute',
-    category: 'Instrumental Sangat',
-    location: 'Calgary, AB',
-    description: 'Intimate setting for classic Raag Yaman and Bhairavi bhajan performance.',
-  },
-  {
-    id: '6',
-    src: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=1200',
-    title: 'Harinam Sankirtan Gathering',
-    category: 'Live Kirtan',
-    location: 'Vancouver, BC',
-    description: 'Connecting the Indo-Canadian diaspora to traditional temple singing culture.',
-  },
+  { id: '1', src: '/award_perf1.jpg', alt: 'Live Stage Award & Kirtan Performance' },
+  { id: '2', src: '/stage.jpeg', alt: 'Live Stage Kirtan Performance' },
+  { id: '3', src: '/stage.png', alt: 'Outdoor Devotional Music Festival' },
+  { id: '4', src: '/image12.jpeg', alt: 'Mata Rani Jagran & Bhentan' },
+  { id: '5', src: '/image10.jpeg', alt: 'Shri Radha Naam Sankirtan' },
+  { id: '6', src: '/image9.jpeg', alt: 'Shri Sundarkand Path Recitation' },
 ];
 
 interface GalleryProps {
@@ -67,168 +22,169 @@ interface GalleryProps {
 }
 
 export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
+  const [startIndex, setStartIndex] = useState(0);
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(3);
   const t = translations[currentLang].gallery;
 
-  const handleShareCopy = (img: GalleryImage) => {
-    const textToCopy = `${window.location.origin} - Look at "${img.title}" in the Radhe Govind Sangeet Portfolio!`;
-    navigator.clipboard.writeText(textToCopy);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  // Responsive Breakpoint Listener (1 on Mobile, 2 on Tablet, 3 on Desktop)
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+      if (width < 640) {
+        setVisibleCount(1);
+      } else if (width < 1024) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(3);
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Auto-rotate horizontal carousel every 5 seconds
+  useEffect(() => {
+    if (isHovered || selectedImage) return;
+
+    const timer = setInterval(() => {
+      setStartIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [isHovered, selectedImage]);
+
+  const nextSlide = () => {
+    setStartIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
   };
 
-  const handleTwitterShare = (img: GalleryImage) => {
-    const text = encodeURIComponent(`Experience "${img.title}" by Radhe Govind Sangeet: ${window.location.origin}`);
-    window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+  const prevSlide = () => {
+    setStartIndex((prev) => (prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1));
   };
 
-  const handleWhatsAppShare = (img: GalleryImage) => {
-    const text = encodeURIComponent(`Radhe Radhe! Check out "${img.title}" live in Canada: ${window.location.origin}`);
-    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
-  };
+  // Compute translateX percentage dynamically according to visibleCount
+  const translatePercent = (startIndex * (100 / visibleCount));
 
   return (
-    <section id="gallery" className="py-20 relative">
+    <section id="gallery" className="pt-16 pb-12 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Title */}
-        <div className="text-center mb-16">
-          <span className="text-[11px] uppercase tracking-[0.25em] text-gold-liquid font-bold block mb-3">
+        <div className="text-center mb-10">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6A1F] font-bold block mb-3">
             {t.badge}
           </span>
           <h2 className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl text-shimmer select-none leading-tight mb-4`}>
             {t.title}
           </h2>
-          <p className="font-sans text-sm text-gold-muted max-w-xl mx-auto">
+          <p className="font-sans text-sm md:text-base text-[#6E5C3B] max-w-xl mx-auto font-medium">
             {t.sub}
           </p>
         </div>
 
-        {/* Masonry Grid (Native CSS Columns for React 19 compatibility) */}
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 [column-fill:_balance] w-full">
-          {GALLERY_IMAGES.map((img) => (
-            <div
-              key={img.id}
-              onClick={() => setSelectedImage(img)}
-              className="break-inside-avoid glass-panel rounded-xl overflow-hidden shadow-md cursor-pointer relative group transform hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 ease-out"
-            >
-              <img
-                src={img.src}
-                alt={img.title}
-                className="w-full h-auto object-cover max-h-[480px] transition-transform duration-700 ease-out group-hover:scale-105"
-                loading="lazy"
-              />
-              
-              {/* Luxury gold border shimmer overlay */}
-              <div className="absolute inset-0 border border-transparent group-hover:border-gold-liquid/20 rounded-xl transition-all duration-300 pointer-events-none" />
+        {/* Dynamic Responsive Photo Cards Carousel (1 Phone, 2 Tablet, 3 Desktop) */}
+        <div 
+          className="relative max-w-6xl mx-auto overflow-hidden px-2 py-4"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          {/* Sliding Track */}
+          <div 
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform gap-4 sm:gap-6"
+            style={{
+              transform: `translateX(calc(-${translatePercent}% - ${startIndex * 16}px))`,
+            }}
+          >
+            {GALLERY_IMAGES.map((img) => (
+              <div
+                key={img.id}
+                onClick={() => setSelectedImage(img)}
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex-shrink-0 group relative rounded-2xl overflow-hidden glass-panel border border-[#8C6A1F]/30 shadow-md cursor-pointer transform hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 ease-out h-[340px] sm:h-[360px] md:h-[380px] bg-black/40"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                
+                {/* Subtle Luxury Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050A12]/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
 
-              {/* Hover Dark/Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-peacock-dark via-peacock-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5" />
-
-              {/* Hover Info */}
-              <div className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
-                <span className="text-[9px] uppercase font-bold text-gold-liquid tracking-wider mb-1">
-                  {img.category} • {img.location}
-                </span>
-                <h4 className="font-english font-bold text-base text-ivory tracking-wide flex items-center gap-1.5">
-                  {img.title} <ZoomIn size={14} className="text-gold-liquid opacity-80" />
-                </h4>
+                {/* View Full Screen Button */}
+                <div className="absolute bottom-4 right-4 z-20">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedImage(img);
+                    }}
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF6EE]/95 hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white text-[11px] font-bold transition-all duration-300 shadow-lg border border-[#8C6A1F]/40 cursor-pointer backdrop-blur-md"
+                  >
+                    <ZoomIn size={13} />
+                    <span>View Full Screen</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Left Arrow Button */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-xl border border-[#8C6A1F]/30 transition-all duration-300 cursor-pointer outline-none"
+            aria-label="Previous Image"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={nextSlide}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-xl border border-[#8C6A1F]/30 transition-all duration-300 cursor-pointer outline-none"
+            aria-label="Next Image"
+          >
+            <ChevronRight size={22} />
+          </button>
+
+          {/* Dot Indicators */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            {GALLERY_IMAGES.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setStartIndex(idx)}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer border border-[#8C6A1F]/30 ${
+                  idx === startIndex ? 'w-8 bg-[#8C6A1F]' : 'w-2.5 bg-[#8C6A1F]/40 hover:bg-[#8C6A1F]/70'
+                }`}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Fullscreen Lightbox Modal */}
+        {/* 40% Opacity Background Lightbox Pop-up */}
         {selectedImage && (
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 md:p-8">
-            {/* Dark background overlay */}
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 md:p-10">
             <div 
-              className="absolute inset-0 bg-peacock-dark/95 backdrop-blur-xl" 
+              className="absolute inset-0 bg-[#050A12]/40 backdrop-blur-md transition-opacity duration-300" 
               onClick={() => setSelectedImage(null)} 
             />
 
-            {/* Modal Body Container */}
-            <div className="relative glass-panel rounded-2xl overflow-hidden max-w-4xl w-full bg-peacock-medium/90 border border-gold-liquid/25 shadow-[0_20px_60px_rgba(5,10,18,0.7)] flex flex-col md:flex-row z-10">
-              
-              {/* Close Button */}
+            <div className="relative z-10 max-w-5xl w-full max-h-[85vh] rounded-3xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-[#8C6A1F]/30 flex items-center justify-center bg-black/60">
               <button
                 onClick={() => setSelectedImage(null)}
-                className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-peacock-dark/65 hover:bg-peacock-dark border border-white/10 hover:border-gold-liquid text-ivory transition-colors flex items-center justify-center cursor-pointer outline-none"
+                className="absolute top-5 right-5 z-30 w-12 h-12 rounded-full bg-[#1B1710]/80 hover:bg-[#8C6A1F] text-white border border-white/20 transition-all duration-300 flex items-center justify-center cursor-pointer outline-none shadow-xl"
                 aria-label="Close image viewer"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
 
-              {/* Image Column */}
-              <div className="md:w-3/5 bg-black flex items-center justify-center p-4">
-                <img
-                  src={selectedImage.src}
-                  alt={selectedImage.title}
-                  className="max-w-full max-h-[75vh] md:max-h-[60vh] object-contain rounded-lg shadow-lg border border-white/5"
-                />
-              </div>
-
-              {/* Content Column */}
-              <div className="md:w-2/5 p-6 md:p-8 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-gold-liquid">
-                    {selectedImage.category}
-                  </span>
-                  
-                  <h3 className="font-english font-semibold text-xl md:text-2xl text-ivory mt-1 mb-2 tracking-wide">
-                    {selectedImage.title}
-                  </h3>
-                  
-                  <span className="inline-block text-[11px] font-semibold text-gold-muted border border-gold-muted/30 px-2 py-0.5 rounded mb-4">
-                    📍 {selectedImage.location}
-                  </span>
-
-                  <p className="text-xs md:text-sm text-gold-muted/95 leading-relaxed">
-                    {selectedImage.description}
-                  </p>
-                </div>
-
-                {/* Social Share Controls */}
-                <div className="mt-8 pt-6 border-t border-white/10">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-gold-muted block mb-3.5">
-                    Share Divine Experience
-                  </span>
-
-                  <div className="flex flex-wrap gap-2.5">
-                    {/* Copy Link Button */}
-                    <button
-                      onClick={() => handleShareCopy(selectedImage)}
-                      className="px-3.5 py-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-xs font-semibold text-ivory border border-white/10 flex items-center gap-2 transition-all duration-200 cursor-pointer outline-none select-none"
-                    >
-                      <Copy size={13} className="text-gold-liquid" />
-                      <span>{copied ? 'Copied!' : 'Copy Link'}</span>
-                    </button>
-
-                    {/* WhatsApp Button */}
-                    <button
-                      onClick={() => handleWhatsAppShare(selectedImage)}
-                      className="p-2.5 rounded-lg bg-white/[0.03] hover:bg-emerald/10 text-ivory border border-white/10 hover:border-emerald/30 flex items-center justify-center transition-all duration-200 cursor-pointer outline-none"
-                      aria-label="Share on WhatsApp"
-                    >
-                      <MessageSquare size={14} className="text-emerald" />
-                    </button>
-
-                    {/* Twitter/X Button */}
-                    <button
-                      onClick={() => handleTwitterShare(selectedImage)}
-                      className="p-2.5 rounded-lg bg-white/[0.03] hover:bg-gold-liquid/10 text-ivory border border-white/10 hover:border-gold-liquid/30 flex items-center justify-center transition-all duration-200 cursor-pointer outline-none"
-                      aria-label="Share on Twitter"
-                    >
-                      <svg className="w-3.5 h-3.5 fill-current text-gold-liquid" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-              </div>
-
+              <img
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                className="w-full h-full max-h-[85vh] object-contain rounded-2xl"
+              />
             </div>
           </div>
         )}

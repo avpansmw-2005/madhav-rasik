@@ -32,19 +32,24 @@ function App() {
   // Initialize Lenis Smooth Scroll
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 0.7,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
       smoothWheel: true,
+      wheelMultiplier: 1.1,
+      touchMultiplier: 1.5,
     });
+
+    let animationFrameId: number;
 
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       lenis.destroy();
     };
   }, []);
@@ -53,21 +58,29 @@ function App() {
   useEffect(() => {
     if (!isDesktop) return;
 
+    let ticking = false;
+
     const onMouseMove = (e: MouseEvent) => {
-      const { clientX: x, clientY: y } = e;
-      
-      if (dotRef.current) {
-        dotRef.current.style.left = `${x}px`;
-        dotRef.current.style.top = `${y}px`;
-      }
-      
-      if (cursorRef.current) {
-        gsap.to(cursorRef.current, {
-          left: x,
-          top: y,
-          duration: 0.22,
-          ease: 'power2.out',
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const { clientX: x, clientY: y } = e;
+          
+          if (dotRef.current) {
+            dotRef.current.style.left = `${x}px`;
+            dotRef.current.style.top = `${y}px`;
+          }
+          
+          if (cursorRef.current) {
+            gsap.to(cursorRef.current, {
+              left: x,
+              top: y,
+              duration: 0.15,
+              ease: 'power2.out',
+            });
+          }
+          ticking = false;
         });
+        ticking = true;
       }
     };
 
@@ -140,7 +153,7 @@ function App() {
       )}
 
       {/* Main Page Layout Wrapper */}
-      <div className="flex flex-col min-h-screen bg-peacock-dark text-ivory selection:bg-gold-liquid selection:text-peacock-dark">
+      <div className="flex flex-col min-h-screen bg-[#FBF6EA] text-[#1B1710] selection:bg-[#F3CA6B] selection:text-[#1B1710]">
         <Header currentLang={lang} setLang={setLang} />
         
         <main className="flex-grow">

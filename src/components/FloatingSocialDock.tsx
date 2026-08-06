@@ -146,12 +146,7 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
         )}
       </button>
 
-      {/* Floating Badge Tooltip when closed */}
-      {!isOpen && (
-        <span className="absolute right-16 top-1/2 -translate-y-1/2 bg-peacock-dark/95 border border-gold-liquid/30 text-gold-liquid text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap hidden sm:block animate-pulse">
-          {currentLang === 'EN' ? 'Listen & Connect 🎵' : 'संगीत एवं संपर्क 🎵'}
-        </span>
-      )}
+
     </div>
   );
 };

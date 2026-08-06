@@ -17,24 +17,31 @@
   background: #F3CA6B;
 }
 
+::selection {
+  background: #F3CA6B;
+  color: #1B1710;
+}
+
 /* Glassmorphism utility classes */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(243, 202, 107, 0.15);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(140, 106, 31, 0.22);
+  will-change: transform;
 }
 
 .glass-panel-heavy {
-  background: rgba(5, 10, 18, 0.85);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border: 1px solid rgba(243, 202, 107, 0.25);
+  background: rgba(251, 246, 234, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(140, 106, 31, 0.3);
+  will-change: transform;
 }
 
 /* Text Shimmer Effect */
 .text-shimmer {
-  background: linear-gradient(to right, #F3CA6B 20%, #FDFBF7 40%, #E66A00 60%, #F3CA6B 80%, #FDFBF7 100%);
+  background: linear-gradient(to right, #8C6A1F 20%, #B34700 40%, #E66A00 60%, #8C6A1F 80%, #1B1710 100%);
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
@@ -75,14 +82,105 @@ html.lenis, html.lenis body {
   display: block;
 }
 
-/* Custom styles for elements */
-body {
+/* Root & Body Global Light Sandalwood Lock */
+html, body {
   overflow-x: hidden;
-  background-color: #050A12;
+  background-color: #FAF6EE !important;
+  background: radial-gradient(120% 100% at 50% -10%, #F2E6C9, #FBF6EA 60%) !important;
+  color: #1B1710;
 }
 
 /* Masonry grid item hover */
 .masonry-item {
   break-inside: avoid;
   margin-bottom: 16px;
+}
+
+/* Floating Animations for Bio Section */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-8px) translateX(4px);
+  }
+  50% {
+    transform: translateY(-4px) translateX(-6px);
+  }
+  75% {
+    transform: translateY(-10px) translateX(2px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-12px) translateX(8px) rotate(1deg);
+  }
+  40% {
+    transform: translateY(-6px) translateX(-10px) rotate(-1deg);
+  }
+  60% {
+    transform: translateY(-14px) translateX(4px) rotate(0.5deg);
+  }
+  80% {
+    transform: translateY(-8px) translateX(-6px) rotate(-0.5deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Magnetic cursor hover lift */
+.group:hover .animate-float,
+.group:hover .animate-float-slow {
+  animation-play-state: paused;
+}
+
+/* Enhanced glass panel variants */
+.glass-panel-divine {
+  background: linear-gradient(135deg, rgba(243, 202, 107, 0.08) 0%, rgba(5, 10, 18, 0.9) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(243, 202, 107, 0.2);
+  box-shadow:
+    0 20px 60px rgba(5, 10, 18, 0.5),
+    0 0 0 1px rgba(243, 202, 107, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Text gradient shimmer for Devanagari */
+.text-shimmer-devanagari {
+  background: linear-gradient(to right, #F3CA6B 20%, #FDFBF7 40%, #E66A00 60%, #F3CA6B 80%, #FDFBF7 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+/* Scroll-triggered reveal base */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Parallax image container */
+.parallax-image {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
 }

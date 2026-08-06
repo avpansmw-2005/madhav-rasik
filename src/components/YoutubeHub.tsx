@@ -117,7 +117,7 @@ const Filigree: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ position 
 };
 
 export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'kirtan' | 'bhajan' | 'studio'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'live' | 'studio' | 'shorts'>('all');
   const [spotlightTilt, setSpotlightTilt] = useState({ x: 0, y: 0 });
   
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -138,13 +138,28 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
     setSpotlightTilt({ x: 0, y: 0 });
   };
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
+
   // Filtered Videos list
   const filteredVideos = activeTab === 'all' 
     ? VIDEOS 
     : VIDEOS.filter(vid => vid.category === activeTab);
 
+  // Pagination calculations
+  const totalPages = Math.max(1, Math.ceil(filteredVideos.length / ITEMS_PER_PAGE));
+  const currentVideos = filteredVideos.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handleTabChange = (tab: 'all' | 'live' | 'studio' | 'shorts') => {
+    setActiveTab(tab);
+    setCurrentPage(1);
+  };
+
   return (
-    <section id="media" className="py-20 bg-peacock-medium/35 relative">
+    <section id="media" className="py-20 bg-[#F5EDD8]/40 border-t border-[#8C6A1F]/15 border-b relative">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Title */}
@@ -187,7 +202,7 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
 
             <div className="relative aspect-video rounded-lg overflow-hidden bg-black z-10">
               <iframe
-                src="https://www.youtube.com/embed/DPHFf8mF_mQ?autoplay=0&mute=0"
+                src="https://www.youtube.com/embed/gqbQeDN_diA?autoplay=0&mute=0"
                 title="Featured Krishna Bhajan Live"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -210,7 +225,7 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => handleTabChange(tab.id as any)}
                 className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border focus:outline-none cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-gold-liquid text-peacock-dark border-gold-liquid shadow-[0_4px_15px_rgba(243,202,107,0.25)]'
@@ -224,7 +239,7 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
 
           {/* Grid Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredVideos.map((video) => (
+            {currentVideos.map((video) => (
               <div
                 key={video.id}
                 className="group glass-panel rounded-xl overflow-hidden shadow-md flex flex-col relative transform hover:-translate-y-1.5 transition-all duration-300"
@@ -246,7 +261,7 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
                     <span className="text-[10px] uppercase font-bold text-gold-liquid tracking-wider">
                       {video.categoryLabel}
                     </span>
-                    <h4 className="font-english font-semibold text-sm md:text-base text-ivory mt-1 mb-2 leading-snug group-hover:text-gold-glow transition-colors duration-200">
+                    <h4 className="font-english font-semibold text-sm md:text-base text-[#1B1710] mt-1 mb-2 leading-snug group-hover:text-[#8C6A1F] transition-colors duration-200">
                       {video.title}
                     </h4>
                   </div>
@@ -266,6 +281,43 @@ export const YoutubeHub: React.FC<YoutubeHubProps> = ({ currentLang = 'EN' }) =>
               </div>
             ))}
           </div>
+
+          {/* Pagination Controls (9 items per page) */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-3 mt-12">
+              <button
+                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="px-4 py-2 rounded-full text-xs font-semibold border border-gold-liquid/30 text-gold-liquid disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gold-liquid/10 transition-colors"
+              >
+                Previous
+              </button>
+
+              <div className="flex items-center gap-2">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                      currentPage === page
+                        ? 'bg-gold-liquid text-peacock-dark shadow-md scale-105'
+                        : 'bg-white/5 text-gold-muted hover:text-gold-liquid border border-white/10'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2 rounded-full text-xs font-semibold border border-gold-liquid/30 text-gold-liquid disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gold-liquid/10 transition-colors"
+              >
+                Next
+              </button>
+            </div>
+          )}
 
         </div>
 

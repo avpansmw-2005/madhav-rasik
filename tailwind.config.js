@@ -8,24 +8,24 @@ export default {
     extend: {
       colors: {
         peacock: {
-          dark: '#050A12',
-          medium: '#0B1426',
-          light: '#13223F',
+          dark: '#FBF6EA',
+          medium: '#F5EDD8',
+          light: '#FDF8F0',
         },
         gold: {
-          liquid: '#F3CA6B',
-          muted: '#C5B288',
-          glow: '#FFDF94',
+          liquid: '#8C6A1F',
+          muted: '#6E5C3B',
+          glow: '#B34700',
         },
         saffron: {
-          DEFAULT: '#E66A00',
-          hover: '#CC5E00',
+          DEFAULT: '#B34700',
+          hover: '#993D00',
         },
         emerald: {
           DEFAULT: '#026848',
           hover: '#014D35',
         },
-        ivory: '#FDFBF7',
+        ivory: '#1B1710',
       },
       fontFamily: {
         devanagari: ['"Rozha One"', 'serif'],

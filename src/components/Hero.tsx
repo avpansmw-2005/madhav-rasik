@@ -19,20 +19,19 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
   useEffect(() => {
     // GSAP Stagger animation for title & shloka
     if (shlokaRef.current) {
-      const text = shlokaRef.current.innerText;
-      shlokaRef.current.innerHTML = text
-        .split('')
-        .map((char) => `<span class="inline-block opacity-0 translate-y-2">${char === ' ' ? '&nbsp;' : char}</span>`)
-        .join('');
-
-      gsap.to(shlokaRef.current.children, {
-        opacity: 1,
-        y: 0,
-        duration: 0.05,
-        stagger: 0.02,
-        ease: 'power1.out',
-        delay: 0.8,
-      });
+      const chars = shlokaRef.current.querySelectorAll('.shloka-char');
+      gsap.fromTo(
+        chars,
+        { opacity: 0, y: 8 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.05,
+          stagger: 0.015,
+          ease: 'power1.out',
+          delay: 0.4,
+        }
+      );
     }
 
     if (titleRef.current) {
@@ -50,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
         { opacity: 1, y: 0, duration: 1, ease: 'power2.out', delay: 0.5 }
       );
     }
-  }, []);
+  }, [currentLang]);
 
   const handleScrollDown = () => {
     const mediaSection = document.getElementById('media');
@@ -73,9 +72,9 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
             
             <div ref={subtitleRef} className="space-y-4">
               {/* Location Pill */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-gold-liquid/25 shadow-inner">
-                <MapPin size={12} className="text-saffron animate-bounce" />
-                <span className="text-[10px] md:text-xs font-semibold tracking-wider text-ivory">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF6EE] border border-[#8C6A1F]/30 shadow-sm">
+                <MapPin size={13} className="text-[#B34700] animate-bounce" />
+                <span className="text-xs md:text-sm font-bold tracking-wide text-[#1B1710]">
                   {t.locationPill}
                 </span>
               </div>
@@ -89,23 +88,23 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
             {/* Regal Shimmer Main Title */}
             <h1 
               ref={titleRef}
-              className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl lg:text-6xl text-shimmer leading-[1.15] select-none font-bold drop-shadow-md`}
+              className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-english'} text-4xl md:text-5xl lg:text-6xl text-shimmer leading-[1.15] select-none font-bold drop-shadow-sm`}
             >
               {t.titleMain} <br />
-              <span className="font-english font-medium text-2xl md:text-3xl lg:text-4xl text-ivory block mt-3">
+              <span className="font-english font-medium text-2xl md:text-3xl lg:text-4xl text-[#1B1710] block mt-3">
                 {t.titleSub}
               </span>
             </h1>
 
             {/* Sanskrit Shloka Character GSAP Reveal */}
-            <div className="bg-white/[0.01] border border-white/5 p-5 rounded-2xl max-w-xl shadow-inner relative overflow-hidden group">
+            <div className="bg-[#FAF6EE]/80 border border-[#8C6A1F]/20 p-5 rounded-2xl max-w-xl shadow-sm relative overflow-hidden group">
               {/* Gold borders */}
-              <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-gold-liquid/30" />
-              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-gold-liquid/30" />
+              <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-gold-liquid/40" />
+              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-gold-liquid/40" />
 
               <p 
                 ref={shlokaRef}
-                className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-sans'} text-base md:text-lg leading-relaxed text-gold-glow italic select-none`}
+                className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-sans'} text-base md:text-lg leading-relaxed text-[#B34700] font-semibold italic select-none`}
               >
                 {t.shloka.split('').map((char, index) => (
                   <span 

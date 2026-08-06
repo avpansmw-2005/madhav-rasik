@@ -74,16 +74,16 @@ const StatItem: React.FC<StatItemProps> = ({
   return (
     <div 
       ref={elementRef}
-      className="glass-panel rounded-2xl p-4 flex flex-col items-center text-center relative group overflow-hidden shadow-lg transform hover:-translate-y-1.5 transition-all duration-300 border border-gold-liquid/15 hover:border-gold-liquid/40"
+      className="glass-panel rounded-xl p-4 md:p-5 flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-[#8C6A1F]/40 hover:-translate-y-1 relative overflow-hidden group shadow-sm"
     >
-      {/* Glow highlight inside card */}
+      {/* Background Glow */}
       <div className="absolute -right-10 -bottom-10 w-24 h-24 rounded-full bg-gold-liquid/5 group-hover:bg-gold-liquid/10 blur-xl transition-all duration-500" />
       
-      <div className="w-10 h-10 rounded-full bg-gold-liquid/10 border border-gold-liquid/20 flex items-center justify-center text-gold-liquid mb-2.5 group-hover:bg-gold-liquid/20 group-hover:text-gold-glow transition-all duration-300">
+      <div className="w-10 h-10 rounded-full bg-gold-liquid/10 border border-gold-liquid/20 flex items-center justify-center text-gold-liquid mb-2.5 group-hover:bg-gold-liquid/20 group-hover:text-saffron transition-all duration-300">
         {icon}
       </div>
 
-      <div className="font-english font-bold text-2xl md:text-3xl text-ivory tracking-tight select-none mb-1 flex items-center justify-center h-9">
+      <div className="font-english font-bold text-2xl md:text-3xl text-[#8C6A1F] tracking-tight select-none mb-1 flex items-center justify-center h-9">
         {characters.map((char, idx) => (
           <RollingDigit 
             key={idx} 

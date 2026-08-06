@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Play, Pause, Volume2, VolumeX, Bell } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Play, Pause, Volume2, VolumeX, Bell, X } from 'lucide-react';
 
 interface AudioVisualizerProps {
   externalAudioRef?: React.RefObject<HTMLAudioElement | null>;
@@ -21,6 +22,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [showToast, setShowToast] = useState(true);
+  const [hasTappedToast, setHasTappedToast] = useState(false);
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [audioCtx, setAudioCtx] = useState<AudioContext | null>(null);
 
@@ -92,7 +94,6 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     if (!audioRef.current) return;
     audioRef.current.muted = false;
     setIsMuted(false);
-    setShowToast(false);
     if (setIsMutedGlobal) {
       setIsMutedGlobal(false);
     }
@@ -104,9 +105,6 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     const newMuteState = !isMuted;
     audioRef.current.muted = newMuteState;
     setIsMuted(newMuteState);
-    if (newMuteState === false) {
-      setShowToast(false);
-    }
     if (setIsMutedGlobal) {
       setIsMutedGlobal(newMuteState);
     }
@@ -122,7 +120,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     
     audioRef.current.muted = false;
     setIsMuted(false);
-    setShowToast(false);
+    setHasTappedToast(true);
     if (setIsMutedGlobal) {
       setIsMutedGlobal(false);
     }
@@ -229,7 +227,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
           {/* Play/Pause Button */}
           <button
             onClick={togglePlay}
-            className="w-10 h-10 rounded-full bg-gold-liquid text-peacock-dark flex items-center justify-center transition-all duration-300 hover:scale-105 hover:bg-gold-glow focus:outline-none shadow-md"
+            className="w-10 h-10 rounded-full bg-gold-liquid text-peacock-dark flex items-center justify-center transition-all duration-300 hover:scale-105 hover:bg-gold-glow focus:outline-none shadow-md cursor-pointer"
             aria-label={isPlaying ? "Pause Devotional Music" : "Play Devotional Music"}
           >
             {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} className="ml-0.5" fill="currentColor" />}
@@ -257,24 +255,69 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
         {/* Volume Mute Toggle */}
         <button
           onClick={toggleMute}
-          className="text-gold-muted hover:text-gold-liquid transition-colors duration-200 focus:outline-none p-1"
+          className="text-gold-muted hover:text-gold-liquid transition-colors duration-200 focus:outline-none p-1 cursor-pointer"
           aria-label={isMuted ? "Unmute sound" : "Mute sound"}
         >
           {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
         </button>
       </div>
 
-      {/* Floating Autoplay Toast Pill */}
-      {showToast && (
-        <button
-          onClick={handleToastClick}
-          className="fixed bottom-6 right-6 z-[9999] glass-panel-heavy text-gold-liquid hover:text-gold-glow flex items-center gap-2.5 px-5 py-3.5 rounded-full shadow-[0_10px_30px_rgba(5,10,18,0.5)] border border-gold-liquid/30 hover:border-gold-liquid/60 hover:scale-105 transition-all duration-300 animate-bounce cursor-pointer group"
-        >
-          <Bell size={18} className="animate-wiggle text-saffron group-hover:text-gold-liquid" />
-          <span className="text-xs font-semibold tracking-wide uppercase select-none">
-            Tap for Divine Sound 🔔
-          </span>
-        </button>
+      {/* Floating Divine Sound Controller (Portaled to document.body for top-level stacking) */}
+      {showToast && typeof document !== 'undefined' && createPortal(
+        !hasTappedToast ? (
+          <button
+            onClick={handleToastClick}
+            className="fixed bottom-6 left-6 z-[9999999] bg-[#FAF6EE] text-[#8C6A1F] hover:text-[#B34700] flex items-center gap-2.5 px-5 py-3.5 rounded-full shadow-[0_12px_40px_rgba(27,23,16,0.3)] border-2 border-[#8C6A1F] hover:scale-105 transition-all duration-300 animate-bounce cursor-pointer group pointer-events-auto"
+            style={{ position: 'fixed', zIndex: 9999999 }}
+            aria-label="Tap for Divine Sound"
+          >
+            <Bell size={18} className="animate-wiggle text-[#B34700] group-hover:text-[#8C6A1F]" />
+            <span className="text-xs font-bold tracking-wide uppercase select-none">
+              Tap for Divine Sound 🔔
+            </span>
+          </button>
+        ) : (
+          <div
+            className="fixed bottom-6 left-6 z-[9999999] bg-[#FAF6EE] text-[#1B1710] flex items-center gap-3 px-4 py-2.5 rounded-full shadow-[0_12px_40px_rgba(27,23,16,0.35)] border-2 border-[#8C6A1F] backdrop-blur-md transition-all duration-300 pointer-events-auto"
+            style={{ position: 'fixed', zIndex: 9999999 }}
+          >
+            {/* Play / Pause button at exact same location */}
+            <button
+              onClick={togglePlay}
+              className="w-9 h-9 rounded-full bg-[#8C6A1F] text-white flex items-center justify-center hover:bg-[#B34700] transition-colors shadow-md cursor-pointer focus:outline-none"
+              aria-label={isPlaying ? "Pause Divine Sound" : "Play Divine Sound"}
+            >
+              {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} className="ml-0.5" fill="currentColor" />}
+            </button>
+
+            {/* Track Info */}
+            <div className="flex flex-col text-left select-none pr-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C6A1F]">Divine Sound</span>
+              <span className="text-xs font-bold text-[#1B1710]">
+                {isPlaying ? "Playing..." : "Paused"}
+              </span>
+            </div>
+
+            {/* Mute Toggle */}
+            <button
+              onClick={toggleMute}
+              className="text-[#8C6A1F] hover:text-[#B34700] p-1 transition-colors cursor-pointer"
+              aria-label={isMuted ? "Unmute sound" : "Mute sound"}
+            >
+              {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
+
+            {/* Close Button */}
+            <button
+              onClick={() => setShowToast(false)}
+              className="text-[#6E5C3B] hover:text-[#1B1710] p-1 transition-colors cursor-pointer ml-1"
+              aria-label="Close sound player widget"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        ),
+        document.body
       )}
 
       <style>{`
