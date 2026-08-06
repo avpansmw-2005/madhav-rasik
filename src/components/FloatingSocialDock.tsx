@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Radio, X, MessageCircle } from 'lucide-react';
 import { type Language } from '../i18n/translations';
 
@@ -8,6 +8,17 @@ interface FloatingSocialDockProps {
 
 export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentLang = 'EN' }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const lastToggleTime = useRef(0);
+
+  const toggleDock = (e?: React.SyntheticEvent) => {
+    if (e) {
+      e.stopPropagation();
+    }
+    const now = Date.now();
+    if (now - lastToggleTime.current < 350) return;
+    lastToggleTime.current = now;
+    setIsOpen((prev) => !prev);
+  };
 
   const links = [
     {
@@ -96,48 +107,34 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
 
   return (
     <div className="fixed bottom-6 right-6 z-[9990] flex flex-col items-end pointer-events-none">
-      {/* Expanded Links Menu */}
-      <div 
-        className={`flex flex-col items-end gap-2.5 mb-3 transition-all duration-300 transform origin-bottom-right ${
-          isOpen 
-            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' 
-            : 'opacity-0 scale-90 translate-y-6 pointer-events-none invisible'
-        }`}
-      >
-        {links.map((link, idx) => (
-          <a
-            key={link.id}
-            href={isOpen ? link.url : undefined}
-            onClick={(e) => {
-              if (!isOpen) {
-                e.preventDefault();
-                e.stopPropagation();
-              }
-            }}
-            target={isOpen ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            style={{ transitionDelay: `${isOpen ? idx * 40 : 0}ms` }}
-            className={`group ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer touch-manipulation ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
-          >
-            <span className="flex flex-col text-right">
-              <span className="font-bold leading-none">{link.name}</span>
-              <span className="text-[9px] opacity-90 leading-tight mt-0.5">{link.sub}</span>
-            </span>
-            <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-200">
-              {link.icon}
-            </span>
-          </a>
-        ))}
-      </div>
+      {/* Expanded Links Menu (Rendered in DOM ONLY when isOpen is true) */}
+      {isOpen && (
+        <div className="flex flex-col items-end gap-2.5 mb-3 transition-all duration-300 transform origin-bottom-right pointer-events-auto">
+          {links.map((link, idx) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ transitionDelay: `${idx * 40}ms` }}
+              className={`group pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer touch-manipulation ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
+            >
+              <span className="flex flex-col text-right">
+                <span className="font-bold leading-none">{link.name}</span>
+                <span className="text-[9px] opacity-90 leading-tight mt-0.5">{link.sub}</span>
+              </span>
+              <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-200">
+                {link.icon}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
 
       {/* Primary Floating Speed-Dial Button */}
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        onTouchEnd={(e) => {
-          e.preventDefault();
-          setIsOpen(!isOpen);
-        }}
+        onClick={toggleDock}
         aria-label="Listen & Connect Social Links"
         className={`pointer-events-auto relative w-14 h-14 rounded-full flex items-center justify-center text-peacock-dark font-bold shadow-[0_10px_30px_rgba(243,202,107,0.4)] border-2 border-gold-glow transition-all duration-300 cursor-pointer group focus:outline-none touch-manipulation ${
           isOpen ? 'bg-peacock-dark text-gold-liquid border-gold-liquid rotate-90' : 'bg-gradient-to-r from-gold-liquid via-gold-glow to-gold-liquid text-peacock-dark hover:scale-105'
@@ -156,8 +153,6 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
           </div>
         )}
       </button>
-
-
     </div>
   );
 };
