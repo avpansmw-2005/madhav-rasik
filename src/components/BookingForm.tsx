@@ -13,7 +13,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
     name: '',
     phone: '',
     email: '',
-    eventType: 'Private Kirtan',
+    eventType: 'Shri Radha Naam Sankirtan',
     location: '',
     date: '',
     message: '',
@@ -22,7 +22,36 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const formCardRef = useRef<HTMLDivElement>(null);
+
+  // Helper to extract raw numeric digits
+  const getDigits = (val: string) => val.replace(/\D/g, '');
+
+  // Phone is optional: valid if empty OR if it has 10 to 15 digits
+  const isPhoneValid = !formData.phone.trim() || (getDigits(formData.phone).length >= 10 && getDigits(formData.phone).length <= 15);
+
+  // Email validation check
+  const isEmailValid = formData.email.trim().length > 0 && formData.email.includes('@');
+
+  // Auto-format phone input cleanly while typing
+  const formatPhone = (val: string) => {
+    if (!val) return '';
+    const hasPlus = val.trim().startsWith('+');
+    const digits = getDigits(val);
+    if (!digits) return hasPlus ? '+' : '';
+
+    if (hasPlus) {
+      if (digits.length <= 1) return `+${digits}`;
+      if (digits.length <= 4) return `+${digits.slice(0, 1)} (${digits.slice(1)})`;
+      if (digits.length <= 7) return `+${digits.slice(0, 1)} (${digits.slice(1, 4)}) ${digits.slice(4)}`;
+      return `+${digits.slice(0, 1)} (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 11)}`;
+    }
+
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
+  };
 
   // Mouse move tilt calculation for 3D luxury perspective (Desktop mouse only)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -34,9 +63,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
 
-    // Maximum tilt angles
-    const tiltX = -(y / (rect.height / 2)) * 6;
-    const tiltY = (x / (rect.width / 2)) * 6;
+    const tiltX = -(y / (rect.height / 2)) * 5;
+    const tiltY = (x / (rect.width / 2)) * 5;
 
     setTilt({ x: tiltX, y: tiltY });
   };
@@ -47,13 +75,29 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'phone') {
+      setPhoneTouched(true);
+      setFormData((prev) => ({ ...prev, phone: formatPhone(value) }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      alert("Please enter your Name and Phone / WhatsApp number.");
+
+    if (!formData.name.trim()) {
+      alert(currentLang === 'HI' ? "कृपया अपना नाम दर्ज करें।" : "Please enter your Name.");
+      return;
+    }
+
+    if (!isEmailValid) {
+      alert(currentLang === 'HI' ? "कृपया एक मान्य ईमेल पता दर्ज करें।" : "Please enter a valid Email address.");
+      return;
+    }
+
+    if (!isPhoneValid) {
+      alert(currentLang === 'HI' ? "कृपया 10 अंकों का मान्य फोन / व्हाट्सएप नंबर दर्ज करें।" : "Please enter a valid 10-digit Phone / WhatsApp number.");
       return;
     }
 
@@ -95,11 +139,12 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
       name: '',
       phone: '',
       email: '',
-      eventType: 'Private Kirtan',
+      eventType: 'Shri Radha Naam Sankirtan',
       location: '',
       date: '',
       message: '',
     });
+    setPhoneTouched(false);
     setShowSuccessModal(false);
   };
 
@@ -114,10 +159,10 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
-          transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.01, 1.01, 1.01)`,
-          transition: isSubmitting ? 'transform 0.5s ease' : 'transform 0.15s ease-out',
+          transform: (tilt.x !== 0 || tilt.y !== 0) ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` : 'none',
+          transition: 'transform 0.2s ease-out',
         }}
-        className="relative glass-panel rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(5,10,18,0.4)] backdrop-blur-xl overflow-hidden max-w-full"
+        className="relative glass-panel rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(5,10,18,0.4)] backdrop-blur-md overflow-hidden max-w-full"
       >
         <div>
           <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-gold-liquid font-bold mb-2">
@@ -128,7 +173,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
           </h3>
 
           <form onSubmit={handleSubmit} className="space-y-4 w-full min-w-0">
-            {/* Name field */}
+            {/* Name field (Mandatory) */}
             <div className="relative w-full min-w-0">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <User size={16} />
@@ -140,27 +185,11 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.nameLabel} *`}
                 required
-                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-colors outline-none shadow-sm box-border"
               />
             </div>
 
-            {/* Phone/WhatsApp field */}
-            <div className="relative w-full min-w-0">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
-                <Phone size={16} />
-              </span>
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder={`${t.phoneLabel} *`}
-                required
-                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
-              />
-            </div>
-
-            {/* Email Address field */}
+            {/* Email Address field (Mandatory) */}
             <div className="relative w-full min-w-0">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <Mail size={16} />
@@ -172,8 +201,42 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.emailLabel} *`}
                 required
-                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-colors outline-none shadow-sm box-border"
               />
+            </div>
+
+            {/* Phone/WhatsApp field (Optional) */}
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
+                <Phone size={16} />
+              </span>
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                onBlur={() => setPhoneTouched(true)}
+                placeholder={t.phoneLabel}
+                className={`w-full max-w-full min-w-0 bg-[#FAF6EE] border rounded-lg py-2.5 pl-10 pr-9 sm:pl-11 sm:pr-10 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-colors outline-none shadow-sm box-border ${
+                  phoneTouched && formData.phone.length > 0
+                    ? isPhoneValid
+                      ? 'border-emerald-600 focus:border-emerald-600'
+                      : 'border-amber-600 focus:border-amber-600'
+                    : 'border-[#8C6A1F]/35 focus:border-[#8C6A1F]'
+                }`}
+              />
+              {/* Validation Checkmark Icon if phone is provided and valid */}
+              {formData.phone.length > 0 && isPhoneValid && (
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 pointer-events-none z-10 animate-pulse">
+                  <CheckCircle2 size={16} />
+                </span>
+              )}
+              {/* Helper text when phone is touched but incomplete */}
+              {phoneTouched && !isPhoneValid && formData.phone.length > 0 && (
+                <span className="block text-[10px] text-amber-700 font-medium mt-1 ml-1">
+                  {currentLang === 'HI' ? '⚠️ कम से कम 10 अंकों का फोन नंबर दर्ज करें' : '⚠️ Please enter at least 10 digits'}
+                </span>
+              )}
             </div>
 
             {/* Event Type Grid selection */}
@@ -196,7 +259,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
               </select>
             </div>
 
-            {/* City/Province */}
+            {/* City/Province (Optional) */}
             <div className="relative w-full min-w-0">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <MapPin size={16} />
@@ -206,13 +269,12 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 name="location"
                 value={formData.location}
                 onChange={handleChange}
-                placeholder={`${t.cityPlaceholder} *`}
-                required
+                placeholder={t.cityPlaceholder}
                 className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
               />
             </div>
 
-            {/* Date */}
+            {/* Date (Optional) */}
             <div className="relative w-full min-w-0">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <Calendar size={16} />
@@ -236,7 +298,6 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                     // Browser fallback
                   }
                 }}
-                required
                 className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-2 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm cursor-pointer box-border min-h-[42px]"
               />
             </div>

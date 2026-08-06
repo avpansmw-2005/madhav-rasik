@@ -112,9 +112,29 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     applyMuteState(false);
   };
 
-  // Toggle Mute
-  const toggleMute = () => {
-    applyMuteState(!isMuted);
+  // Toggle Mute with Mobile AudioContext resume & play trigger
+  const toggleMute = (e?: React.SyntheticEvent) => {
+    if (e) {
+      e.stopPropagation();
+    }
+    initAudioContext();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    const nextMuteState = !isMuted;
+    applyMuteState(nextMuteState);
+
+    // If unmuting, start playing if paused so sound is immediately audible
+    if (!nextMuteState && audioRef.current) {
+      if (audioRef.current.paused) {
+        audioRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch((err) => {
+          console.warn("Play on unmute failed:", err);
+        });
+      }
+    }
   };
 
   // Tap for Divine Sound (Toast Click)
@@ -268,8 +288,13 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
 
         {/* Volume Mute Toggle */}
         <button
+          type="button"
           onClick={toggleMute}
-          className="text-gold-muted hover:text-gold-liquid transition-colors duration-200 focus:outline-none p-1 cursor-pointer"
+          onTouchEnd={(e) => {
+            e.preventDefault();
+            toggleMute(e);
+          }}
+          className="w-10 h-10 rounded-full flex items-center justify-center text-gold-muted hover:text-gold-liquid hover:bg-white/10 transition-colors duration-200 focus:outline-none cursor-pointer touch-manipulation flex-shrink-0"
           aria-label={isMuted ? "Unmute sound" : "Mute sound"}
         >
           {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
@@ -280,8 +305,13 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
       {showToast && typeof document !== 'undefined' && createPortal(
         !hasTappedToast ? (
           <button
+            type="button"
             onClick={handleToastClick}
-            className="fixed bottom-6 left-6 z-[9999999] bg-[#FAF6EE] text-[#8C6A1F] hover:text-[#B34700] flex items-center gap-2.5 px-5 py-3.5 rounded-full shadow-[0_12px_40px_rgba(27,23,16,0.3)] border-2 border-[#8C6A1F] hover:scale-105 transition-all duration-300 animate-bounce cursor-pointer group pointer-events-auto"
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              handleToastClick();
+            }}
+            className="fixed bottom-6 left-6 z-[9999999] bg-[#FAF6EE] text-[#8C6A1F] hover:text-[#B34700] flex items-center gap-2.5 px-5 py-3.5 rounded-full shadow-[0_12px_40px_rgba(27,23,16,0.3)] border-2 border-[#8C6A1F] hover:scale-105 transition-all duration-300 animate-bounce cursor-pointer group pointer-events-auto touch-manipulation"
             style={{ position: 'fixed', zIndex: 9999999 }}
             aria-label="Tap for Divine Sound"
           >
@@ -297,8 +327,13 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
           >
             {/* Play / Pause button at exact same location */}
             <button
+              type="button"
               onClick={togglePlay}
-              className="w-9 h-9 rounded-full bg-[#8C6A1F] text-white flex items-center justify-center hover:bg-[#B34700] transition-colors shadow-md cursor-pointer focus:outline-none"
+              onTouchEnd={(e) => {
+                e.preventDefault();
+                togglePlay();
+              }}
+              className="w-9 h-9 rounded-full bg-[#8C6A1F] text-white flex items-center justify-center hover:bg-[#B34700] transition-colors shadow-md cursor-pointer focus:outline-none touch-manipulation"
               aria-label={isPlaying ? "Pause Divine Sound" : "Play Divine Sound"}
             >
               {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} className="ml-0.5" fill="currentColor" />}
@@ -314,8 +349,13 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
 
             {/* Mute Toggle */}
             <button
+              type="button"
               onClick={toggleMute}
-              className="text-[#8C6A1F] hover:text-[#B34700] p-1 transition-colors cursor-pointer"
+              onTouchEnd={(e) => {
+                e.preventDefault();
+                toggleMute(e);
+              }}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#8C6A1F] hover:text-[#B34700] hover:bg-[#8C6A1F]/10 transition-colors cursor-pointer touch-manipulation flex-shrink-0"
               aria-label={isMuted ? "Unmute sound" : "Mute sound"}
             >
               {isMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}

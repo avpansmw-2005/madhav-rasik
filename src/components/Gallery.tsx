@@ -102,12 +102,20 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex]);
 
+  const lastSlideTime = useRef(0);
+
   const nextSlide = () => {
+    const now = Date.now();
+    if (now - lastSlideTime.current < 250) return;
+    lastSlideTime.current = now;
     setIsTransitioning(true);
     setStartIndex((prev) => prev + 1);
   };
 
   const prevSlide = () => {
+    const now = Date.now();
+    if (now - lastSlideTime.current < 250) return;
+    lastSlideTime.current = now;
     setIsTransitioning(true);
     setStartIndex((prev) => prev - 1);
   };
@@ -120,7 +128,7 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
     setSelectedIndex((prev) => (prev !== null ? (prev === 0 ? TOTAL - 1 : prev - 1) : 0));
   };
 
-  // Mobile Touch Swipe Handlers
+  // Mobile Touch Swipe Handlers for Carousel Track
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
   };
@@ -218,12 +226,19 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
           {/* Left Arrow Button */}
           <button
             type="button"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              prevSlide();
+            }}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               prevSlide();
             }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto"
+            className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-[60] w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto touch-manipulation"
             aria-label="Previous Image"
           >
             <ChevronLeft size={26} strokeWidth={2.5} />
@@ -232,12 +247,19 @@ export const Gallery: React.FC<GalleryProps> = ({ currentLang = 'EN' }) => {
           {/* Right Arrow Button */}
           <button
             type="button"
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              nextSlide();
+            }}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               nextSlide();
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto"
+            className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-[60] w-12 h-12 rounded-full bg-[#FAF6EE] hover:bg-[#8C6A1F] text-[#8C6A1F] hover:text-white flex items-center justify-center shadow-2xl border-2 border-[#8C6A1F]/50 transition-all duration-300 cursor-pointer outline-none active:scale-95 pointer-events-auto touch-manipulation"
             aria-label="Next Image"
           >
             <ChevronRight size={26} strokeWidth={2.5} />

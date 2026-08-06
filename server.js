@@ -24,8 +24,8 @@ app.post('/api/send-email', async (req, res) => {
   try {
     const { name, phone, email, eventType, date, city, message } = req.body;
 
-    if (!name || !phone) {
-      return res.status(400).json({ success: false, message: 'Name and Phone number are required.' });
+    if (!name || !email) {
+      return res.status(400).json({ success: false, message: 'Name and Email address are required.' });
     }
 
     const gmailUser = process.env.GMAIL_USER || 'madhavrasikofficial1@gmail.com';
@@ -137,10 +137,10 @@ app.post('/api/send-email', async (req, res) => {
             <div style="background: rgba(140, 106, 31, 0.08); border-radius: 12px; padding: 18px; margin-bottom: 24px;">
               <h4 style="margin: 0 0 10px 0; color: #8C6A1F; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Summary of Submitted Details:</h4>
               <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: #1B1710; line-height: 1.8;">
-                <li><strong>Event Type:</strong> ${eventType || 'Private Kirtan'}</li>
+                <li><strong>Event Type:</strong> ${eventType || 'Shri Radha Naam Sankirtan'}</li>
                 <li><strong>Preferred Date:</strong> ${date || 'Flexible'}</li>
                 <li><strong>City / Location:</strong> ${city || 'Specified'}</li>
-                <li><strong>Contact Phone:</strong> ${phone}</li>
+                <li><strong>Contact Phone:</strong> ${phone || 'Not provided'}</li>
               </ul>
             </div>
 
