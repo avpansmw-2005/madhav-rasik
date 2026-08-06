@@ -73,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
         {/* Left: Monogram / Logo */}
         <div className="flex flex-col cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <span className="font-english text-lg md:text-xl font-bold tracking-widest text-[#8C6A1F] hover:text-[#B34700] transition-colors duration-300">
-            RADHE GOVIND
+            MADHAV RASIK
           </span>
           <span className="text-[9px] uppercase tracking-[0.3em] text-[#6E5C3B] font-bold mt-0.5">
             Sangeet
@@ -220,14 +220,47 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
           </a>
         </div>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-gold-liquid hover:text-gold-glow p-1 focus:outline-none cursor-pointer"
-          aria-label="Toggle mobile menu"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Actions: YouTube, Instagram & Hamburger Trigger */}
+        <div className="flex md:hidden items-center gap-2">
+          {/* YouTube Icon */}
+          <a
+            href="https://www.youtube.com/@madhav_rasik"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-full bg-[#FF0000] flex items-center justify-center text-white shadow-sm hover:scale-110 transition-all duration-300 flex-shrink-0"
+            title="YouTube @Madhav_Rasik"
+            aria-label="YouTube Channel"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+
+          {/* Instagram Icon */}
+          <a
+            href="https://www.instagram.com/madhav_rasik__official"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-sm hover:scale-110 transition-all duration-300 flex-shrink-0"
+            title="Instagram @madhav_rasik__official"
+            aria-label="Instagram Profile"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="text-[#8C6A1F] hover:text-[#B34700] p-1 focus:outline-none cursor-pointer ml-0.5"
+            aria-label="Toggle mobile menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -256,43 +289,6 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
               <Phone size={16} className="text-[#8C6A1F]" />
               <span>+1 (437) 655-5535</span>
             </a>
-            <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://www.youtube.com/@madhav_rasik"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#FF0000] text-white text-xs font-semibold shadow-md"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-                <span>YouTube</span>
-              </a>
-              <a
-                href="https://www.instagram.com/madhav_rasik__official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white text-xs font-semibold shadow-md"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <span>Instagram</span>
-              </a>
-              <a
-                href="https://www.facebook.com/Radhavaa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1877F2] text-white text-xs font-semibold shadow-md"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-                <span>Facebook</span>
-              </a>
-            </div>
             {/* Mobile Language Toggle */}
             <div className="flex items-center justify-between p-3.5 bg-white/90 border border-[#8C6A1F]/30 rounded-xl text-xs font-bold text-[#4A3B2C] shadow-sm">
               <span className="flex items-center gap-2 text-[#1B1710]">

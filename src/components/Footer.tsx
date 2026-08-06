@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
           {/* Logo & Description */}
           <div className="text-center md:text-left">
             <span className="font-english text-lg font-bold tracking-widest text-[#8C6A1F]">
-              RADHE GOVIND SANGEET
+              MADHAV RASIK SANGEET
             </span>
             <p className="text-xs text-[#6E5C3B] font-semibold mt-1 max-w-[280px] mx-auto md:mx-0 leading-relaxed font-sans">
               {t.tagline}
@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, setLang }) => {
           {/* Contact Copy & Copyright */}
           <div className="order-2 md:order-1 font-sans">
             <p className="text-xs font-semibold text-[#6E5C3B]">
-              © {new Date().getFullYear()} Radhe Govind Sangeet. {t.rights}
+              © {new Date().getFullYear()} Madhav Rasik Sangeet. {t.rights}
             </p>
           </div>
 

@@ -190,7 +190,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 <option value="Mata Ki Chowki">{currentLang === 'EN' ? '🪔 Mata Ki Chowki & Navratri Special' : '🪔 माता की चौकी एवं नवरात्रि विशेष'}</option>
                 <option value="Maa Bhagwati Jagran">{currentLang === 'EN' ? '🔱 Maa Bhagwati Grand Night Jagran' : '🔱 माँ भगवती विशाल जागरण'}</option>
                 <option value="Shri Sundarkand Path">{currentLang === 'EN' ? '🚩 Shri Sundarkand Path & Hanuman Chalisa' : '🚩 श्री सुंदरकाण्ड पाठ एवं हनुमान चालीसा'}</option>
-                <option value="Wedding Devotional Music">{currentLang === 'EN' ? '💒 Wedding Devotional Music & Satsang' : '💒 शुभ विवाह भक्ति संगीत एवं सत्संग'}</option>
+                <option value="Wedding Devotional Music">{currentLang === 'EN' ? '💒 Wedding Devotional Music & Mangal Gaan' : '💒 शुभ विवाह भक्ति संगीत एवं मङ्गल गान'}</option>
                 <option value="Other Devotional Program">{currentLang === 'EN' ? '✨ Other Devotional Programs' : '✨ अन्य समस्त भक्ति कार्यक्रम'}</option>
               </select>
             </div>

@@ -154,7 +154,7 @@ app.post('/api/send-email', async (req, res) => {
 
             <!-- Footer Links -->
             <div style="text-align: center; font-size: 12.5px; color: #6E5C3B;">
-              <p style="margin: 0 0 8px 0;">Official Website: <a href="https://madhavrasik.com" style="color: #8C6A1F; font-weight: bold;">madhavrasik.com</a> | YouTube: <a href="https://www.youtube.com/@madhav_rasik" style="color: #FF0000; font-weight: bold;">@madhav_rasik (124K+)</a></p>
+              <p style="margin: 0 0 8px 0;">Official Website: <a href="https://madhavrasik.com" style="color: #8C6A1F; font-weight: bold;">madhavrasik.com</a> | YouTube: <a href="https://www.youtube.com/@madhav_rasik" style="color: #FF0000; font-weight: bold;">@madhav_rasik (2K+)</a></p>
               <p style="margin: 0; font-size: 11.5px; color: #8C6A1F;">Dedicated to the Lotus Feet of Shri Radha Rani • Serving Canada & Worldwide</p>
             </div>
           </div>
@@ -180,7 +180,7 @@ const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 // Fallback static numbers (shown if APIs are unavailable / keys missing)
 const STATIC_FALLBACK = {
-  youtube:   { count: 124000, label: '124K+',  raw: 124000 },
+  youtube:   { count: 2000, label: '2K+',  raw: 2000 },
   instagram: { count: 6700,   label: '6.7K+',  raw: 6700   },
   facebook:  { count: 105000, label: '105K+',  raw: 105000 },
   cached: false,

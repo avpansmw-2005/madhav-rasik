@@ -41,7 +41,7 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
     {
       id: 'youtube',
       name: 'YouTube',
-      sub: currentLang === 'EN' ? '124K Subscribers' : '124K रसिक',
+      sub: currentLang === 'EN' ? '2K Subscribers' : '2K रसिक',
       url: 'https://www.youtube.com/@madhav_rasik',
       bgColor: 'bg-[#FF0000]',
       hoverColor: 'hover:bg-[#ff2626]',

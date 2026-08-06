@@ -18,7 +18,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ currentLang }) => {
     q2: "How can I book Madhav Rasik for a Kirtan, Jagran, or Bhajan Sandhya?",
     a2: "You can book Madhav Rasik for private Kirtan sessions, Jagrans, Mata Ki Chowki, Bhajan Sandhya, and spiritual festivals by emailing madhavrasikofficial1@gmail.com or calling +1 (437) 655-5535.",
     q3: "Where can I listen to Madhav Rasik's official music?",
-    a3: "Madhav Rasik's devotional songs are available on Spotify (under Madhav Manish), YouTube (@madhav_rasik with 124K+ subscribers), Amazon Music, and Instagram (@madhav_rasik__official).",
+    a3: "Madhav Rasik's devotional songs are available on Spotify (under Madhav Manish), YouTube (@madhav_rasik with 2K+ subscribers), Amazon Music, and Instagram (@madhav_rasik__official).",
     q4: "Does Madhav Rasik perform in Brampton, Canada and internationally?",
     a4: "Yes, Madhav Rasik regularly performs Shri Radha Naam Sankirtan, Krishna Bhajans, and devotional concerts in Brampton, Toronto, Vancouver, across Canada, Vrindavan (India), and international venues.",
   };

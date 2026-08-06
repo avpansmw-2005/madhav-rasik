@@ -124,7 +124,7 @@ export const StatsCounter: React.FC<StatsCounterProps> = ({ currentLang = 'EN' }
             icon={<Users size={18} />}
             label={t.subscribers}
             subLabel="@Madhav_Rasik"
-            displayValue="124K+"
+            displayValue="2K+"
           />
 
           {/* Instagram Followers */}

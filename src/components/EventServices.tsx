@@ -106,26 +106,7 @@ const events = [
         "श्याम बाबा की चौकी, एकादशी कीर्तन, फाल्गुन मेला एवं निशान यात्रा कार्यक्रम हेतु। चौकी अथवा पूर्ण रात्रि प्रारूप में उपलब्ध।",
     },
   },
-  {
-    icon: "🙏",
-    iconBg: "rgba(21,128,61,0.14)",
-    accentColor: "#15803D",
-    tag: "Guru Kripa",
-    tagColor: "#15803D",
-    tagBg: "rgba(21,128,61,0.10)",
-    en: {
-      title: "Guruji Satsang & Guru Mahima Bhajan",
-      desc: "Serene satsang sessions with Guru vandana, Guru mahima bhajans, and spiritual discourse in the sacred Guru-Shishya tradition.",
-      details:
-        "Suited for Guru Purnima, ashram satsangs, Guruji darbar programs, and weekly sangat gatherings. Includes Guru aarti and bhajan sangeet.",
-    },
-    hi: {
-      title: "गुरुजी सत्संग एवं गुरु महिमा भजन",
-      desc: "गुरु वंदना, गुरु महिमा भजन एवं आध्यात्मिक प्रवचन सहित पावन गुरु-शिष्य परंपरा का शांतिमय सत्संग।",
-      details:
-        "गुरु पूर्णिमा, आश्रम सत्संग, गुरुजी दरबार कार्यक्रम एवं साप्ताहिक संगत हेतु। गुरु आरती एवं भजन संगीत सम्मिलित।",
-    },
-  },
+
   {
     icon: "📖",
     iconBg: "rgba(180,83,9,0.15)",
@@ -237,11 +218,11 @@ const events = [
       title: "YouTube Collaborations & Studio Recordings",
       desc: "Join Madhav Rasik for devotional collabs, featured bhajan recordings, and special YouTube premiere sessions.",
       details:
-        "Official YouTube channel with 124K+ subscribers. Available for guest appearances, collaborative tracks, and dedicated studio bhajan productions.",
+        "Official YouTube channel with 2K+ subscribers. Available for guest appearances, collaborative tracks, and dedicated studio bhajan productions.",
     },
     hi: {
       title: "यूट्यूब सहयोग एवं स्टूडियो रिकॉर्डिंग",
-      desc: "124K+ सब्सक्राइबर चैनल पर सहयोग, भजन रिकॉर्डिंग एवं विशेष यूट्यूब प्रीमियर।",
+      desc: "2K+ सब्सक्राइबर चैनल पर सहयोग, भजन रिकॉर्डिंग एवं विशेष यूट्यूब प्रीमियर।",
       details:
         "अतिथि उपस्थिति, सहयोगी भजन ट्रैक एवं समर्पित स्टूडियो भजन प्रोडक्शन के लिए उपलब्ध।",
     },

@@ -28,7 +28,7 @@ export const BioAndLyrics: React.FC<BioAndLyricsProps> = ({ currentLang = 'EN' }
   const statsData = [
     { icon: Heart, value: '15+', label: currentLang === 'EN' ? 'Years of Seva' : 'वर्षों की सेवा', color: 'text-saffron' },
     { icon: Music, value: '500+', label: currentLang === 'EN' ? 'Kirtan Events' : 'संकीर्तन कार्यक्रम', color: 'text-emerald' },
-    { icon: Users, value: '124K+', label: currentLang === 'EN' ? 'YouTube Subscribers' : 'यूट्यूब रसिक', color: 'text-red-500' },
+    { icon: Users, value: '2K+', label: currentLang === 'EN' ? 'YouTube Subscribers' : 'यूट्यूब रसिक', color: 'text-red-500' },
     { icon: Globe, value: '50+', label: currentLang === 'EN' ? 'Cities & Temples' : 'नगर एवं मंदिर', color: 'text-gold-liquid' },
   ];
 

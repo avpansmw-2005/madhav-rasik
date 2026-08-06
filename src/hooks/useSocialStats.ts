@@ -9,7 +9,7 @@ export interface SocialStats {
 }
 
 const FALLBACK: SocialStats = {
-  youtube:   { label: '124K+', raw: 124000 },
+  youtube:   { label: '2K+', raw: 2000 },
   instagram: { label: '6.7K+', raw: 6700   },
   facebook:  { label: '105K+', raw: 105000 },
 };
