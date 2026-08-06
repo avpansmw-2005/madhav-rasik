@@ -28,7 +28,7 @@ export default {
         ivory: '#1B1710',
       },
       fontFamily: {
-        devanagari: ['"Rozha One"', 'serif'],
+        devanagari: ['"Tiro Devanagari Hindi"', 'serif'],
         english: ['"Cinzel"', 'serif'],
         sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
       },

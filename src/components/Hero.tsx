@@ -19,15 +19,15 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
   useEffect(() => {
     // GSAP Stagger animation for title & shloka
     if (shlokaRef.current) {
-      const chars = shlokaRef.current.querySelectorAll('.shloka-char');
+      const words = shlokaRef.current.querySelectorAll('.shloka-word');
       gsap.fromTo(
-        chars,
+        words,
         { opacity: 0, y: 8 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.05,
-          stagger: 0.015,
+          duration: 0.3,
+          stagger: 0.05,
           ease: 'power1.out',
           delay: 0.4,
         }
@@ -106,13 +106,12 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
                 ref={shlokaRef}
                 className={`${currentLang === 'HI' ? 'font-devanagari' : 'font-sans'} text-base md:text-lg leading-relaxed text-[#B34700] font-semibold italic select-none`}
               >
-                {t.shloka.split('').map((char, index) => (
+                {t.shloka.split(' ').map((word, index) => (
                   <span 
                     key={index} 
-                    className="shloka-char inline-block opacity-0"
-                    style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
+                    className="shloka-word inline-block opacity-0 mr-1.5"
                   >
-                    {char}
+                    {word}
                   </span>
                 ))}
               </p>

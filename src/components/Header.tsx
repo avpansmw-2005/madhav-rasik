@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Clock, Menu, X, Mail, Phone, Globe } from 'lucide-react';
-import { translations, type Language } from '../i18n/translations';
+import React, { useState, useEffect } from "react";
+import { Clock, Menu, X, Mail, Phone, Globe } from "lucide-react";
+import { translations, type Language } from "../i18n/translations";
 
 interface HeaderProps {
   currentLang: Language;
@@ -8,8 +8,8 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
-  const [torontoTime, setTorontoTime] = useState('');
-  const [vancouverTime, setVancouverTime] = useState('');
+  const [torontoTime, setTorontoTime] = useState("");
+  const [vancouverTime, setVancouverTime] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,16 +19,26 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
   useEffect(() => {
     const updateTimes = () => {
       const options: Intl.DateTimeFormatOptions = {
-        hour: '2-digit',
-        minute: '2-digit',
+        hour: "2-digit",
+        minute: "2-digit",
         hour12: true,
       };
       try {
-        setTorontoTime(new Date().toLocaleString('en-US', { ...options, timeZone: 'America/Toronto' }));
-        setVancouverTime(new Date().toLocaleString('en-US', { ...options, timeZone: 'America/Vancouver' }));
+        setTorontoTime(
+          new Date().toLocaleString("en-US", {
+            ...options,
+            timeZone: "America/Toronto",
+          }),
+        );
+        setVancouverTime(
+          new Date().toLocaleString("en-US", {
+            ...options,
+            timeZone: "America/Vancouver",
+          }),
+        );
       } catch (e) {
-        setTorontoTime('EST');
-        setVancouverTime('PST');
+        setTorontoTime("EST");
+        setVancouverTime("PST");
       }
     };
 
@@ -46,71 +56,79 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
         setScrolled(false);
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 px-4 md:px-8 py-3.5 ${
         mobileMenuOpen
-          ? 'bg-[#FAF6EE] shadow-md border-b border-[#8C6A1F]/20'
-          : scrolled 
-            ? 'bg-[#FAF6EE]/40 backdrop-blur-xl shadow-md border-b border-[#8C6A1F]/20' 
-            : 'bg-[#FAF6EE]/40 backdrop-blur-md border-b border-[#8C6A1F]/10'
+          ? "bg-[#FAF6EE] shadow-md border-b border-[#8C6A1F]/20"
+          : scrolled
+            ? "bg-[#FAF6EE]/40 backdrop-blur-xl shadow-md border-b border-[#8C6A1F]/20"
+            : "bg-[#FAF6EE]/40 backdrop-blur-md border-b border-[#8C6A1F]/10"
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
-        
         {/* Left: Monogram / Logo */}
-        <div className="flex flex-col cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <div
+          className="flex flex-col cursor-pointer"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
           <span className="font-english text-lg md:text-xl font-bold tracking-widest text-[#8C6A1F] hover:text-[#B34700] transition-colors duration-300">
             MADHAV RASIK
           </span>
           <span className="text-[9px] uppercase tracking-[0.3em] text-[#6E5C3B] font-bold mt-0.5">
-            Sangeet
+            Devotional Vocalist
           </span>
         </div>
 
         {/* Center: Floating pill menu */}
         <nav className="hidden md:flex items-center gap-5 bg-[#FAF6EE]/90 rounded-full px-6 py-2.5 shadow-sm border border-[#8C6A1F]/30 backdrop-blur-xl">
-          <button 
-            onClick={() => scrollToSection('media')} 
+          <button
+            onClick={() => scrollToSection("media")}
             className="text-xs font-bold tracking-wider text-[#6E5C3B] hover:text-[#8C6A1F] transition-colors duration-250 cursor-pointer focus:outline-none"
           >
             {t.music}
           </button>
-          <button 
-            onClick={() => scrollToSection('gallery')} 
+          <button
+            onClick={() => scrollToSection("gallery")}
             className="text-xs font-bold tracking-wider text-[#6E5C3B] hover:text-[#8C6A1F] transition-colors duration-250 cursor-pointer focus:outline-none"
           >
             {t.gallery}
           </button>
-          <button 
-            onClick={() => scrollToSection('story')} 
+          <button
+            onClick={() => scrollToSection("story")}
             className="text-xs font-bold tracking-wider text-[#6E5C3B] hover:text-[#8C6A1F] transition-colors duration-250 cursor-pointer focus:outline-none"
           >
             {t.story}
           </button>
-          
+
           <div className="w-[1px] h-4 bg-[#8C6A1F]/20" />
 
           {/* EST / PST Timezone Indicators */}
           <div className="flex items-center gap-3 text-[11px] font-bold text-[#6E5C3B]">
             <Clock size={12} className="text-[#B34700] animate-pulse" />
             <span className="select-none uppercase tracking-wider">
-              {t.torontoTime}: <strong className="text-[#1B1710] font-sans font-bold">{torontoTime}</strong>
+              {t.torontoTime}:{" "}
+              <strong className="text-[#1B1710] font-sans font-bold">
+                {torontoTime}
+              </strong>
             </span>
             <span className="select-none uppercase tracking-wider">
-              {t.vancouverTime}: <strong className="text-[#1B1710] font-sans font-bold">{vancouverTime}</strong>
+              {t.vancouverTime}:{" "}
+              <strong className="text-[#1B1710] font-sans font-bold">
+                {vancouverTime}
+              </strong>
             </span>
           </div>
 
@@ -119,21 +137,21 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
           {/* Language Switcher Button Group */}
           <div className="flex items-center bg-[#FAF6EE] border border-[#8C6A1F]/30 rounded-full p-0.5">
             <button
-              onClick={() => setLang('EN')}
+              onClick={() => setLang("EN")}
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 cursor-pointer ${
-                currentLang === 'EN'
-                  ? 'bg-[#8C6A1F] text-white shadow-sm'
-                  : 'text-[#6E5C3B] hover:text-[#1B1710]'
+                currentLang === "EN"
+                  ? "bg-[#8C6A1F] text-white shadow-sm"
+                  : "text-[#6E5C3B] hover:text-[#1B1710]"
               }`}
             >
               EN
             </button>
             <button
-              onClick={() => setLang('HI')}
+              onClick={() => setLang("HI")}
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 cursor-pointer ${
-                currentLang === 'HI'
-                  ? 'bg-[#8C6A1F] text-white shadow-sm'
-                  : 'text-[#6E5C3B] hover:text-[#1B1710]'
+                currentLang === "HI"
+                  ? "bg-[#8C6A1F] text-white shadow-sm"
+                  : "text-[#6E5C3B] hover:text-[#1B1710]"
               }`}
             >
               HI
@@ -185,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             aria-label="YouTube Channel"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
             </svg>
           </a>
 
@@ -198,7 +216,16 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             title="Instagram @madhav_rasik__official"
             aria-label="Instagram Profile"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -215,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             aria-label="Facebook Profile"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
             </svg>
           </a>
         </div>
@@ -232,7 +259,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             aria-label="YouTube Channel"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
             </svg>
           </a>
 
@@ -245,7 +272,16 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             title="Instagram @madhav_rasik__official"
             aria-label="Instagram Profile"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -269,9 +305,19 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
           {/* Timezone for mobile */}
           <div className="flex items-center justify-center gap-4 bg-white/90 border border-[#8C6A1F]/30 py-3 px-4 rounded-xl text-xs font-semibold text-[#4A3B2C] shadow-sm">
             <Clock size={14} className="text-[#B34700]" />
-            <span>Toronto: <strong className="text-[#1B1710] font-sans">{torontoTime}</strong></span>
+            <span>
+              Toronto:{" "}
+              <strong className="text-[#1B1710] font-sans">
+                {torontoTime}
+              </strong>
+            </span>
             <span className="w-[1px] h-3 bg-[#8C6A1F]/20" />
-            <span>Vancouver: <strong className="text-[#1B1710] font-sans">{vancouverTime}</strong></span>
+            <span>
+              Vancouver:{" "}
+              <strong className="text-[#1B1710] font-sans">
+                {vancouverTime}
+              </strong>
+            </span>
           </div>
 
           <div className="flex flex-col space-y-3">
@@ -298,22 +344,22 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
               <div className="flex items-center bg-[#FAF6EE] border border-[#8C6A1F]/30 rounded-full p-0.5">
                 <button
                   type="button"
-                  onClick={() => setLang('EN')}
+                  onClick={() => setLang("EN")}
                   className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
-                    currentLang === 'EN'
-                      ? 'bg-[#8C6A1F] text-white shadow-sm'
-                      : 'text-[#6E5C3B] hover:text-[#1B1710]'
+                    currentLang === "EN"
+                      ? "bg-[#8C6A1F] text-white shadow-sm"
+                      : "text-[#6E5C3B] hover:text-[#1B1710]"
                   }`}
                 >
                   English
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLang('HI')}
+                  onClick={() => setLang("HI")}
                   className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-300 ${
-                    currentLang === 'HI'
-                      ? 'bg-[#8C6A1F] text-white shadow-sm'
-                      : 'text-[#6E5C3B] hover:text-[#1B1710]'
+                    currentLang === "HI"
+                      ? "bg-[#8C6A1F] text-white shadow-sm"
+                      : "text-[#6E5C3B] hover:text-[#1B1710]"
                   }`}
                 >
                   हिन्दी
@@ -322,25 +368,25 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
             </div>
 
             <button
-              onClick={() => scrollToSection('media')}
+              onClick={() => scrollToSection("media")}
               className="w-full py-3.5 bg-white/90 border border-[#8C6A1F]/30 text-left px-5 rounded-xl text-sm font-bold tracking-wider text-[#3E2723] hover:text-[#8C6A1F] hover:bg-white shadow-sm cursor-pointer transition-all"
             >
               {t.music}
             </button>
             <button
-              onClick={() => scrollToSection('gallery')}
+              onClick={() => scrollToSection("gallery")}
               className="w-full py-3.5 bg-white/90 border border-[#8C6A1F]/30 text-left px-5 rounded-xl text-sm font-bold tracking-wider text-[#3E2723] hover:text-[#8C6A1F] hover:bg-white shadow-sm cursor-pointer transition-all"
             >
               {t.gallery}
             </button>
             <button
-              onClick={() => scrollToSection('story')}
+              onClick={() => scrollToSection("story")}
               className="w-full py-3.5 bg-white/90 border border-[#8C6A1F]/30 text-left px-5 rounded-xl text-sm font-bold tracking-wider text-[#3E2723] hover:text-[#8C6A1F] hover:bg-white shadow-sm cursor-pointer transition-all"
             >
               {t.story}
             </button>
             <button
-              onClick={() => scrollToSection('booking')}
+              onClick={() => scrollToSection("booking")}
               className="w-full py-4 bg-gradient-to-r from-[#8C6A1F] via-[#B34700] to-[#8C6A1F] text-white rounded-xl text-center text-xs font-bold uppercase tracking-widest cursor-pointer shadow-lg hover:brightness-110 transition-all font-semibold"
             >
               ⚡ {t.booking}

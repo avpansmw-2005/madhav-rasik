@@ -113,7 +113,7 @@ app.post('/api/send-email', async (req, res) => {
                 🎉 <strong>Congratulations!</strong> Your request to invite <strong>Madhav Rasik (@Madhav_Rasik)</strong> for your upcoming <strong>${eventType || 'Kirtan Seva'}</strong> has been successfully received and logged into our booking system.
               </p>
               <p>
-                We are deeply honored by your divine invitation to serve Shri Radha Rani and Thakur Ji at your venue in <strong>${city || 'your location'}</strong>. Our team is reviewing your event request and will contact you directly via phone or WhatsApp at <a href="tel:${phone}" style="color: #B34700; font-weight: bold; text-decoration: none;">${phone}</a> within 4 hours.
+                We are deeply honored by your divine invitation to serve Shri Radha Rani and Thakur Shree Radha Raman Lal Ji at your venue in <strong>${city || 'your location'}</strong>. Our team is reviewing your event request and will contact you directly via phone or WhatsApp at <a href="tel:${phone}" style="color: #B34700; font-weight: bold; text-decoration: none;">${phone}</a> within 4 hours.
               </p>
             </div>
 
@@ -147,7 +147,7 @@ app.post('/api/send-email', async (req, res) => {
             <!-- Devotional Quote -->
             <div style="text-align: center; border-top: 1px solid #E5D5B5; border-bottom: 1px solid #E5D5B5; padding: 16px 0; margin-bottom: 24px;">
               <p style="margin: 0; font-style: italic; color: #8C6A1F; font-size: 14px; line-height: 1.6; font-family: Georgia, serif;">
-                "जहाँ राधा नाम का स्मरण होता है, वहाँ प्रेम और शांति का वास होता है। जहाँ भक्ति होती है, वहाँ श्री राधा रानी और ठाकुर जी की कृपा सदैव बनी रहती है।"
+                "जहाँ राधा नाम का स्मरण होता है, वहाँ प्रेम और शांति का वास होता है। जहाँ भक्ति होती है, वहाँ श्री राधा रानी और Thakur Shree Radha Raman Lal Ji की कृपा सदैव बनी रहती है।"
               </p>
               <span style="font-size: 12px; color: #6E5C3B; display: block; margin-top: 6px; font-weight: bold;">— 🌺 Radhe Radhe 🌺 —</span>
             </div>

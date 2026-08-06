@@ -14,7 +14,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ currentLang }) => {
     title: "Frequently Asked Questions",
     sub: "Everything you need to know about Madhav Rasik, booking Shri Radha Naam Sankirtan, and streaming official tracks.",
     q1: "Who is Madhav Rasik?",
-    a1: "Madhav Rasik (also known as Madhav Manish) is a soulful devotional vocalist and kirtan artist guided by the divine grace of Shri Radha Rani and Thakur Ji. He started his sacred singing journey performing at holy shrines including Shri Anand Bhawan Bhaleshwar Mahadev Temple and Maa Tara Devi Temple in Himachal Pradesh. Based in Brampton, Ontario, Canada, he spreads the bliss of Shri Radha Naam Sankirtan, Krishna Bhajans, and Mata Rani Bhajans across Canada, Vrindavan, and worldwide.",
+    a1: "Madhav Rasik (also known as Madhav Manish) is a soulful devotional vocalist and kirtan artist guided by the divine grace of Shri Radha Rani and Thakur Shree Radha Raman Lal Ji. He started his sacred singing journey performing at holy shrines including Shri Anand Bhawan Bhaleshwar Mahadev Temple and Maa Tara Devi Temple in Himachal Pradesh. Based in Brampton, Ontario, Canada, he spreads the bliss of Shri Radha Naam Sankirtan, Krishna Bhajans, and Mata Rani Bhajans across Canada, Vrindavan, and worldwide.",
     q2: "How can I book Madhav Rasik for a Kirtan, Jagran, or Bhajan Sandhya?",
     a2: "You can book Madhav Rasik for private Kirtan sessions, Jagrans, Mata Ki Chowki, Bhajan Sandhya, and spiritual festivals by emailing madhavrasikofficial1@gmail.com or calling +1 (437) 655-5535.",
     q3: "Where can I listen to Madhav Rasik's official music?",
