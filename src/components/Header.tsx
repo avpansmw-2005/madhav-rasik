@@ -290,8 +290,13 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, setLang }) => {
 
           {/* Mobile Menu Trigger */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-[#8C6A1F] hover:text-[#B34700] p-1 focus:outline-none cursor-pointer ml-0.5"
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(!mobileMenuOpen);
+            }}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#8C6A1F] hover:text-[#B34700] hover:bg-[#8C6A1F]/10 focus:outline-none cursor-pointer touch-manipulation flex-shrink-0"
             aria-label="Toggle mobile menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

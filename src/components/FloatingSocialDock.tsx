@@ -95,7 +95,7 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9990] flex flex-col items-end">
+    <div className="fixed bottom-6 right-6 z-[9990] flex flex-col items-end pointer-events-none">
       {/* Expanded Links Menu */}
       <div 
         className={`flex flex-col items-end gap-2.5 mb-3 transition-all duration-300 transform origin-bottom-right ${
@@ -111,7 +111,7 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
             target="_blank"
             rel="noopener noreferrer"
             style={{ transitionDelay: `${isOpen ? idx * 40 : 0}ms` }}
-            className={`group flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
+            className={`group pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer touch-manipulation ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
           >
             <span className="flex flex-col text-right">
               <span className="font-bold leading-none">{link.name}</span>
@@ -126,9 +126,14 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
 
       {/* Primary Floating Speed-Dial Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        onTouchEnd={(e) => {
+          e.preventDefault();
+          setIsOpen(!isOpen);
+        }}
         aria-label="Listen & Connect Social Links"
-        className={`relative w-14 h-14 rounded-full flex items-center justify-center text-peacock-dark font-bold shadow-[0_10px_30px_rgba(243,202,107,0.4)] border-2 border-gold-glow transition-all duration-300 cursor-pointer group focus:outline-none ${
+        className={`pointer-events-auto relative w-14 h-14 rounded-full flex items-center justify-center text-peacock-dark font-bold shadow-[0_10px_30px_rgba(243,202,107,0.4)] border-2 border-gold-glow transition-all duration-300 cursor-pointer group focus:outline-none touch-manipulation ${
           isOpen ? 'bg-peacock-dark text-gold-liquid border-gold-liquid rotate-90' : 'bg-gradient-to-r from-gold-liquid via-gold-glow to-gold-liquid text-peacock-dark hover:scale-105'
         }`}
       >

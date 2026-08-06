@@ -75,6 +75,8 @@ html.lenis, html.lenis body {
 /* Root overrides */
 #root {
   width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   margin: 0;
   text-align: left;
   border-inline: none;
@@ -84,7 +86,9 @@ html.lenis, html.lenis body {
 
 /* Root & Body Global Light Sandalwood Lock */
 html, body {
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  width: 100%;
   background-color: #FAF6EE !important;
   background: radial-gradient(120% 100% at 50% -10%, #F2E6C9, #FBF6EA 60%) !important;
   color: #1B1710;
