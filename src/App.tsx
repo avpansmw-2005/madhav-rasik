@@ -29,14 +29,16 @@ function App() {
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
-  // Initialize Lenis Smooth Scroll
+  // Initialize Lenis Smooth Scroll (Desktop mouse scroll only, touch devices use native hardware scroll)
   useEffect(() => {
+    const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    if (isTouch) return;
+
     const lenis = new Lenis({
       duration: 0.7,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
       smoothWheel: true,
       wheelMultiplier: 1.1,
-      touchMultiplier: 1.5,
     });
 
     let animationFrameId: number;

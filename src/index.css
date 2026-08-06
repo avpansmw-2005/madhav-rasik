@@ -184,3 +184,49 @@ html, body {
   backface-visibility: hidden;
   transform-style: preserve-3d;
 }
+
+/* Fix native date input overflow on mobile devices and WebKit browsers */
+input[type="date"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  line-height: normal;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  margin: 0;
+  filter: sepia(100%) hue-rotate(5deg) saturate(300%) brightness(40%);
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
+/* Mobile GPU performance optimization: lighter backdrop-filter blurs to eliminate heating */
+@media (max-width: 768px) {
+  .glass-panel {
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+  .glass-panel-heavy {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .glass-panel-divine {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}
+
+

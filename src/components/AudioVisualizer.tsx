@@ -25,16 +25,29 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
   const [hasTappedToast, setHasTappedToast] = useState(false);
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [audioCtx, setAudioCtx] = useState<AudioContext | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
+
+  // Unified mute function that updates HTMLAudioElement, Web Audio GainNode, and React state
+  const applyMuteState = (muted: boolean) => {
+    setIsMuted(muted);
+    if (audioRef.current) {
+      audioRef.current.muted = muted;
+      audioRef.current.volume = muted ? 0 : 1;
+    }
+    if (gainNodeRef.current) {
+      gainNodeRef.current.gain.value = muted ? 0 : 1;
+    }
+    if (setIsMutedGlobal) {
+      setIsMutedGlobal(muted);
+    }
+  };
 
   // Sync with global mute state if available
   useEffect(() => {
     if (isMutedGlobal !== undefined) {
-      setIsMuted(isMutedGlobal);
-      if (audioRef.current) {
-        audioRef.current.muted = isMutedGlobal;
-      }
+      applyMuteState(isMutedGlobal);
     }
-  }, [isMutedGlobal, audioRef]);
+  }, [isMutedGlobal]);
 
   // Audio source URL - Master Recording of Madhav Rasik
   const audioUrl = encodeURI("/Shri Radha- Madhav Rasik MASTER.wav");
@@ -49,11 +62,16 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
       const analyserNode = ctx.createAnalyser();
       analyserNode.fftSize = 64; // Low fftSize for compact, beautiful visualizer bars
 
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = isMuted ? 0 : 1;
+      gainNodeRef.current = gainNode;
+
       // Enable CORS on audio element
       audioRef.current.crossOrigin = "anonymous";
       
       const source = ctx.createMediaElementSource(audioRef.current);
-      source.connect(analyserNode);
+      source.connect(gainNode);
+      gainNode.connect(analyserNode);
       analyserNode.connect(ctx.destination);
 
       setAudioCtx(ctx);
@@ -91,23 +109,12 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
 
   // Handle Unmute
   const handleUnmute = () => {
-    if (!audioRef.current) return;
-    audioRef.current.muted = false;
-    setIsMuted(false);
-    if (setIsMutedGlobal) {
-      setIsMutedGlobal(false);
-    }
+    applyMuteState(false);
   };
 
   // Toggle Mute
   const toggleMute = () => {
-    if (!audioRef.current) return;
-    const newMuteState = !isMuted;
-    audioRef.current.muted = newMuteState;
-    setIsMuted(newMuteState);
-    if (setIsMutedGlobal) {
-      setIsMutedGlobal(newMuteState);
-    }
+    applyMuteState(!isMuted);
   };
 
   // Tap for Divine Sound (Toast Click)
@@ -118,12 +125,8 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
       audioCtx.resume();
     }
     
-    audioRef.current.muted = false;
-    setIsMuted(false);
+    applyMuteState(false);
     setHasTappedToast(true);
-    if (setIsMutedGlobal) {
-      setIsMutedGlobal(false);
-    }
     
     audioRef.current.play().then(() => {
       setIsPlaying(true);
@@ -132,7 +135,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     });
   };
 
-  // Canvas visualizer loop
+  // Canvas visualizer loop (Runs ONLY when playing to save CPU/battery on mobile)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -140,22 +143,20 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationId: number;
+    let animationId: number | null = null;
     const bufferLength = analyser ? analyser.frequencyBinCount : 16;
     const dataArray = new Uint8Array(bufferLength);
 
-    const render = () => {
-      animationId = requestAnimationFrame(render);
-      
+    const drawFrame = (active: boolean) => {
       const width = canvas.width;
       const height = canvas.height;
       
       ctx.clearRect(0, 0, width, height);
 
-      if (analyser && isPlaying) {
+      if (analyser && active) {
         analyser.getByteFrequencyData(dataArray);
-      } else if (isPlaying) {
-        // Procedural simulation if analyzer fails or we are waiting for user interaction
+      } else if (active) {
+        // Procedural simulation if analyzer fails
         const t = performance.now() * 0.005;
         for (let i = 0; i < bufferLength; i++) {
           dataArray[i] = Math.abs(Math.sin(t + i * 0.4) * 80) + Math.random() * 20 + 30;
@@ -198,10 +199,23 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
       }
     };
 
+    if (!isPlaying) {
+      // Draw static flat line ONCE, do NOT run requestAnimationFrame loop when paused
+      drawFrame(false);
+      return;
+    }
+
+    const render = () => {
+      drawFrame(true);
+      animationId = requestAnimationFrame(render);
+    };
+
     render();
 
     return () => {
-      cancelAnimationFrame(animationId);
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+      }
     };
   }, [analyser, isPlaying]);
 

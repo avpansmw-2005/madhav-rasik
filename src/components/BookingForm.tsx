@@ -24,8 +24,9 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const formCardRef = useRef<HTMLDivElement>(null);
 
-  // Mouse move tilt calculation for 3D luxury perspective
+  // Mouse move tilt calculation for 3D luxury perspective (Desktop mouse only)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const card = formCardRef.current;
     if (!card) return;
 
@@ -116,7 +117,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
           transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.01, 1.01, 1.01)`,
           transition: isSubmitting ? 'transform 0.5s ease' : 'transform 0.15s ease-out',
         }}
-        className="relative glass-panel rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(5,10,18,0.4)] backdrop-blur-xl"
+        className="relative glass-panel rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(5,10,18,0.4)] backdrop-blur-xl overflow-hidden max-w-full"
       >
         <div>
           <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-gold-liquid font-bold mb-2">
@@ -126,10 +127,10 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
             {t.title}
           </h3>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4 w-full min-w-0">
             {/* Name field */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <User size={16} />
               </span>
               <input
@@ -139,13 +140,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.nameLabel} *`}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
               />
             </div>
 
             {/* Phone/WhatsApp field */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <Phone size={16} />
               </span>
               <input
@@ -155,13 +156,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.phoneLabel} *`}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
               />
             </div>
 
             {/* Email Address field */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <Mail size={16} />
               </span>
               <input
@@ -171,20 +172,20 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.emailLabel} *`}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
               />
             </div>
 
             {/* Event Type Grid selection */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <ChevronDown size={16} />
               </span>
               <select
                 name="eventType"
                 value={formData.eventType}
                 onChange={handleChange}
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/40 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-8 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none appearance-none cursor-pointer shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/40 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-7 sm:pl-11 sm:pr-8 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none appearance-none cursor-pointer shadow-sm box-border truncate"
               >
                 <option value="Shri Radha Naam Sankirtan">{currentLang === 'EN' ? '🌺 Shri Radha Naam Sankirtan & Kirtan Sandhya' : '🌺 श्री राधा नाम संकीर्तन एवं भक्ति संध्या'}</option>
                 <option value="Mata Ki Chowki">{currentLang === 'EN' ? '🪔 Mata Ki Chowki & Navratri Special' : '🪔 माता की चौकी एवं नवरात्रि विशेष'}</option>
@@ -196,8 +197,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
             </div>
 
             {/* City/Province */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <MapPin size={16} />
               </span>
               <input
@@ -207,13 +208,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={`${t.cityPlaceholder} *`}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm box-border"
               />
             </div>
 
             {/* Date */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E5C3B] pointer-events-none z-10">
                 <Calendar size={16} />
               </span>
               <input
@@ -236,13 +237,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                   }
                 }}
                 required
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-11 pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm cursor-pointer"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-2.5 pl-10 pr-2 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none shadow-sm cursor-pointer box-border min-h-[42px]"
               />
             </div>
 
             {/* Message */}
-            <div className="relative">
-              <span className="absolute left-3.5 top-4 text-[#6E5C3B] pointer-events-none">
+            <div className="relative w-full min-w-0">
+              <span className="absolute left-3.5 top-4 text-[#6E5C3B] pointer-events-none z-10">
                 <MessageSquare size={16} />
               </span>
               <textarea
@@ -251,7 +252,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ currentLang = 'EN' }) 
                 onChange={handleChange}
                 placeholder={t.messagePlaceholder}
                 rows={3}
-                className="w-full bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-3 pl-11 pr-4 text-sm font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none resize-none shadow-sm"
+                className="w-full max-w-full min-w-0 bg-[#FAF6EE] border border-[#8C6A1F]/35 focus:border-[#8C6A1F] rounded-lg py-3 pl-10 pr-3 sm:pl-11 sm:pr-4 text-xs font-semibold text-[#1B1710] placeholder-[#6E5C3B] transition-all duration-300 outline-none resize-none shadow-sm box-border"
               />
             </div>
 
