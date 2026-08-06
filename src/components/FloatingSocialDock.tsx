@@ -101,17 +101,23 @@ export const FloatingSocialDock: React.FC<FloatingSocialDockProps> = ({ currentL
         className={`flex flex-col items-end gap-2.5 mb-3 transition-all duration-300 transform origin-bottom-right ${
           isOpen 
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' 
-            : 'opacity-0 scale-90 translate-y-6 pointer-events-none'
+            : 'opacity-0 scale-90 translate-y-6 pointer-events-none invisible'
         }`}
       >
         {links.map((link, idx) => (
           <a
             key={link.id}
-            href={link.url}
-            target="_blank"
+            href={isOpen ? link.url : undefined}
+            onClick={(e) => {
+              if (!isOpen) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }}
+            target={isOpen ? "_blank" : undefined}
             rel="noopener noreferrer"
             style={{ transitionDelay: `${isOpen ? idx * 40 : 0}ms` }}
-            className={`group pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer touch-manipulation ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
+            className={`group ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-3 px-4 py-2.5 rounded-full text-white font-medium text-xs shadow-lg transform hover:-translate-x-1.5 transition-all duration-200 cursor-pointer touch-manipulation ${link.bgColor} ${link.hoverColor} ${link.shadowColor}`}
           >
             <span className="flex flex-col text-right">
               <span className="font-bold leading-none">{link.name}</span>
